@@ -203,7 +203,13 @@ public class BFBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                         BFBlocks.POTTED_WALNUT_SAPLING.get(),
                         BFBlocks.POTTED_PALM_FROND.get(),
                         BFBlocks.POTTED_HONEYSUCKLE.get(),
-                        BFBlocks.POTTED_VIOLET_BELLFLOWER.get());
+                        BFBlocks.POTTED_VIOLET_BELLFLOWER.get(),
+                        BFBlocks.POTTED_WILD_WHEAT.get(),
+                        BFBlocks.POTTED_WILD_CARROTS.get(),
+                        BFBlocks.POTTED_WILD_POTATOES.get(),
+                        BFBlocks.POTTED_WILD_BEETROOTS.get(),
+                        BFBlocks.POTTED_WILD_LEEKS.get()
+                );
 
         getOrCreateTagBuilder(BlockTags.SMALL_FLOWERS).add(BFBlocks.HONEYSUCKLE.get(), BFBlocks.VIOLET_BELLFLOWER.get());
 

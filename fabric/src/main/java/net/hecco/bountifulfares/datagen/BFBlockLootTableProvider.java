@@ -342,6 +342,11 @@ public class BFBlockLootTableProvider extends FabricBlockLootTableProvider {
         dropPottedContents(BFBlocks.POTTED_VIOLET_BELLFLOWER.get());
         dropPottedContents(BFBlocks.POTTED_PALM_FROND.get());
         dropPottedContents(BFBlocks.POTTED_GOLDEN_APPLE_SAPLING.get());
+        dropPottedContents(BFBlocks.POTTED_WILD_WHEAT.get());
+        dropPottedContents(BFBlocks.POTTED_WILD_CARROTS.get());
+        dropPottedContents(BFBlocks.POTTED_WILD_POTATOES.get());
+        dropPottedContents(BFBlocks.POTTED_WILD_BEETROOTS.get());
+        dropPottedContents(BFBlocks.POTTED_WILD_LEEKS.get());
         dropOther(BFBlocks.PALM_SAPLING.get(), BFItems.COCONUT.get());
         dropSelf(BFBlocks.FELDSPAR_BRICK_WALL.get());
 

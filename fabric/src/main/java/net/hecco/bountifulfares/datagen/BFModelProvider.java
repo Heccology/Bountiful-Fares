@@ -11,6 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
 import net.minecraft.data.models.model.ModelTemplates;
+import net.minecraft.data.models.model.TextureMapping;
 import net.minecraft.data.models.model.TexturedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
@@ -76,6 +77,12 @@ public class BFModelProvider extends FabricModelProvider {
             if (brownJOS.equals(block.get())) registerUnlitableJackOStrawModels(blockStateModelGenerator, block.get());
             else registerJackOStrawModels(blockStateModelGenerator, block.get());
         }
+
+        createUniqueCrossPot(blockStateModelGenerator, BFBlocks.WILD_WHEAT.get(), BFBlocks.POTTED_WILD_WHEAT.get());
+        createUniqueCrossPot(blockStateModelGenerator, BFBlocks.WILD_CARROTS.get(), BFBlocks.POTTED_WILD_CARROTS.get());
+        createUniqueCrossPot(blockStateModelGenerator, BFBlocks.WILD_POTATOES.get(), BFBlocks.POTTED_WILD_POTATOES.get());
+        createUniqueCrossPot(blockStateModelGenerator, BFBlocks.WILD_BEETROOTS.get(), BFBlocks.POTTED_WILD_BEETROOTS.get());
+        createUniqueCrossPot(blockStateModelGenerator, BFBlocks.WILD_LEEKS.get(), BFBlocks.POTTED_WILD_LEEKS.get());
 
         registerJackOStrawModels(blockStateModelGenerator, DelicateDyesIntegration.JACK_O_STRAWS.get("coral").get());
         registerJackOStrawModels(blockStateModelGenerator, DelicateDyesIntegration.JACK_O_STRAWS.get("umber").get());
@@ -282,5 +289,11 @@ public class BFModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(NoMansLandIntegration.CANDIED_PEAR.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(NoMansLandIntegration.MAPLE_MEAD_BOTTLE.get(), ModelTemplates.FLAT_ITEM);
 
+    }
+
+    public final void createUniqueCrossPot(BlockModelGenerators blockStateModelGenerator, Block plantBlock, Block pottedPlantBlock) {
+        TextureMapping textureMapping = TextureMapping.plant(TextureMapping.getBlockTexture(plantBlock, "_potted"));
+        ResourceLocation resourceLocation = BlockModelGenerators.TintState.NOT_TINTED.getCrossPot().create(pottedPlantBlock, textureMapping, blockStateModelGenerator.modelOutput);
+        blockStateModelGenerator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(pottedPlantBlock, resourceLocation));
     }
 }
