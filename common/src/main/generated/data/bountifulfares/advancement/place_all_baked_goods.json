@@ -56,6 +56,17 @@
       },
       "trigger": "minecraft:placed_block"
     },
+    "coconut_cake": {
+      "conditions": {
+        "location": [
+          {
+            "block": "bountifulfares:coconut_cake",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
     "elderberry_tart": {
       "conditions": {
         "location": [
@@ -111,6 +122,17 @@
       },
       "trigger": "minecraft:placed_block"
     },
+    "mince_pie": {
+      "conditions": {
+        "location": [
+          {
+            "block": "bountifulfares:mince_pie",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
     "orange_pie": {
       "conditions": {
         "location": [
@@ -138,6 +160,17 @@
         "location": [
           {
             "block": "bountifulfares:plum_pie",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "sponge_cake": {
+      "conditions": {
+        "location": [
+          {
+            "block": "bountifulfares:sponge_cake",
             "condition": "minecraft:block_state_property"
           }
         ]
@@ -178,6 +211,12 @@
       "cocoa_cake"
     ],
     [
+      "coconut_cake"
+    ],
+    [
+      "sponge_cake"
+    ],
+    [
       "artisan_bread"
     ],
     [
@@ -197,6 +236,9 @@
     ],
     [
       "hoary_pie"
+    ],
+    [
+      "mince_pie"
     ],
     [
       "passion_fruit_tart"

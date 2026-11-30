@@ -6,6 +6,7 @@ import net.hecco.bountifulfares.definition.block.entity.CeramicDishBlockEntity;
 import net.hecco.bountifulfares.definition.block.entity.CeramicFlowerPotBlockEntity;
 import net.hecco.bountifulfares.registry.content.BFBlocks;
 import net.hecco.bountifulfares.registry.content.BFItems;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -117,14 +118,14 @@ public class CeramicFlowerPotBlock extends BaseEntityBlock {
 
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
-        if (level.getBlockEntity(pos) instanceof CeramicFlowerPotBlockEntity entity && !entity.getPlant().isEmpty()) {
+        if (level.getBlockEntity(pos) instanceof CeramicFlowerPotBlockEntity entity && !entity.getPlant().isEmpty() && !Screen.hasControlDown()) {
             return entity.getPlant();
         }
         if (CeramicFlowerPotBlockEntity.getColor(level, pos) != CeramicFlowerPotBlockEntity.DEFAULT_COLOR) {
             ItemStack stack = super.getCloneItemStack(level, pos, state);
             CeramicFlowerPotBlockEntity blockEntity = CERAMIC_FLOWER_POT_BLOCK_ENTITY.get().getBlockEntity(level, pos);
             int color;
-            if(blockEntity != null){
+            if (blockEntity != null){
                 color = blockEntity.color;
             } else {
                 color = CeramicFlowerPotBlockEntity.DEFAULT_COLOR;

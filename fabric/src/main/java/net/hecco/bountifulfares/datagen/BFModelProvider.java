@@ -267,10 +267,15 @@ public class BFModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(BFBlocks.MELON_PIE.get().asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFBlocks.MINCE_PIE.get().asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFBlocks.SPONGE_CAKE.get().asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.MAIZE.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.MAIZE_SEEDS.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.POPPED_MAIZE.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.COOKED_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.PICKLED_BEETROOT.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.FOUL_FLESH.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.TURNIP.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.COOKED_TURNIP.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.TURNIP_STEW.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.WATER_CUP.get(), ModelTemplates.FLAT_ITEM);
         for (Supplier<Item> item : BFItems.TIFFINS.values()) {
             itemModelGenerator.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);

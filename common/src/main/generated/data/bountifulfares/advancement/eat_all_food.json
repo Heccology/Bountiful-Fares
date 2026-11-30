@@ -177,6 +177,14 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "cooked_turnip": {
+      "conditions": {
+        "item": {
+          "items": "bountifulfares:cooked_turnip"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "crimson_chow": {
       "conditions": {
         "item": {
@@ -529,6 +537,22 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "turnip": {
+      "conditions": {
+        "item": {
+          "items": "bountifulfares:turnip"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "turnip_stew": {
+      "conditions": {
+        "item": {
+          "items": "bountifulfares:turnip_stew"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "walnut": {
       "conditions": {
         "item": {
@@ -678,6 +702,12 @@
       "leek"
     ],
     [
+      "turnip"
+    ],
+    [
+      "cooked_turnip"
+    ],
+    [
       "spongekin_slice"
     ],
     [
@@ -724,6 +754,9 @@
     ],
     [
       "coconut_stew"
+    ],
+    [
+      "turnip_stew"
     ],
     [
       "sea_salad"
