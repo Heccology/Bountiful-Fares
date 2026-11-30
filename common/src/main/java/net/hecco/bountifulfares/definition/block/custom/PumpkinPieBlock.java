@@ -7,8 +7,8 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class PumpkinPieBlock extends PieBlock {
-    public PumpkinPieBlock(Properties settings) {
-        super(settings);
+    public PumpkinPieBlock(int nutrition, float saturation, Properties settings) {
+        super(nutrition, saturation, settings);
     }
 
     @Override
