@@ -179,9 +179,16 @@ public class BountifulFaresClient {
         NLServices.client().setBlockRenderType(BFBlocks.WILD_WHEAT.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.WILD_BEETROOTS.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.WILD_LEEKS.get(), RenderType.cutout());
+        NLServices.client().setBlockRenderType(BFBlocks.WILD_TURNIP.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.WILD_MAIZE.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.WILD_PASSION_FRUIT_VINE.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.WILD_ELDERBERRY_VINE.get(), RenderType.cutout());
+        NLServices.client().setBlockRenderType(BFBlocks.POTTED_WILD_WHEAT.get(), RenderType.cutout());
+        NLServices.client().setBlockRenderType(BFBlocks.POTTED_WILD_CARROTS.get(), RenderType.cutout());
+        NLServices.client().setBlockRenderType(BFBlocks.POTTED_WILD_POTATOES.get(), RenderType.cutout());
+        NLServices.client().setBlockRenderType(BFBlocks.POTTED_WILD_BEETROOTS.get(), RenderType.cutout());
+        NLServices.client().setBlockRenderType(BFBlocks.POTTED_WILD_LEEKS.get(), RenderType.cutout());
+        NLServices.client().setBlockRenderType(BFBlocks.POTTED_WILD_TURNIP.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.FERMENTATION_VESSEL.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.FELDSPAR_LANTERN.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.TINGED_GLASS.get(), RenderType.translucent());

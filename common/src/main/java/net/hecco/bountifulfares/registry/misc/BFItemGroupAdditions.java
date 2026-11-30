@@ -189,7 +189,8 @@ public class BFItemGroupAdditions {
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.WILD_CARROTS.get(), BFBlocks.WILD_POTATOES.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.WILD_POTATOES.get(), BFBlocks.WILD_BEETROOTS.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.WILD_BEETROOTS.get(), BFBlocks.WILD_LEEKS.get().asItem().getDefaultInstance()));
-        NATURAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.WILD_LEEKS.get(), BFBlocks.WILD_MAIZE.get().asItem().getDefaultInstance()));
+        NATURAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.WILD_LEEKS.get(), BFBlocks.WILD_TURNIP.get().asItem().getDefaultInstance()));
+        NATURAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.WILD_TURNIP.get(), BFBlocks.WILD_MAIZE.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.WILD_MAIZE.get(), BFBlocks.WILD_PASSION_FRUIT_VINE.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.WILD_PASSION_FRUIT_VINE.get(), BFBlocks.WILD_ELDERBERRY_VINE.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.WILD_ELDERBERRY_VINE.get(), BFBlocks.SPONGEKIN_SPROUT.get().asItem().getDefaultInstance()));
@@ -333,6 +334,7 @@ public class BFItemGroupAdditions {
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.PUMPKIN_PIE, BFBlocks.LEMON_PIE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.PUMPKIN_PIE, BFBlocks.PLUM_PIE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.PUMPKIN_PIE, BFBlocks.HOARY_PIE.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.PUMPKIN_PIE, BFBlocks.MELON_PIE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.ROTTEN_FLESH, BFItems.FOUL_FLESH.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.SPIDER_EYE, BFItems.CITRUS_ESSENCE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.SPIDER_EYE, BFItems.CANDY.get().asItem().getDefaultInstance()));

@@ -83,6 +83,7 @@ public class BFModelProvider extends FabricModelProvider {
         createUniqueCrossPot(blockStateModelGenerator, BFBlocks.WILD_POTATOES.get(), BFBlocks.POTTED_WILD_POTATOES.get());
         createUniqueCrossPot(blockStateModelGenerator, BFBlocks.WILD_BEETROOTS.get(), BFBlocks.POTTED_WILD_BEETROOTS.get());
         createUniqueCrossPot(blockStateModelGenerator, BFBlocks.WILD_LEEKS.get(), BFBlocks.POTTED_WILD_LEEKS.get());
+        createUniqueCrossPot(blockStateModelGenerator, BFBlocks.WILD_TURNIP.get(), BFBlocks.POTTED_WILD_TURNIP.get());
 
         registerJackOStrawModels(blockStateModelGenerator, DelicateDyesIntegration.JACK_O_STRAWS.get("coral").get());
         registerJackOStrawModels(blockStateModelGenerator, DelicateDyesIntegration.JACK_O_STRAWS.get("umber").get());
@@ -264,6 +265,7 @@ public class BFModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(BFItems.STRANGE_CANDY.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.COCONUT_MILK_BOTTLE.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFBlocks.MELON_PIE.get().asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFBlocks.MINCE_PIE.get().asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFBlocks.SPONGE_CAKE.get().asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.POPPED_MAIZE.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.COOKED_EGG.get(), ModelTemplates.FLAT_ITEM);

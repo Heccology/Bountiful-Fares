@@ -29,9 +29,14 @@ public class QuarterPastryBlock extends Block {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final int DEFAULT_COMPARATOR_OUTPUT = getComparatorOutput(0);
 
-    public QuarterPastryBlock(Properties settings) {
+    private final int nutrition;
+    private final float saturation;
+
+    public QuarterPastryBlock(int nutrition, float saturation, Properties settings) {
         super(settings);
         this.registerDefaultState(this.stateDefinition.any().setValue(BITES, 0).setValue(FACING, Direction.NORTH));
+        this.nutrition = nutrition;
+        this.saturation = saturation;
     }
 
 
@@ -54,7 +59,9 @@ public class QuarterPastryBlock extends Block {
         if (!player.canEat(false)) {
             return InteractionResult.PASS;
         } else {
-            player.getFoodData().eat(4, 0.3F);
+            if (state.getBlock() instanceof QuarterPastryBlock quarterPastryBlock) {
+                player.getFoodData().eat(quarterPastryBlock.nutrition, quarterPastryBlock.saturation);
+            }
             int bites = state.getValue(BITES);
             world.gameEvent(player, GameEvent.EAT, pos);
             if (bites < MAX_BITES) {

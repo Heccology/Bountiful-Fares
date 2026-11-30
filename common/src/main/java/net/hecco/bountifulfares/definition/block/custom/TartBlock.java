@@ -36,8 +36,8 @@ public class TartBlock extends QuarterPastryBlock{
             Block.box(8, 0, 1, 15, 4, 15),
             Block.box(8, 0, 8, 15, 4, 15)
     };
-    public TartBlock(Properties settings) {
-        super(settings);
+    public TartBlock(int nutrition, float saturation, Properties settings) {
+        super(nutrition, saturation, settings);
     }
 
     @Override

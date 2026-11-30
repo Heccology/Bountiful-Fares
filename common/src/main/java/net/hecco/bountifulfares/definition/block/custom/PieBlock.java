@@ -36,8 +36,8 @@ public class PieBlock extends QuarterPastryBlock {
             Block.box(8, 0, 1, 15, 6, 15),
             Block.box(8, 0, 8, 15, 6, 15)
     };
-    public PieBlock(Properties settings) {
-        super(settings);
+    public PieBlock(int nutrition, float saturation, Properties settings) {
+        super(nutrition, saturation, settings);
     }
 
     @Override

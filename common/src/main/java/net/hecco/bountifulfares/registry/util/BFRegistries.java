@@ -312,7 +312,6 @@ public class BFRegistries {
         compostables.put(BFBlocks.WILD_CARROTS.get(), 0.3f);
         compostables.put(BFBlocks.WILD_BEETROOTS.get(), 0.3f);
         compostables.put(BFBlocks.WILD_MAIZE.get(), 0.5f);
-        compostables.put(BFBlocks.WILD_LEEKS.get(), 0.3f);
         compostables.put(BFItems.GRASS_SEEDS.get(), 0.3f);
         compostables.put(BFItems.MAIZE_SEEDS.get(), 0.3f);
         compostables.put(BFItems.MAIZE.get(), 0.65f);
@@ -337,6 +336,7 @@ public class BFRegistries {
         compostables.put(BFBlocks.WILD_WHEAT.get().asItem(), 0.3F);
         compostables.put(BFBlocks.WILD_POTATOES.get().asItem(), 0.3F);
         compostables.put(BFBlocks.WILD_LEEKS.get().asItem(), 0.3F);
+        compostables.put(BFBlocks.WILD_TURNIP.get().asItem(), 0.3F);
         compostables.put(BFBlocks.WILD_BEETROOTS.get().asItem(), 0.3F);
         compostables.put(BFBlocks.WILD_MAIZE.get().asItem(), 0.3F);
         compostables.put(BFItems.SWEET_BERRY_PIPS.get(), 0.3F);

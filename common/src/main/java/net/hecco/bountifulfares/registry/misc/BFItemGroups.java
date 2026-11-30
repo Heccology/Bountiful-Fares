@@ -289,6 +289,7 @@ public class BFItemGroups {
                         entries.accept(BFBlocks.WILD_BEETROOTS.get());
                         entries.accept(BFBlocks.WILD_MAIZE.get());
                         entries.accept(BFBlocks.WILD_LEEKS.get());
+                        entries.accept(BFBlocks.WILD_TURNIP.get());
                         entries.accept(BFBlocks.WILD_PASSION_FRUIT_VINE.get());
                         entries.accept(BFBlocks.WILD_ELDERBERRY_VINE.get());
                         entries.accept(BFBlocks.SPONGEKIN_SPROUT.get());
@@ -301,6 +302,7 @@ public class BFItemGroups {
                         entries.accept(BFItems.HOARY_SEEDS.get());
                         entries.accept(BFItems.MAIZE.get());
                         entries.accept(BFItems.LEEK.get());
+                        entries.accept(BFItems.TURNIP.get());
                         for (String wood : BountifulFaresUtil.WOOD_TYPES) {
                             entries.accept(BFBlocks.TRELLISES.get(wood).get());
                         }
@@ -427,6 +429,7 @@ public class BFItemGroups {
                         entries.accept(BFBlocks.HOARY_PIE.get());
                         entries.accept(Items.PUMPKIN_PIE);
                         entries.accept(BFBlocks.MELON_PIE.get());
+                        entries.accept(BFBlocks.MINCE_PIE.get());
                         entries.accept(BFBlocks.PASSION_FRUIT_TART.get());
                         entries.accept(BFBlocks.ELDERBERRY_TART.get());
                         entries.accept(BFBlocks.GLOW_BERRY_TART.get());
@@ -439,6 +442,7 @@ public class BFItemGroups {
                         entries.accept(BFItems.MAIZE_BREAD.get());
                         entries.accept(BFItems.POPPED_MAIZE.get());
                         entries.accept(BFItems.COOKED_EGG.get());
+                        entries.accept(BFItems.COOKED_TURNIP.get());
                         entries.accept(BFItems.FOREST_MEDLEY.get());
                         entries.accept(BFItems.ARID_MEDLEY.get());
                         entries.accept(BFItems.MEADOW_MEDLEY.get());
@@ -453,6 +457,7 @@ public class BFItemGroups {
                         entries.accept(BFItems.FISH_STEW.get());
                         entries.accept(BFItems.APPLE_STEW.get());
                         entries.accept(BFItems.COCONUT_STEW.get());
+                        entries.accept(BFItems.TURNIP_STEW.get());
                         entries.accept(BFItems.STONE_STEW.get());
                         entries.accept(BFItems.BOUNTIFUL_STEW.get());
                         entries.accept(BFItems.SEA_SALAD.get());
