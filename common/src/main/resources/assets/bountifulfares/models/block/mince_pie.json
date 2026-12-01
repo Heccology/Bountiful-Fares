@@ -1,0 +1,26 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench by Hecco",
+	"parent": "block/block",
+	"textures": {
+		"0": "bountifulfares:block/mince_pie_top",
+		"1": "bountifulfares:block/mince_pie_side",
+		"3": "bountifulfares:block/mince_pie_bottom",
+		"particle": "bountifulfares:block/mince_pie_top"
+	},
+	"elements": [
+		{
+			"from": [2, 0, 2],
+			"to": [14, 7, 14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [2, 9, 14, 16], "texture": "#1"},
+				"east": {"uv": [2, 9, 14, 16], "texture": "#1"},
+				"south": {"uv": [2, 9, 14, 16], "texture": "#1"},
+				"west": {"uv": [2, 9, 14, 16], "texture": "#1"},
+				"up": {"uv": [2, 2, 14, 14], "texture": "#0"},
+				"down": {"uv": [2, 2, 14, 14], "texture": "#3"}
+			}
+		}
+	]
+}

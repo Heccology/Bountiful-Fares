@@ -806,6 +806,16 @@ public class BFRecipeProvider extends FabricRecipeProvider {
         offerTartAndPieRecipe(exporter, BFBlocks.HOARY_PIE.get(), BFItems.HOARY_APPLE.get());
         offerTartAndPieRecipe(exporter, BFBlocks.MELON_PIE.get(), Items.MELON_SLICE);
 
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFBlocks.MINCE_PIE.get())
+                .requires(BFItemTags.C_COOKED_MEAT)
+                .requires(BFItemTags.C_FLOUR)
+                .requires(Items.EGG)
+                .requires(BFItemTags.C_WALNUTS)
+                .unlockedBy(getHasName(BFItems.FLOUR.get()), has(BFItemTags.C_FLOUR))
+                .unlockedBy(getHasName(Items.EGG), has(Items.EGG))
+                .unlockedBy("has_meat", has(BFItemTags.C_COOKED_MEAT))
+                .save(exporter);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BFBlocks.FELDSPAR_BLOCK.get())
                 .pattern("##")
                 .pattern("##")
