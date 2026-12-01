@@ -122,6 +122,9 @@ public class BFLangProvider extends FabricLanguageProvider {
         generate(translationBuilder, BFItems.BELLFLOWER_TEA_CUP.get(), "Bellflower Tea Cup");
         generate(translationBuilder, BFItems.TORCHFLOWER_TEA_CUP.get(), "Torchflower Tea Cup");
 
+        generate(translationBuilder, BFItems.MUSIC_DISC_CHATEAU.get(), "Music Disc");
+        generate(translationBuilder, "item.bountifulfares.music_disc_chateau.desc", "Artyrian - Chateau");
+
         generate(translationBuilder, "block_type.bountifulfares.pickets", "%s Pickets");
         generate(translationBuilder, "block_type.bountifulfares.trellis", "%s Trellis");
 

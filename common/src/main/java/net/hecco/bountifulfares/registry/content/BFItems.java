@@ -95,6 +95,7 @@ public class BFItems {
     public static final Supplier<Item> FLOUR = registerItem("flour", () -> new FlourItem(new Item.Properties()));
     public static final Supplier<Item> ARTISAN_COOKIE = registerItem("artisan_cookie", () -> new ItemNameBlockItem(BFBlocks.ARTISAN_COOKIE.get(), new Item.Properties()));
     public static final Supplier<Item> SUN_HAT = registerItem("sun_hat", () -> new SunHatItem(new Item.Properties().stacksTo(1)));
+    public static final Supplier<Item> MUSIC_DISC_CHATEAU = registerItem("music_disc_chateau", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(BFSounds.CHATEAU_KEY)));
 
 
 

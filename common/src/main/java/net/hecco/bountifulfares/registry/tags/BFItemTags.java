@@ -27,6 +27,7 @@ public class BFItemTags {
     public static final TagKey<Item> C_CROPS = createCommonItemTag( "crops");
     public static final TagKey<Item> C_SEEDS = createCommonItemTag( "seeds");
     public static final TagKey<Item> C_BREAD = createCommonItemTag( "foods/bread");
+    public static final TagKey<Item> C_MUSIC_DISCS = createCommonItemTag( "music_discs");
 
     public static final TagKey<Item> C_HIDDEN_FROM_RECIPE_VIEWERS = createCommonItemTag("hidden_from_recipe_viewers");
 

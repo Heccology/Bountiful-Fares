@@ -480,6 +480,7 @@ public class BFItemGroups {
                         entries.accept(BFItems.CANDIED_PLUM.get());
                         entries.accept(BFItems.CANDIED_ORANGE.get());
                         entries.accept(BFItems.CANDIED_LEMON.get());
+                        entries.accept(BFItems.MUSIC_DISC_CHATEAU.get());
 
                         addPainting(entries, "bountifulfares:aquaculture");
                         addPainting(entries, "bountifulfares:citrus_dish");

@@ -128,6 +128,10 @@ public class BFItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(BFItems.TEA_BERRIES.get())
         ;
 
+        getOrCreateTagBuilder(BFItemTags.C_MUSIC_DISCS)
+                .add(BFItems.MUSIC_DISC_CHATEAU.get())
+        ;
+
         getOrCreateTagBuilder(ItemTags.CHICKEN_FOOD)
                 .add(BFItems.GRASS_SEEDS.get())
                 .add(BFItems.SWEET_BERRY_PIPS.get())

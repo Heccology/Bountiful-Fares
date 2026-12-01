@@ -382,5 +382,14 @@
       "bountifulfares:golden_apple_sapling/ambient3"
     ],
     "subtitle": "subtitles.item.bountifulfares.golden_apple_sapling.ambient"
+  },
+
+  "disc_chateau": {
+    "sounds": [
+      {
+        "name": "bountifulfares:disc/chateau",
+        "stream": true
+      }
+    ]
   }
 }

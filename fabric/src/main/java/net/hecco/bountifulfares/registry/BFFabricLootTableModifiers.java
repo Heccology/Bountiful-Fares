@@ -38,7 +38,6 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import static net.minecraft.data.loot.BlockLootSubProvider.HAS_SHEARS;
 
 public class BFFabricLootTableModifiers {
-
     private static final ResourceKey<LootTable> SHORT_GRASS_ID = Blocks.SHORT_GRASS.getLootTable();
     private static final ResourceKey<LootTable> TALL_GRASS_ID = Blocks.TALL_GRASS.getLootTable();
     private static final ResourceKey<LootTable> FERN_ID = Blocks.FERN.getLootTable();
@@ -48,6 +47,7 @@ public class BFFabricLootTableModifiers {
             Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace("entities/guardian"));
 
     private static final ResourceKey<LootTable> SNIFFER_DIGGING_ID = BuiltInLootTables.SNIFFER_DIGGING;
+    private static final ResourceKey<LootTable> WOODLAND_MANSION = BuiltInLootTables.WOODLAND_MANSION;
 
     public static void modifyLootTables() { //TODO: create loot table override to just completely remove apples from leaves loot tables
         // Prefetch all config settings for easier read

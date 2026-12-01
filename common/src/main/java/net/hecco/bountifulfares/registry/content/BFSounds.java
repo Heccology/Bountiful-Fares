@@ -4,9 +4,12 @@ import net.hecco.bountifulfares.BountifulFares;
 import net.hecco.nexuslib.platform.NLServices;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.JukeboxSong;
 
 import java.util.function.Supplier;
 
@@ -71,6 +74,9 @@ public class BFSounds {
     public static final Supplier<SoundEvent> TIFFIN_REMOVE = registerSoundEvent("tiffin_remove");
 
     public static final Supplier<SoundEvent> GOLDEN_APPLE_SAPLING_AMBIENT = registerSoundEvent("golden_apple_sapling_ambient");
+
+    public static final Supplier<SoundEvent> CHATEAU = registerSoundEvent("disc_chateau");
+    public static final ResourceKey<JukeboxSong> CHATEAU_KEY = ResourceKey.create(Registries.JUKEBOX_SONG, BountifulFares.id("chateau"));
 
     // Fallback sounds for FD sounds
     public static SoundEvent CABINET_OPEN = SoundEvents.BARREL_OPEN;
