@@ -12,6 +12,7 @@ public class FabricBountifulFaresDatagen implements DataGeneratorEntrypoint {
         FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
         pack.addProvider(BFRecipeProvider::new);
         pack.addProvider(BFBlockLootTableProvider::new);
+        pack.addProvider(BFChestLootTableProvider::new);
         pack.addProvider(BFBlockTagProvider::new);
         pack.addProvider(BFItemTagProvider::new);
         pack.addProvider(BFAdvancementProvider::new);

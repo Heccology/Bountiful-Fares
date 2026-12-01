@@ -13,13 +13,21 @@ public abstract class WoodlandMansionFirstFloorMixin {
     public void bountifulfares$addGoldenTreeRoom(RandomSource random, CallbackInfoReturnable<String> cir) {
         if (random.nextFloat() < 0.3) {
             cir.setReturnValue("bountifulfares_golden_tree");
-            cir.cancel();
         }
     }
 
     @Inject(method = "get1x2Secret", at = @At("HEAD"), cancellable = true)
-    public void bountifulfares$addSaplingNurseryRoom(RandomSource random, CallbackInfoReturnable<String> cir) {
-        cir.setReturnValue("bountifulfares_sapling_nursery");
-        cir.cancel();
+    public void bountifulfares$addSaplingNursery1x2S(RandomSource random, CallbackInfoReturnable<String> cir) {
+        if (random.nextFloat() < 0.4) {
+            cir.setReturnValue("bountifulfares_1x2_s1");
+        }
+    }
+
+    @Inject(method = "get1x1", at = @At("HEAD"), cancellable = true)
+    public void bountifulfares$addSaplingNursery1x1(RandomSource random, CallbackInfoReturnable<String> cir) {
+        if (random.nextFloat() < 0.25) {
+            String str = (random.nextFloat() < 0.5) ? "bountifulfares_1x1_a1" : "bountifulfares_1x1_a2";
+            cir.setReturnValue(str);
+        }
     }
 }

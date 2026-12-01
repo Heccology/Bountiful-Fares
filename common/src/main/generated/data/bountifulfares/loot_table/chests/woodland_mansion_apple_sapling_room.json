@@ -87,6 +87,21 @@
         "max": 4.0,
         "min": 1.0
       }
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bountifulfares:music_disc_chateau",
+          "weight": 5
+        }
+      ],
+      "rolls": 1.0
     }
   ],
   "random_sequence": "bountifulfares:chests/woodland_mansion_apple_sapling_room"
