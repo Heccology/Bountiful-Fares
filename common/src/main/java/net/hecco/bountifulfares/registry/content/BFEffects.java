@@ -5,7 +5,6 @@ import net.hecco.bountifulfares.definition.effect.*;
 import net.hecco.nexuslib.platform.NLServices;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -17,7 +16,9 @@ public class BFEffects {
     public static final Holder<MobEffect> ACIDIC = registerStatusEffect("acidic", () -> new AcidicEffect(MobEffectCategory.NEUTRAL, 0xD1FF00));
     public static final Holder<MobEffect> STUPOR = registerStatusEffect("stupor", () -> new StuporEffect(MobEffectCategory.NEUTRAL, 0x5F1ED8));
 
-    public static final Holder<MobEffect> EBULLIENCE = registerStatusEffect("ebullience", () -> new EbullienceEffect(MobEffectCategory.BENEFICIAL, 0xE9DEE2));
+    public static final Holder<MobEffect> EBULLIENCE = registerStatusEffect("ebullience", () -> new AperitifEffect(MobEffectCategory.BENEFICIAL, 0xE9DEE2));
+    public static final Holder<MobEffect> SUSTENTATION = registerStatusEffect("sustentation", () -> new AperitifEffect(MobEffectCategory.BENEFICIAL, 0xE9DEE2));
+    public static final Holder<MobEffect> APPETITE = registerStatusEffect("appetite", () -> new AperitifEffect(MobEffectCategory.BENEFICIAL, 0xE9DEE2));
 
     //    public static final StatusEffect GORGING = registerStatusEffect("gorging", new GorgingEffect(StatusEffectCategory.NEUTRAL, 0x8d6f3a).addAttributeModifier(EntityAttributes.GENERIC_MOVEMENT_SPEED, "91AEAA56-376B-4498-935B-2F7F68070635", 0.13, EntityAttributeModifier.Operation.MULTIPLY_TOTAL));
 

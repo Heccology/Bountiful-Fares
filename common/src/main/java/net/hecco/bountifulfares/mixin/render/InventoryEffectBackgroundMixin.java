@@ -17,12 +17,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Mixin(EffectRenderingInventoryScreen.class)
-public abstract class AcidifiedInventoryEffectBackgroundMixin {
+public abstract class InventoryEffectBackgroundMixin {
 
     @Shadow private static final ResourceLocation EFFECT_BACKGROUND_LARGE_SPRITE = ResourceLocation.withDefaultNamespace("container/inventory/effect_background_large");
     @Shadow private static final ResourceLocation EFFECT_BACKGROUND_SMALL_SPRITE = ResourceLocation.withDefaultNamespace("container/inventory/effect_background_small");
@@ -30,34 +28,16 @@ public abstract class AcidifiedInventoryEffectBackgroundMixin {
     private static final ResourceLocation ACIDFIED_EFFECT_BACKGROUND_SMALL_TEXTURE = ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "container/inventory/acidified_effect_background_small");
     @Unique
     private static final ResourceLocation ACIDFIED_EFFECT_BACKGROUND_LARGE_TEXTURE = ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "container/inventory/acidified_effect_background_large");
-//    @Inject(method = "renderBackgrounds", at = @At(value = "HEAD"), cancellable = true)
-//    private void bountifulfares_acidicBackgroundOverlay(GuiGraphics guiGraphics, int renderX, int yOffset, Iterable<MobEffectInstance> effects, boolean isSmall, CallbackInfo ci) {
-//        if (BountifulFares.CONFIG.isAcidifiedEffectIconEffects()) {
-//            List<Holder<MobEffect>> effects2 = new ArrayList<>();
-//            for (MobEffectInstance instance : effects) {
-//                effects2.add(instance.getEffect());
-//            }
-//            if (effects2.contains(BFEffects.ACIDIC)) {
-//                int i = ((HandledScreenMixin) this).getY();
-//
-//                for (Iterator<MobEffectInstance> var7 = effects.iterator(); var7.hasNext(); i += guiGraphics.guiHeight()) {
-//                    ResourceLocation largeTexture = EFFECT_BACKGROUND_LARGE_SPRITE;
-//                    ResourceLocation smallTexture = EFFECT_BACKGROUND_SMALL_SPRITE;
-//                    MobEffectInstance effect = var7.next();
-//                    if (effect.getEffect() != BFEffects.ACIDIC && !effect.getEffect().is(BFEffectTags.ACIDIC_BLACKLIST)) {
-//                        largeTexture = ACIDFIED_EFFECT_BACKGROUND_LARGE_TEXTURE;
-//                        smallTexture = ACIDFIED_EFFECT_BACKGROUND_SMALL_TEXTURE;
-//                    }
-//                    if (isSmall) {
-//                        guiGraphics.blitSprite(largeTexture, renderX, i, 120, 32);
-//                    } else {
-//                        guiGraphics.blitSprite(smallTexture, renderX, i, 32, 32);
-//                    }
-//                }
-//                ci.cancel();
-//            }
-//        }
-//    }
+
+    @Unique
+    private static final ResourceLocation STUPOROUS_EFFECT_BACKGROUND_SMALL_TEXTURE = ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "container/inventory/stuporous_effect_background_small");
+    @Unique
+    private static final ResourceLocation STUPOROUS_EFFECT_BACKGROUND_LARGE_TEXTURE = ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "container/inventory/stuporous_effect_background_large");
+
+    @Unique
+    private static final ResourceLocation APERITIF_EFFECT_BACKGROUND_SMALL_TEXTURE = ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "container/inventory/aperitif_effect_background_small");
+    @Unique
+    private static final ResourceLocation APERITIF_EFFECT_BACKGROUND_LARGE_TEXTURE = ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "container/inventory/aperitif_effect_background_large");
 
     @ModifyArg(method = "renderBackgrounds", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lnet/minecraft/resources/ResourceLocation;IIII)V"), index = 0)
     private ResourceLocation bountifulfares$acidicBackgroundOverlay(ResourceLocation sprite, @Local MobEffectInstance effect, @Local(argsOnly = true) Iterable<MobEffectInstance> effects) {
@@ -75,6 +55,25 @@ public abstract class AcidifiedInventoryEffectBackgroundMixin {
                 }
             }
         }
+
+
+        if (effect.getEffect().value() == BFEffects.STUPOR.value()) {
+            if (sprite.equals(EFFECT_BACKGROUND_LARGE_SPRITE)) {
+                return STUPOROUS_EFFECT_BACKGROUND_LARGE_TEXTURE;
+            }
+            if (sprite.equals(EFFECT_BACKGROUND_SMALL_SPRITE)) {
+                return STUPOROUS_EFFECT_BACKGROUND_SMALL_TEXTURE;
+            }
+        }
+        if (effect.getEffect().is(BFEffectTags.APERITIF_EFFECTS)) {
+            if (sprite.equals(EFFECT_BACKGROUND_LARGE_SPRITE)) {
+                return APERITIF_EFFECT_BACKGROUND_LARGE_TEXTURE;
+            }
+            if (sprite.equals(EFFECT_BACKGROUND_SMALL_SPRITE)) {
+                return APERITIF_EFFECT_BACKGROUND_LARGE_TEXTURE;
+            }
+        }
+
         return sprite;
     }
 
