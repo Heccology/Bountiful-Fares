@@ -62,12 +62,7 @@ public abstract class EffectBackgroundMixin {
             }
         }
         if (effect.getEffect().is(BFEffectTags.APERITIF_EFFECTS)) {
-            if (sprite.equals(EFFECT_BACKGROUND_AMBIENT_SPRITE)) {
-                return APERITIF_EFFECT_BACKGROUND_AMBIENT_TEXTURE;
-            }
-            if (sprite.equals(EFFECT_BACKGROUND_SPRITE)) {
-                return APERITIF_EFFECT_BACKGROUND_TEXTURE;
-            }
+            return APERITIF_EFFECT_BACKGROUND_TEXTURE;
         }
         return sprite;
     }

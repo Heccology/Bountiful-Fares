@@ -70,7 +70,7 @@ public abstract class InventoryEffectBackgroundMixin {
                 return APERITIF_EFFECT_BACKGROUND_LARGE_TEXTURE;
             }
             if (sprite.equals(EFFECT_BACKGROUND_SMALL_SPRITE)) {
-                return APERITIF_EFFECT_BACKGROUND_LARGE_TEXTURE;
+                return APERITIF_EFFECT_BACKGROUND_SMALL_TEXTURE;
             }
         }
 
