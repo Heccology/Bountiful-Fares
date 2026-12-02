@@ -12,3 +12,6 @@ accessible field net/minecraft/client/gui/screens/recipebook/GhostRecipe time F
 accessible field net/minecraft/client/gui/screens/recipebook/GhostRecipe ingredients Ljava/util/List;
 accessible class net/minecraft/client/gui/screens/recipebook/OverlayRecipeComponent$OverlayRecipeButton
 accessible method net/minecraft/recipebook/PlaceRecipe placeRecipe (IIILnet/minecraft/world/item/crafting/RecipeHolder;Ljava/util/Iterator;I)V
+
+# Loot Mods
+accessible field net/minecraft/data/loot/BlockLootSubProvider HAS_SHEARS Lnet/minecraft/world/level/storage/loot/predicates/LootItemCondition$Builder;

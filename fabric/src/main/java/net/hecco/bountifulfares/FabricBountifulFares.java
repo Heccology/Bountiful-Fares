@@ -16,12 +16,12 @@ import net.hecco.bountifulfares.definition.data.trellis.TrellisPlantDefinition;
 import net.hecco.bountifulfares.definition.networking.payload.TrellisSyncPayload;
 import net.hecco.bountifulfares.definition.platform.Services;
 import net.hecco.bountifulfares.mixin.util.BlockEntityAccessor;
-import net.hecco.bountifulfares.registry.BFFabricLootTableModifiers;
 import net.hecco.bountifulfares.registry.BFFoliageGeneration;
 import net.hecco.bountifulfares.registry.BFMessages;
 import net.hecco.bountifulfares.registry.BFTreeGeneration;
 import net.hecco.bountifulfares.registry.content.BFBlocks;
 import net.hecco.bountifulfares.registry.misc.BFItemGroupAdditions;
+import net.hecco.bountifulfares.registry.misc.BFLootTableModifiers;
 import net.hecco.bountifulfares.registry.misc.BFResourcePacks;
 import net.hecco.bountifulfares.registry.util.BFRegistries;
 import net.minecraft.core.BlockPos;
@@ -59,6 +59,7 @@ public class FabricBountifulFares implements ModInitializer {
         BountifulFares.init(this.getClass());
         BFFoliageGeneration.generateFlowers();
         BFTreeGeneration.generateTrees();
+        BFLootTableModifiers.doLootTables();
         BFRegistries.registerFlammables();
         BFRegistries.registerCeramicCheckeredConversions();
         BFRegistries.registerTillables();
@@ -69,7 +70,6 @@ public class FabricBountifulFares implements ModInitializer {
         BFRegistries.registerCauldronBehaviors();
         BFRegistries.registerFuels();
         registerFuels();
-        BFFabricLootTableModifiers.modifyLootTables();
         if (Services.PLATFORM.get().getBoolConfigValue("addItemsToVanillaTabs")) {
             BFItemGroupAdditions.registerItemGroupAdditions();
         }
