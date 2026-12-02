@@ -3,6 +3,6 @@
   "description": {
     "translate": "item.bountifulfares.music_disc_chateau.desc"
   },
-  "length_in_seconds": 104.0,
+  "length_in_seconds": 154.0,
   "sound_event": "bountifulfares:disc_chateau"
 }
