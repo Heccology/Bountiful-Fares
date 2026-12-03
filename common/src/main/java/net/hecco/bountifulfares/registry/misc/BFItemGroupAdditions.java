@@ -189,6 +189,7 @@ public class BFItemGroupAdditions {
         NATURAL_BLOCKS.add(ItemGroupAddition.create(Items.LILY_OF_THE_VALLEY, BFBlocks.CHAMOMILE_FLOWERS.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.CHAMOMILE_FLOWERS.get(), BFBlocks.HONEYSUCKLE.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.HONEYSUCKLE.get(), BFBlocks.VIOLET_BELLFLOWER.get().asItem().getDefaultInstance()));
+        NATURAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.VIOLET_BELLFLOWER.get(), BFBlocks.MISTLETOE.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(Items.BEETROOT_SEEDS, BFItems.MAIZE_SEEDS.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFItems.MAIZE_SEEDS.get(), BFItems.LEEK_SEEDS.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFItems.LEEK_SEEDS.get(), BFItems.TEA_BERRIES.get().asItem().getDefaultInstance()));
@@ -217,6 +218,7 @@ public class BFItemGroupAdditions {
         FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(Items.SCAFFOLDING, BFBlocks.FLOUR_BLOCK.get().asItem().getDefaultInstance()));
         FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(Items.PINK_BED, BFBlocks.COIR_BED.get().asItem().getDefaultInstance()));
         FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(Items.CHEST, BFBlocks.CERAMIC_CHEST.get().asItem().getDefaultInstance()));
+        FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(Items.FLOWER_POT, BFBlocks.CERAMIC_FLOWER_POT.get().asItem().getDefaultInstance()));
         Block prev = Blocks.COMPOSTER;
         for (String wood : BountifulFaresUtil.WOOD_TYPES) {
             FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(prev, BFBlocks.TRELLISES.get(wood).get().asItem().getDefaultInstance()));
@@ -303,6 +305,8 @@ public class BFItemGroupAdditions {
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.BEETROOT, BFItems.PICKLED_BEETROOT.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.BEETROOT, BFItems.MAIZE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.BEETROOT, BFItems.LEEK.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.BEETROOT, BFItems.TURNIP.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.BEETROOT, BFItems.COOKED_TURNIP.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.BEETROOT, BFItems.WALNUT.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.BEETROOT, BFItems.POPPED_MAIZE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.PUFFERFISH, BFItems.COOKED_EGG.get().asItem().getDefaultInstance()));
@@ -347,6 +351,7 @@ public class BFItemGroupAdditions {
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.FISH_STEW.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.APPLE_STEW.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.COCONUT_STEW.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.TURNIP_STEW.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.STONE_STEW.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.BOUNTIFUL_STEW.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.COCONUT_CRUSTED_COD.get().asItem().getDefaultInstance()));
