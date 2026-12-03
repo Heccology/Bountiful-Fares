@@ -277,6 +277,7 @@ public class BFModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(BFItems.COOKED_TURNIP.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.TURNIP_STEW.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.WATER_CUP.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFBlocks.MISTLETOE.get().asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.MUSIC_DISC_CHATEAU.get(), ModelTemplates.FLAT_ITEM);
         for (Supplier<Item> item : BFItems.TIFFINS.values()) {
             itemModelGenerator.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);

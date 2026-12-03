@@ -171,6 +171,7 @@ public class BountifulFaresClient {
         NLServices.client().setBlockRenderType(BFBlocks.POTTED_WALNUT_SAPLING.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.POTTED_HOARY_APPLE_SAPLING.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.HANGING_HOARY_APPLE.get(), RenderType.cutout());
+        NLServices.client().setBlockRenderType(BFBlocks.MISTLETOE.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.WALNUT_SAPLING.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.HANGING_WALNUTS.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.FALLEN_WALNUTS.get(), RenderType.cutout());

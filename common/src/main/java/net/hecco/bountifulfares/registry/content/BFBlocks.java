@@ -240,6 +240,7 @@ public class BFBlocks {
     public static final Supplier<Block> POTTED_HONEYSUCKLE = registerBlockNoItem("potted_honeysuckle", () -> new FlowerPotBlock(BFBlocks.HONEYSUCKLE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY)));
     public static final Supplier<Block> VIOLET_BELLFLOWER = registerBlock("violet_bellflower", () -> new TeaFlowerBlock(MobEffects.INVISIBILITY, 5, BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY)));
     public static final Supplier<Block> POTTED_VIOLET_BELLFLOWER = registerBlockNoItem("potted_violet_bellflower", () -> new FlowerPotBlock(BFBlocks.VIOLET_BELLFLOWER.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY)));
+    public static final Supplier<Block> MISTLETOE = registerBlock("mistletoe", () -> new MistletoeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instabreak().noCollission().sound(SoundType.CROP).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
 
     public static final Supplier<Block> GRISTMILL = registerBlock("gristmill", () -> new GristmillBlock(BlockBehaviour.Properties.of().destroyTime(2.5f).instrument(NoteBlockInstrument.DIDGERIDOO).mapColor(MapColor.WOOD).sound(SoundType.WOOD)));
     public static final Supplier<Block> GREEN_TEA_CANDLE = registerBlock("green_tea_candle", () -> new GreenTeaCandleBlock(BlockBehaviour.Properties.of().noOcclusion().strength(0.1f).sound(SoundType.CANDLE).lightLevel(createLightLevelFromLitBlockState(12)).pushReaction(PushReaction.DESTROY)));

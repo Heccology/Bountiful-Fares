@@ -343,6 +343,7 @@ public class BFItemGroups {
                         entries.accept(BFBlocks.CHAMOMILE_FLOWERS.get());
                         entries.accept(BFBlocks.HONEYSUCKLE.get());
                         entries.accept(BFBlocks.VIOLET_BELLFLOWER.get());
+                        entries.accept(BFBlocks.MISTLETOE.get());
                         entries.accept(BFBlocks.SPONGEKIN.get());
                         entries.accept(BFItems.SPONGEKIN_SLICE.get());
                         entries.accept(BFBlocks.PRISMARINE_BLOSSOM.get());

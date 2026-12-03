@@ -1,0 +1,10 @@
+{
+  "seeds": "bountifulfares:mistletoe",
+  "produce": "bountifulfares:mistletoe",
+  "texture": "bountifulfares:block/mistletoe_trellis",
+  "model": "default",
+  "stages": 3,
+  "grow_chance": 0.4,
+  "min_drops": 1,
+  "max_drops": 1
+}
