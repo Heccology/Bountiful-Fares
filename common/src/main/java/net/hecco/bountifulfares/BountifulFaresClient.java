@@ -130,6 +130,8 @@ public class BountifulFaresClient {
         blockColors.add(new Pair<>((state, world, pos, tintIndex) -> world != null && pos != null ? BiomeColors.getAverageGrassColor(world, pos) : GrassColor.getDefaultColor(),
                 BFBlocks.WILD_MAIZE.get()));
         blockColors.add(new Pair<>((state, world, pos, tintIndex) -> world != null && pos != null ? BiomeColors.getAverageGrassColor(world, pos) : GrassColor.getDefaultColor(),
+                BFBlocks.WILD_TURNIP.get()));
+        blockColors.add(new Pair<>((state, world, pos, tintIndex) -> world != null && pos != null ? BiomeColors.getAverageGrassColor(world, pos) : GrassColor.getDefaultColor(),
                 BFBlocks.WILD_ELDERBERRY_VINE.get()));
         blockColors.add(new Pair<>((state, world, pos, tintIndex) -> world != null && pos != null ? BiomeColors.getAverageGrassColor(world, pos) : GrassColor.getDefaultColor(),
                 BFBlocks.WILD_PASSION_FRUIT_VINE.get()));
