@@ -1,0 +1,11 @@
+{
+  "type": "bountifulfares:fermenting",
+  "ingredient": {
+    "tag": "c:foods/plums"
+  },
+  "particle_color": 14532546,
+  "result": {
+    "id": "bountifulfares:plum_cider_cup"
+  },
+  "result_count": 1
+}

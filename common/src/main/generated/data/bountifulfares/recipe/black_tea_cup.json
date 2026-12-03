@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "bountifulfares:dried_tea_leaves"
+    },
+    {
+      "item": "bountifulfares:water_cup"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "bountifulfares:black_tea_cup"
+  }
+}

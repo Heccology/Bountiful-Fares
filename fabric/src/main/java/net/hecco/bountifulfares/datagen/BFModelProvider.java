@@ -10,7 +10,6 @@ import net.hecco.bountifulfares.registry.integration.NoMansLandIntegration;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
-import net.minecraft.data.models.ModelProvider;
 import net.minecraft.data.models.model.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
@@ -407,14 +406,14 @@ public class BFModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(BFItems.PIQUANT_CANDY.get(), ModelTemplates.FLAT_ITEM);
 
         // Ciders & Compotes
-        itemModelGenerator.generateFlatItem(BFItems.APPLE_CIDER_JAR.get(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BFItems.APPLE_COMPOTE_JAR.get(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BFItems.HOARY_CIDER_JAR.get(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BFItems.HOARY_COMPOTE_JAR.get(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BFItems.PLUM_CIDER_JAR.get(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BFItems.PLUM_COMPOTE_JAR.get(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BFItems.ORANGE_COMPOTE_JAR.get(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BFItems.LEMON_COMPOTE_JAR.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.APPLE_CIDER_CUP.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.APPLE_COMPOTE_CUP.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.HOARY_CIDER_CUP.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.HOARY_COMPOTE_CUP.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.PLUM_CIDER_CUP.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.PLUM_COMPOTE_CUP.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.ORANGE_COMPOTE_CUP.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.LEMON_COMPOTE_CUP.get(), ModelTemplates.FLAT_ITEM);
 
         // Candles
         itemModelGenerator.generateFlatItem(BFBlocks.BELLFLOWER_CANDLE.get().asItem(), ModelTemplates.FLAT_ITEM);

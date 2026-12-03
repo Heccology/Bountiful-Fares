@@ -3,16 +3,16 @@
   "containers": [
     {
       "filled": [
-        "bountifulfares:apple_compote_jar"
+        "bountifulfares:apple_compote_cup"
       ],
       "fill_sound": "minecraft:block.honey_block.place",
       "empty_sound": "minecraft:block.honey_block.break",
-      "empty": "bountifulfares:jar",
+      "empty": "bountifulfares:cup",
       "capacity": 1
     }
   ],
   "from_mod": "bountifulfares",
   "flowing_texture": "bountifulfares:block/amendments/apple_compote_cauldron",
   "still_texture": "bountifulfares:block/amendments/apple_compote_cauldron",
-  "translation_key": "item.bountifulfares.apple_compote_jar"
+  "translation_key": "item.bountifulfares.apple_compote_cup"
 }

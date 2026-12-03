@@ -33,7 +33,6 @@ import net.minecraft.world.item.crafting.SmokingRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -785,11 +784,11 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(BFItems.WALNUT.get()), has(BFItemTags.C_WALNUTS))
                 .save(exporter);
         threeByThreePacker(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.SPONGEKIN.get(), BFItems.SPONGEKIN_SLICE.get());
-        offerCompoteJarRecipe(exporter, BFItems.APPLE_COMPOTE_JAR.get(), Items.APPLE);
-        offerCompoteJarRecipe(exporter, BFItems.ORANGE_COMPOTE_JAR.get(), BFItemTags.C_ORANGES, BFItems.ORANGE.get());
-        offerCompoteJarRecipe(exporter, BFItems.LEMON_COMPOTE_JAR.get(), BFItemTags.C_LEMONS, BFItems.LEMON.get());
-        offerCompoteJarRecipe(exporter, BFItems.PLUM_COMPOTE_JAR.get(), BFItemTags.C_PLUMS, BFItems.PLUM.get());
-        offerCompoteJarRecipe(exporter, BFItems.HOARY_COMPOTE_JAR.get(), BFItems.HOARY_APPLE.get());
+        offerCompoteCupRecipe(exporter, BFItems.APPLE_COMPOTE_CUP.get(), Items.APPLE);
+        offerCompoteCupRecipe(exporter, BFItems.ORANGE_COMPOTE_CUP.get(), BFItemTags.C_ORANGES, BFItems.ORANGE.get());
+        offerCompoteCupRecipe(exporter, BFItems.LEMON_COMPOTE_CUP.get(), BFItemTags.C_LEMONS, BFItems.LEMON.get());
+        offerCompoteCupRecipe(exporter, BFItems.PLUM_COMPOTE_CUP.get(), BFItemTags.C_PLUMS, BFItems.PLUM.get());
+        offerCompoteCupRecipe(exporter, BFItems.HOARY_COMPOTE_CUP.get(), BFItems.HOARY_APPLE.get());
         offerCandyRecipe(exporter, BFItems.CANDY.get(), Items.HONEY_BOTTLE);
         offerCandyRecipe(exporter, BFItems.PIQUANT_CANDY.get(), Items.SWEET_BERRIES);
         offerCandyRecipe(exporter, BFItems.SOUR_CANDY.get(), BFItems.CITRUS_ESSENCE.get());
@@ -1135,16 +1134,16 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(BFBlocks.PRISMARINE_BLOSSOM.get()), has(BFBlocks.PRISMARINE_BLOSSOM.get()))
                 .save(exporter);
 
-        offerFermentingRecipe(exporter, Items.APPLE, BFItems.APPLE_CIDER_JAR.get(), 1, 16771237);
+        offerFermentingRecipe(exporter, Items.APPLE, BFItems.APPLE_CIDER_CUP.get(), 1, 16771237);
         offerFermentingRecipe(exporter, BFItemTags.C_ORANGES, BFItems.CITRUS_ESSENCE.get(), 2, 15200149, "citrus_essence_from_orange_fermenting");
         offerFermentingRecipe(exporter, BFItemTags.C_LEMONS, BFItems.CITRUS_ESSENCE.get(), 2, 15200149, "citrus_essence_from_lemon_fermenting");
         offerFermentingRecipe(exporter, BFItems.ELDERBERRIES.get(), BFItems.ELDERBERRY_WINE_BOTTLE.get(), 1, 13803457);
         offerFermentingRecipe(exporter, Items.SPIDER_EYE, Items.FERMENTED_SPIDER_EYE, 1, 10250865);
-        offerFermentingRecipe(exporter, BFItems.HOARY_APPLE.get(), BFItems.HOARY_CIDER_JAR.get(), 1, 15714738);
+        offerFermentingRecipe(exporter, BFItems.HOARY_APPLE.get(), BFItems.HOARY_CIDER_CUP.get(), 1, 15714738);
         offerFermentingRecipe(exporter, BFItems.LAPISBERRIES.get(), BFItems.LAPISBERRY_WINE_BOTTLE.get(), 1, 6449890);
         offerFermentingRecipe(exporter, Items.HONEY_BOTTLE, BFItems.MEAD_BOTTLE.get(), 1, 16774088);
         offerFermentingRecipe(exporter, BFItems.SPONGEKIN_SLICE.get(), BFItems.PICKLED_SPONGEKIN.get(), 2, 3916203);
-        offerFermentingRecipe(exporter, BFItemTags.C_PLUMS, BFItems.PLUM_CIDER_JAR.get(), 1, 14532546, "plum_cider_jar_from_plums_fermenting");
+        offerFermentingRecipe(exporter, BFItemTags.C_PLUMS, BFItems.PLUM_CIDER_CUP.get(), 1, 14532546, "plum_cider_cup_from_plums_fermenting");
         offerFermentingRecipe(exporter, BFItemTags.C_COCONUT_HALVES, BFItems.COCONUT_MILK_BOTTLE.get(), 1, 13747902);
         offerFermentingRecipe(exporter, Items.BEETROOT, BFItems.PICKLED_BEETROOT.get(), 2, 12135488);
         offerFermentingRecipe(exporter, Items.ROTTEN_FLESH, BFItems.FOUL_FLESH.get(), 1, 4270367);
@@ -1328,7 +1327,7 @@ public class BFRecipeProvider extends FabricRecipeProvider {
 
 
     }
-    public static void offerCompoteJarRecipe(RecipeOutput exporter, ItemLike output, ItemLike input) {
+    public static void offerCompoteCupRecipe(RecipeOutput exporter, ItemLike output, ItemLike input) {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, output)
                 .requires(input, 2)
                 .requires(BFItems.CITRUS_ESSENCE.get())
@@ -1337,7 +1336,7 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(input), has(input))
                 .save(exporter);
     }
-    public static void offerCompoteJarRecipe(RecipeOutput exporter, ItemLike output, TagKey<Item> tag, ItemLike input) {
+    public static void offerCompoteCupRecipe(RecipeOutput exporter, ItemLike output, TagKey<Item> tag, ItemLike input) {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, output)
                 .requires(tag)
                 .requires(tag)

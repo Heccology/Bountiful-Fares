@@ -6,6 +6,7 @@ import net.hecco.bountifulfares.definition.networking.BFC2SPackets;
 import net.hecco.bountifulfares.definition.networking.BFS2CPackets;
 import net.hecco.bountifulfares.definition.networking.payload.*;
 import net.hecco.bountifulfares.definition.platform.Services;
+import net.hecco.bountifulfares.definition.util.BFItemRemap;
 import net.hecco.bountifulfares.mixin.util.BlockEntityAccessor;
 import net.hecco.bountifulfares.registry.BFBiomeModifiers;
 import net.hecco.bountifulfares.registry.BFNeoForgeLootTableModifiers;
@@ -88,6 +89,8 @@ public class NeoForgeBountifulFares {
         BFRegistries.registerPathables();
         BFRegistries.registerUntintedParticleBlocks();
         BFRegistries.registerFuels();
+
+        BFItemRemap.initValues();
 
         for (ItemLike itemlike : BFBlocks.FUELS.keySet()) {
             FUELS.put(itemlike, BFBlocks.FUELS.get(itemlike));

@@ -3,14 +3,14 @@
   "containers": [
     {
       "filled": [
-        "bountifulfares:hoary_cider_jar"
+        "bountifulfares:hoary_cider_cup"
       ],
-      "empty": "bountifulfares:jar",
+      "empty": "bountifulfares:cup",
       "capacity": 1
     }
   ],
   "from_mod": "bountifulfares",
   "flowing_texture": "amendments:block/potion_cauldron",
   "still_texture": "amendments:block/potion_cauldron",
-  "translation_key": "item.bountifulfares.hoary_cider_jar"
+  "translation_key": "item.bountifulfares.hoary_cider_cup"
 }

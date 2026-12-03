@@ -1,32 +1,20 @@
 package net.hecco.bountifulfares.registry.misc;
 
 import net.hecco.bountifulfares.BountifulFaresUtil;
-import net.hecco.bountifulfares.definition.item.component.TiffinContents;
-import net.hecco.bountifulfares.definition.platform.Services;
 import net.hecco.bountifulfares.registry.content.BFBlocks;
-import net.hecco.bountifulfares.registry.content.BFComponents;
 import net.hecco.bountifulfares.registry.content.BFItems;
 import net.hecco.nexuslib.lib.util.ItemGroupAddition;
-import net.hecco.nexuslib.lib.util.ItemGroupAdditionType;
 import net.hecco.nexuslib.platform.NLServices;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import oshi.util.tuples.Pair;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Objects;
-import java.util.Optional;
-
-import static net.hecco.bountifulfares.registry.misc.BFItemGroups.addTiffin;
 
 //TODO make this more laconic -diemant, to self
 public class BFItemGroupAdditions {
@@ -258,6 +246,7 @@ public class BFItemGroupAdditions {
         TOOLS_AND_UTILITIES.add(ItemGroupAddition.create(BFItems.WALNUT_BOAT.get(), BFItems.WALNUT_CHEST_BOAT.get().asItem().getDefaultInstance()));
         TOOLS_AND_UTILITIES.add(ItemGroupAddition.create(BFItems.WALNUT_CHEST_BOAT.get(), BFItems.HOARY_BOAT.get().asItem().getDefaultInstance()));
         TOOLS_AND_UTILITIES.add(ItemGroupAddition.create(BFItems.HOARY_BOAT.get(), BFItems.HOARY_CHEST_BOAT.get().asItem().getDefaultInstance()));
+        TOOLS_AND_UTILITIES.add(ItemGroupAddition.create(Items.MUSIC_DISC_OTHERSIDE, BFItems.MUSIC_DISC_CHATEAU.get().asItem().getDefaultInstance()));
 
         NLServices.REGISTRY.addItemsToItemGroup(
                 ResourceKey.create(Registries.CREATIVE_MODE_TAB, ResourceLocation.withDefaultNamespace("tools_and_utilities")),
@@ -271,23 +260,23 @@ public class BFItemGroupAdditions {
                 COMBAT
         );
 
-        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.APPLE_COMPOTE_JAR.get().asItem().getDefaultInstance()));
-        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.APPLE_CIDER_JAR.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.APPLE_COMPOTE_CUP.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.APPLE_CIDER_CUP.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFBlocks.APPLE_BLOCK.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.ORANGE.get().asItem().getDefaultInstance()));
-        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.ORANGE_COMPOTE_JAR.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.ORANGE_COMPOTE_CUP.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFBlocks.ORANGE_BLOCK.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.LEMON.get().asItem().getDefaultInstance()));
-        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.LEMON_COMPOTE_JAR.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.LEMON_COMPOTE_CUP.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFBlocks.LEMON_BLOCK.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.PLUM.get().asItem().getDefaultInstance()));
-        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.PLUM_COMPOTE_JAR.get().asItem().getDefaultInstance()));
-        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.PLUM_CIDER_JAR.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.PLUM_COMPOTE_CUP.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.PLUM_CIDER_CUP.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFBlocks.PLUM_BLOCK.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.HOARY_APPLE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.STUFFED_HOARY_APPLE.get().asItem().getDefaultInstance()));
-        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.HOARY_COMPOTE_JAR.get().asItem().getDefaultInstance()));
-        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.HOARY_CIDER_JAR.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.HOARY_COMPOTE_CUP.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.HOARY_CIDER_CUP.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFBlocks.HOARY_APPLE_BLOCK.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.APPLE, BFItems.COCONUT_HALF.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.ENCHANTED_GOLDEN_APPLE, BFBlocks.GOLDEN_APPLE_BLOCK.get().asItem().getDefaultInstance()));
@@ -329,13 +318,13 @@ public class BFItemGroupAdditions {
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.CAKE, BFBlocks.COCOA_CAKE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.CAKE, BFBlocks.COCONUT_CAKE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.CAKE, BFBlocks.SPONGE_CAKE.get().asItem().getDefaultInstance()));
-        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.PUMPKIN_PIE, BFBlocks.MELON_PIE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.PUMPKIN_PIE, BFBlocks.APPLE_PIE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.PUMPKIN_PIE, BFBlocks.ORANGE_PIE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.PUMPKIN_PIE, BFBlocks.LEMON_PIE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.PUMPKIN_PIE, BFBlocks.PLUM_PIE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.PUMPKIN_PIE, BFBlocks.HOARY_PIE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.PUMPKIN_PIE, BFBlocks.MELON_PIE.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.PUMPKIN_PIE, BFBlocks.MINCE_PIE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.ROTTEN_FLESH, BFItems.FOUL_FLESH.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.SPIDER_EYE, BFItems.CITRUS_ESSENCE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.SPIDER_EYE, BFItems.CANDY.get().asItem().getDefaultInstance()));

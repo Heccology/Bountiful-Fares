@@ -15,6 +15,7 @@ import net.hecco.bountifulfares.definition.data.trellis.TrellisCropDefinition;
 import net.hecco.bountifulfares.definition.data.trellis.TrellisPlantDefinition;
 import net.hecco.bountifulfares.definition.networking.payload.TrellisSyncPayload;
 import net.hecco.bountifulfares.definition.platform.Services;
+import net.hecco.bountifulfares.definition.util.BFItemRemap;
 import net.hecco.bountifulfares.mixin.util.BlockEntityAccessor;
 import net.hecco.bountifulfares.registry.BFFoliageGeneration;
 import net.hecco.bountifulfares.registry.BFMessages;
@@ -70,6 +71,7 @@ public class FabricBountifulFares implements ModInitializer {
         BFRegistries.registerCauldronBehaviors();
         BFRegistries.registerFuels();
         registerFuels();
+        BFItemRemap.initValues();
         if (Services.PLATFORM.get().getBoolConfigValue("addItemsToVanillaTabs")) {
             BFItemGroupAdditions.registerItemGroupAdditions();
         }

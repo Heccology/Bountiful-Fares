@@ -17,7 +17,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
@@ -107,14 +106,14 @@ public class BFLangProvider extends FabricLanguageProvider {
         generate(translationBuilder, BFItems.WALNUT_HANGING_SIGN.get(), "Walnut Hanging Sign");
 
         generate(translationBuilder, BFItems.CUP.get(), "Cup");
-        generate(translationBuilder, BFItems.APPLE_CIDER_JAR.get(), "Apple Cider Cup");
-        generate(translationBuilder, BFItems.PLUM_CIDER_JAR.get(), "Plum Cider Cup");
-        generate(translationBuilder, BFItems.HOARY_CIDER_JAR.get(), "Hoary Cider Cup");
-        generate(translationBuilder, BFItems.APPLE_COMPOTE_JAR.get(), "Apple Compote Cup");
-        generate(translationBuilder, BFItems.ORANGE_COMPOTE_JAR.get(), "Orange Compote Cup");
-        generate(translationBuilder, BFItems.LEMON_COMPOTE_JAR.get(), "Lemon Compote Cup");
-        generate(translationBuilder, BFItems.PLUM_COMPOTE_JAR.get(), "Plum Compote Cup");
-        generate(translationBuilder, BFItems.HOARY_COMPOTE_JAR.get(), "Hoary Compote Cup");
+        generate(translationBuilder, BFItems.APPLE_CIDER_CUP.get(), "Apple Cider Cup");
+        generate(translationBuilder, BFItems.PLUM_CIDER_CUP.get(), "Plum Cider Cup");
+        generate(translationBuilder, BFItems.HOARY_CIDER_CUP.get(), "Hoary Cider Cup");
+        generate(translationBuilder, BFItems.APPLE_COMPOTE_CUP.get(), "Apple Compote Cup");
+        generate(translationBuilder, BFItems.ORANGE_COMPOTE_CUP.get(), "Orange Compote Cup");
+        generate(translationBuilder, BFItems.LEMON_COMPOTE_CUP.get(), "Lemon Compote Cup");
+        generate(translationBuilder, BFItems.PLUM_COMPOTE_CUP.get(), "Plum Compote Cup");
+        generate(translationBuilder, BFItems.HOARY_COMPOTE_CUP.get(), "Hoary Compote Cup");
         generate(translationBuilder, BFItems.GREEN_TEA_CUP.get(), "Green Tea Cup");
         generate(translationBuilder, BFItems.BLACK_TEA_CUP.get(), "Black Tea Cup");
         generate(translationBuilder, BFItems.CHAMOMILE_TEA_CUP.get(), "Chamomile Tea Cup");
@@ -330,7 +329,7 @@ public class BFLangProvider extends FabricLanguageProvider {
         generate(translationBuilder, "painting.bountifulfares.unpleasant_tiles.author", "Hecco");
 
         generate(translationBuilder, "warning.bountifulfares.fermentation_vessel.minecraft:glass_bottle", "Use a Glass Bottle to collect this");
-        generate(translationBuilder, "warning.bountifulfares.fermentation_vessel.bountifulfares:jar", "Use a Cup to collect this");
+        generate(translationBuilder, "warning.bountifulfares.fermentation_vessel.bountifulfares:cup", "Use a Cup to collect this");
         generate(translationBuilder, "warning.bountifulfares.fermentation_vessel.minecraft:bucket", "Use a Bucket to collect this");
         generate(translationBuilder, "warning.bountifulfares.fermentation_vessel.minecraft:bowl", "Use a Bowl to collect this");
 

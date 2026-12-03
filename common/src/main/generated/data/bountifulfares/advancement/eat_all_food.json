@@ -1,18 +1,18 @@
 {
   "parent": "bountifulfares:make_first_food",
   "criteria": {
-    "apple_cider_jar": {
+    "apple_cider_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:apple_cider_jar"
+          "items": "bountifulfares:apple_cider_cup"
         }
       },
       "trigger": "minecraft:consume_item"
     },
-    "apple_compote_jar": {
+    "apple_compote_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:apple_compote_jar"
+          "items": "bountifulfares:apple_compote_cup"
         }
       },
       "trigger": "minecraft:consume_item"
@@ -33,10 +33,10 @@
       },
       "trigger": "minecraft:consume_item"
     },
-    "bellflower_tea_bottle": {
+    "bellflower_tea_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:bellflower_tea_bottle"
+          "items": "bountifulfares:bellflower_tea_cup"
         }
       },
       "trigger": "minecraft:consume_item"
@@ -57,10 +57,10 @@
       },
       "trigger": "minecraft:consume_item"
     },
-    "black_tea_bottle": {
+    "black_tea_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:black_tea_bottle"
+          "items": "bountifulfares:black_tea_cup"
         }
       },
       "trigger": "minecraft:consume_item"
@@ -113,10 +113,10 @@
       },
       "trigger": "minecraft:consume_item"
     },
-    "chamomile_tea_bottle": {
+    "chamomile_tea_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:chamomile_tea_bottle"
+          "items": "bountifulfares:chamomile_tea_cup"
         }
       },
       "trigger": "minecraft:consume_item"
@@ -241,10 +241,10 @@
       },
       "trigger": "minecraft:consume_item"
     },
-    "green_tea_bottle": {
+    "green_tea_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:green_tea_bottle"
+          "items": "bountifulfares:green_tea_cup"
         }
       },
       "trigger": "minecraft:consume_item"
@@ -257,26 +257,26 @@
       },
       "trigger": "minecraft:consume_item"
     },
-    "hoary_cider_jar": {
+    "hoary_cider_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:hoary_cider_jar"
+          "items": "bountifulfares:hoary_cider_cup"
         }
       },
       "trigger": "minecraft:consume_item"
     },
-    "hoary_compote_jar": {
+    "hoary_compote_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:hoary_compote_jar"
+          "items": "bountifulfares:hoary_compote_cup"
         }
       },
       "trigger": "minecraft:consume_item"
     },
-    "honeysuckle_tea_bottle": {
+    "honeysuckle_tea_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:honeysuckle_tea_bottle"
+          "items": "bountifulfares:honeysuckle_tea_cup"
         }
       },
       "trigger": "minecraft:consume_item"
@@ -321,10 +321,10 @@
       },
       "trigger": "minecraft:consume_item"
     },
-    "lemon_compote_jar": {
+    "lemon_compote_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:lemon_compote_jar"
+          "items": "bountifulfares:lemon_compote_cup"
         }
       },
       "trigger": "minecraft:consume_item"
@@ -401,10 +401,10 @@
       },
       "trigger": "minecraft:consume_item"
     },
-    "orange_compote_jar": {
+    "orange_compote_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:orange_compote_jar"
+          "items": "bountifulfares:orange_compote_cup"
         }
       },
       "trigger": "minecraft:consume_item"
@@ -457,18 +457,18 @@
       },
       "trigger": "minecraft:consume_item"
     },
-    "plum_cider_jar": {
+    "plum_cider_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:plum_cider_jar"
+          "items": "bountifulfares:plum_cider_cup"
         }
       },
       "trigger": "minecraft:consume_item"
     },
-    "plum_compote_jar": {
+    "plum_compote_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:plum_compote_jar"
+          "items": "bountifulfares:plum_compote_cup"
         }
       },
       "trigger": "minecraft:consume_item"
@@ -529,10 +529,10 @@
       },
       "trigger": "minecraft:consume_item"
     },
-    "torchflower_tea_bottle": {
+    "torchflower_tea_cup": {
       "conditions": {
         "item": {
-          "items": "bountifulfares:torchflower_tea_bottle"
+          "items": "bountifulfares:torchflower_tea_cup"
         }
       },
       "trigger": "minecraft:consume_item"
@@ -653,46 +653,46 @@
       "foul_flesh"
     ],
     [
-      "apple_compote_jar"
+      "apple_compote_cup"
     ],
     [
-      "orange_compote_jar"
+      "orange_compote_cup"
     ],
     [
-      "lemon_compote_jar"
+      "lemon_compote_cup"
     ],
     [
-      "plum_compote_jar"
+      "plum_compote_cup"
     ],
     [
-      "hoary_compote_jar"
+      "hoary_compote_cup"
     ],
     [
-      "apple_cider_jar"
+      "apple_cider_cup"
     ],
     [
-      "plum_cider_jar"
+      "plum_cider_cup"
     ],
     [
-      "hoary_cider_jar"
+      "hoary_cider_cup"
     ],
     [
-      "green_tea_bottle"
+      "green_tea_cup"
     ],
     [
-      "black_tea_bottle"
+      "black_tea_cup"
     ],
     [
-      "chamomile_tea_bottle"
+      "chamomile_tea_cup"
     ],
     [
-      "honeysuckle_tea_bottle"
+      "honeysuckle_tea_cup"
     ],
     [
-      "bellflower_tea_bottle"
+      "bellflower_tea_cup"
     ],
     [
-      "torchflower_tea_bottle"
+      "torchflower_tea_cup"
     ],
     [
       "mistletoe_tea_cup"

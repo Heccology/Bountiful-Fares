@@ -3,16 +3,16 @@
   "containers": [
     {
       "filled": [
-        "bountifulfares:plum_compote_jar"
+        "bountifulfares:plum_compote_cup"
       ],
       "fill_sound": "minecraft:block.honey_block.place",
       "empty_sound": "minecraft:block.honey_block.break",
-      "empty": "bountifulfares:jar",
+      "empty": "bountifulfares:cup",
       "capacity": 1
     }
   ],
   "from_mod": "bountifulfares",
   "flowing_texture": "bountifulfares:block/amendments/plum_compote_cauldron",
   "still_texture": "bountifulfares:block/amendments/plum_compote_cauldron",
-  "translation_key": "item.bountifulfares.plum_compote_jar"
+  "translation_key": "item.bountifulfares.plum_compote_cup"
 }

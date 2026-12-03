@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "bountifulfares:honeysuckle"
+    },
+    {
+      "item": "bountifulfares:water_cup"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "bountifulfares:honeysuckle_tea_cup"
+  }
+}
