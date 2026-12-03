@@ -136,7 +136,7 @@ public class FruitBlock extends FallingBlock {
 
     @Override
     public void onProjectileHit(Level world, BlockState state, BlockHitResult hit, Projectile projectile) {
-        if (!world.isClientSide) {
+        if (!world.isClientSide && projectile.mayInteract(world, hit.getBlockPos()) && projectile.mayBreak(world)) {
             world.destroyBlock(hit.getBlockPos(), false);
             world.playSound(null, hit.getBlockPos(), SoundEvents.BAMBOO_WOOD_FALL, SoundSource.BLOCKS, 1.0F, 1.0F);
 
