@@ -51,6 +51,16 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
+    "mistletoe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "bountifulfares:mistletoe_tea_cup"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "torchflower": {
       "conditions": {
         "items": [
@@ -93,6 +103,9 @@
     ],
     [
       "torchflower"
+    ],
+    [
+      "mistletoe"
     ]
   ],
   "sends_telemetry_event": true

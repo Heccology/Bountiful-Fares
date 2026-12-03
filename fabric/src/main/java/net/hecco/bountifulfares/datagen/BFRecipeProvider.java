@@ -773,6 +773,7 @@ public class BFRecipeProvider extends FabricRecipeProvider {
         offerTeaRecipes(exporter, BFItems.HONEYSUCKLE_TEA_CUP.get(), BFBlocks.HONEYSUCKLE_CANDLE.get(), BFBlocks.HONEYSUCKLE.get());
         offerTeaRecipes(exporter, BFItems.BELLFLOWER_TEA_CUP.get(), BFBlocks.BELLFLOWER_CANDLE.get(), BFBlocks.VIOLET_BELLFLOWER.get());
         offerTeaRecipes(exporter, BFItems.TORCHFLOWER_TEA_CUP.get(), BFBlocks.TORCHFLOWER_CANDLE.get(), Items.TORCHFLOWER);
+        //offerTeaRecipes(exporter, BFItems.MISTLETOE_TEA_CUP.get(), BFBlocks.TORCHFLOWER_CANDLE.get(), BFBlocks.MISTLETOE.get());
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BFBlocks.WALNUT_CANDLE.get(), 1)
                 .define('S', Items.STRING)
                 .define('H', Items.HONEYCOMB)

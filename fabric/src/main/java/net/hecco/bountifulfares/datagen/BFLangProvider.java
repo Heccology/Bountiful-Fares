@@ -121,6 +121,7 @@ public class BFLangProvider extends FabricLanguageProvider {
         generate(translationBuilder, BFItems.HONEYSUCKLE_TEA_CUP.get(), "Honeysuckle Tea Cup");
         generate(translationBuilder, BFItems.BELLFLOWER_TEA_CUP.get(), "Bellflower Tea Cup");
         generate(translationBuilder, BFItems.TORCHFLOWER_TEA_CUP.get(), "Torchflower Tea Cup");
+        generate(translationBuilder, BFItems.MISTLETOE_TEA_CUP.get(), "Mistletoe Tea Cup");
 
         generate(translationBuilder, BFItems.MUSIC_DISC_CHATEAU.get(), "Music Disc");
         generate(translationBuilder, "item.bountifulfares.music_disc_chateau.desc", "Artyrian - Chateau");
@@ -139,6 +140,21 @@ public class BFLangProvider extends FabricLanguageProvider {
         generate(translationBuilder, "entity.bountifulfares.flour", "Flour");
 
         generate(translationBuilder, "effect.bountifulfares.acidic", "Acidic");
+        generate(translationBuilder, "effect.bountifulfares.acidic.description", "Increases the amplifier of all other effects applied. Reverts after Acidic is removed.");
+        generate(translationBuilder, "effect.bountifulfares.stupor", "Stupor");
+        generate(translationBuilder, "effect.bountifulfares.stupor.description", "Removes all effects and stops effects from applying for its duration.");
+        generate(translationBuilder, "effect.bountifulfares.restoration", "Restoration");
+        generate(translationBuilder, "effect.bountifulfares.restoration.description", "Regenerates health up to the health the player or mob had when this was applied.");
+        generate(translationBuilder, "effect.bountifulfares.enrichment", "Enrichment");
+        generate(translationBuilder, "effect.bountifulfares.enrichment.description", "Minor buffs to most stats.");
+        generate(translationBuilder, "effect.bountifulfares.ebullience", "Ebullience");
+        generate(translationBuilder, "effect.bountifulfares.ebullience.description", "Negates exhaustion from actions like mining or walking.");
+        generate(translationBuilder, "effect.bountifulfares.sustentation", "Sustentation");
+        generate(translationBuilder, "effect.bountifulfares.sustentation.description", "Has a chance to heal the player when eating food, based on the food's saturation.");
+        generate(translationBuilder, "effect.bountifulfares.appetite", "Appetite");
+        generate(translationBuilder, "effect.bountifulfares.appetite.description", "Reduces the time needed to consume food, and removes the movement slowdown while eating.");
+//      generate(translationBuilder, "effect.bountifulfares.gorging", "Gorging"); lmaooooooooooooooooooo - artyrian
+
         generate(translationBuilder, "item.minecraft.potion.effect.bountifulfares.acidic", "Potion of Acidity");
         generate(translationBuilder, "item.minecraft.potion.effect.bountifulfares.long_acidic", "Potion of Acidity");
         generate(translationBuilder, "item.minecraft.potion.effect.bountifulfares.strong_acidic", "Potion of Acidity");
@@ -151,8 +167,7 @@ public class BFLangProvider extends FabricLanguageProvider {
         generate(translationBuilder, "item.minecraft.tipped_arrow.effect.bountifulfares.acidic", "Arrow of Acidity");
         generate(translationBuilder, "item.minecraft.tipped_arrow.effect.bountifulfares.long_acidic", "Arrow of Acidity");
         generate(translationBuilder, "item.minecraft.tipped_arrow.effect.bountifulfares.strong_acidic", "Arrow of Acidity");
-        generate(translationBuilder, "effect.bountifulfares.acidic.description", "Increases the amplifier of all other effects applied. Reverts after Acidic is removed.");
-        generate(translationBuilder, "effect.bountifulfares.stupor", "Stupor");
+
         generate(translationBuilder, "item.minecraft.potion.effect.bountifulfares.stupor", "Potion of Stupor");
         generate(translationBuilder, "item.minecraft.potion.effect.bountifulfares.long_stupor", "Potion of Stupor");
         generate(translationBuilder, "item.minecraft.splash_potion.effect.bountifulfares.stupor", "Splash Potion of Stupor");
@@ -161,15 +176,6 @@ public class BFLangProvider extends FabricLanguageProvider {
         generate(translationBuilder, "item.minecraft.lingering_potion.effect.bountifulfares.long_stupor", "Lingering Potion of Stupor");
         generate(translationBuilder, "item.minecraft.tipped_arrow.effect.bountifulfares.stupor", "Arrow of Stupor");
         generate(translationBuilder, "item.minecraft.tipped_arrow.effect.bountifulfares.long_stupor", "Arrow of Stupor");
-        generate(translationBuilder, "effect.bountifulfares.stupor.description", "Removes all effects and stops effects from applying for its duration.");
-
-
-        generate(translationBuilder, "effect.bountifulfares.restoration", "Restoration");
-        generate(translationBuilder, "effect.bountifulfares.restoration.description", "Regenerates health up to the health the player or mob had when this was applied.");
-        generate(translationBuilder, "effect.bountifulfares.enrichment", "Enrichment");
-        generate(translationBuilder, "effect.bountifulfares.enrichment.description", "Minor buffs to most stats.");
-
-
 
 //        generate(translationBuilder, TrellisUtil.getTrellisFromVariant(BFTrellises.OAK), "Oak Trellis");
 //        generate(translationBuilder, TrellisUtil.getTrellisFromVariant(BFTrellises.SPRUCE));
@@ -212,16 +218,7 @@ public class BFLangProvider extends FabricLanguageProvider {
 //
 //        generate(translationBuilder, TrellisUtil.getTrellisFromVariant(DungeonsDelightBlocks.WORMWOOD));
 
-
-
         generate(translationBuilder, BFBlocks.MAIZE_CROP.get(), "Maize");
-
-
-
-        generate(translationBuilder, "effect.bountifulfares.ebullience", "Ebullience");
-        generate(translationBuilder, "effect.bountifulfares.ebullience.description", "Negates exhaustion from actions like mining or walking.");
-//        generate(translationBuilder, "effect.bountifulfares.gorging", "Gorging");
-
 
         generateJackOStraw(translationBuilder, BFBlocks.JACK_O_STRAWS.get(DyeColor.RED).get(), "Red");
         generateJackOStraw(translationBuilder, BFBlocks.JACK_O_STRAWS.get(DyeColor.ORANGE).get(), "Orange");

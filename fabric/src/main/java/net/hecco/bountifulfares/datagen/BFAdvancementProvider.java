@@ -361,6 +361,7 @@ public class BFAdvancementProvider extends FabricAdvancementProvider {
                 .addCriterion("honeysuckle", InventoryChangeTrigger.TriggerInstance.hasItems(BFItems.HONEYSUCKLE_TEA_CUP.get()))
                 .addCriterion("bellflower", InventoryChangeTrigger.TriggerInstance.hasItems(BFItems.BELLFLOWER_TEA_CUP.get()))
                 .addCriterion("torchflower", InventoryChangeTrigger.TriggerInstance.hasItems(BFItems.TORCHFLOWER_TEA_CUP.get()))
+                .addCriterion("mistletoe", InventoryChangeTrigger.TriggerInstance.hasItems(BFItems.MISTLETOE_TEA_CUP.get()))
                 .save(consumer, BountifulFares.MOD_ID + ":obtain_tea_blends");
         AdvancementHolder place_all_tea_candles = Advancement.Builder.advancement()
                 .display(new DisplayInfo(new ItemStack(BFBlocks.GREEN_TEA_CANDLE.get()),

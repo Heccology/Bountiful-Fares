@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "bountifulfares:block/hoary_apple_sapling"
+  }
+}

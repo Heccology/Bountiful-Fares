@@ -306,6 +306,7 @@ public class BFItemGroupAdditions {
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.MILK_BUCKET, BFItems.HONEYSUCKLE_TEA_CUP.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.MILK_BUCKET, BFItems.BELLFLOWER_TEA_CUP.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.MILK_BUCKET, BFItems.TORCHFLOWER_TEA_CUP.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.MILK_BUCKET, BFItems.MISTLETOE_TEA_CUP.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.HONEY_BOTTLE, BFItems.MEAD_BOTTLE.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.BAKED_POTATO, BFItems.MUSHROOM_STUFFED_POTATO.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.BAKED_POTATO, BFItems.BERRY_STUFFED_POTATO.get().asItem().getDefaultInstance()));

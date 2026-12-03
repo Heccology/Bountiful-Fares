@@ -360,6 +360,7 @@ public class BFItemGroups {
                         entries.accept(BFItems.HONEYSUCKLE_TEA_CUP.get());
                         entries.accept(BFItems.BELLFLOWER_TEA_CUP.get());
                         entries.accept(BFItems.TORCHFLOWER_TEA_CUP.get());
+                        entries.accept(BFItems.MISTLETOE_TEA_CUP.get());
                         entries.accept(BFBlocks.GREEN_TEA_CANDLE.get());
                         entries.accept(BFBlocks.BLACK_TEA_CANDLE.get());
                         entries.accept(BFBlocks.CHAMOMILE_CANDLE.get());

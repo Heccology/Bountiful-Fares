@@ -6,6 +6,7 @@ import net.hecco.bountifulfares.registry.content.BFItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,6 +19,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.Level;
@@ -76,8 +78,14 @@ public class CleansingItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag type) {
         super.appendHoverText(stack, context, tooltip, type);
         if (Services.PLATFORM.get().getBoolConfigValue("effectTooltips")) {
-            PotionContents.addPotionTooltip(List.of(new MobEffectInstance(BFEffects.EBULLIENCE, 6000, 0, true, true)), tooltip::add, 1.0F, context.tickRate());
-            tooltip.add(CommonComponents.EMPTY);
+            FoodProperties food = stack.getComponents().get(DataComponents.FOOD);
+            if (food != null && !food.effects().isEmpty()) {
+                for (FoodProperties.PossibleEffect fx : food.effects()) {
+                    PotionContents.addPotionTooltip(List.of(fx.effect()), tooltip::add, 1.0F, context.tickRate());
+                }
+                tooltip.add(CommonComponents.EMPTY);
+            }
+
             tooltip.add(Component.translatable("tooltip.bountifulfares.removes").withStyle(ChatFormatting.GRAY));
             for (Holder<MobEffect> effect : effectsToRemove) {
                 tooltip.add(Component.translatable(effect.value().getDescriptionId().formatted(effect.value().getCategory().getTooltipFormatting())).withStyle(ChatFormatting.RED));

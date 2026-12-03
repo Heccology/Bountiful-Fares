@@ -377,6 +377,14 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "mistletoe_tea_cup": {
+      "conditions": {
+        "item": {
+          "items": "bountifulfares:mistletoe_tea_cup"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "mushroom_stuffed_potato": {
       "conditions": {
         "item": {
@@ -685,6 +693,9 @@
     ],
     [
       "torchflower_tea_bottle"
+    ],
+    [
+      "mistletoe_tea_cup"
     ],
     [
       "maize"
