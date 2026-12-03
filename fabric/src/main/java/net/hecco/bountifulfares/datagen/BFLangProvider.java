@@ -297,11 +297,11 @@ public class BFLangProvider extends FabricLanguageProvider {
 
         generate(translationBuilder, "tooltip.bountifulfares.dyeable", "Dyeable");
         generate(translationBuilder, "tooltip.bountifulfares.when_lit", "While lit:");
-        generate(translationBuilder, "tooltip.bountifulfares.removes", "Removes:");
+        generate(translationBuilder, "tooltip.bountifulfares.removes", "Cleanses:");
         generate(translationBuilder, "tooltip.bountifulfares.when_eaten", "When consumed:");
         generate(translationBuilder, "tooltip.bountifulfares.when_drunk", "When drunk:");
         generate(translationBuilder, "tooltip.bountifulfares.air_time", "Oxygen");
-        generate(translationBuilder, "tooltip.bountifulfares.removes_all_effects", "Removes all effects");
+        generate(translationBuilder, "tooltip.bountifulfares.removes_all_effects", "Cleanses all effects");
         generate(translationBuilder, "tooltip.bountifulfares.dilutes_negative_effects", "Dilutes negative effects");
         generate(translationBuilder, "tooltip.bountifulfares.shulker_tiffin.empty", "Empty");
         generate(translationBuilder, "tooltip.bountifulfares.shulker_tiffin.full", "Full");

@@ -1,6 +1,5 @@
 package net.hecco.bountifulfares.definition.item.custom;
 
-import net.hecco.bountifulfares.BountifulFares;
 import net.hecco.bountifulfares.definition.platform.Services;
 import net.hecco.bountifulfares.registry.content.BFEffects;
 import net.hecco.bountifulfares.registry.content.BFItems;
@@ -26,12 +25,12 @@ import net.minecraft.world.level.Level;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TeaBottleItem extends Item {
-    protected List<MobEffectInstance> removedEffects;
+public class CleansingItem extends Item {
+    protected ArrayList<Holder<MobEffect>> effectsToRemove;
 
-    public TeaBottleItem(List<MobEffectInstance> removedEffects, Properties settings) {
+    public CleansingItem(List<Holder<MobEffect>> removedEffects, Properties settings) {
         super(settings);
-        this.removedEffects = removedEffects;
+        this.effectsToRemove = new ArrayList<>(removedEffects);
     }
 
     public ItemStack finishUsingItem(ItemStack stack, Level world, LivingEntity user) {
@@ -39,7 +38,7 @@ public class TeaBottleItem extends Item {
         if (user instanceof ServerPlayer serverPlayerEntity) {
             CriteriaTriggers.CONSUME_ITEM.trigger(serverPlayerEntity, stack);
             serverPlayerEntity.awardStat(Stats.ITEM_USED.get(this));
-            for (Holder<MobEffect> effect : getStatusEffectsToRemove()) {
+            for (Holder<MobEffect> effect : effectsToRemove) {
                 user.removeEffect(effect);
             }
         }
@@ -53,12 +52,8 @@ public class TeaBottleItem extends Item {
                     playerEntity.drop(itemStack, false);
                 }
             }
-
             return stack;
         }
-    }
-    public ArrayList<Holder<MobEffect>> getStatusEffectsToRemove() {
-        return new ArrayList<>();
     }
 
     public UseAnim getUseAnimation(ItemStack stack) {
@@ -84,8 +79,8 @@ public class TeaBottleItem extends Item {
             PotionContents.addPotionTooltip(List.of(new MobEffectInstance(BFEffects.EBULLIENCE, 6000, 0, true, true)), tooltip::add, 1.0F, context.tickRate());
             tooltip.add(CommonComponents.EMPTY);
             tooltip.add(Component.translatable("tooltip.bountifulfares.removes").withStyle(ChatFormatting.GRAY));
-            for (MobEffectInstance effect : removedEffects) {
-                tooltip.add(Component.translatable(effect.getDescriptionId().formatted(effect.getEffect().value().getCategory().getTooltipFormatting())).withStyle(ChatFormatting.RED));
+            for (Holder<MobEffect> effect : effectsToRemove) {
+                tooltip.add(Component.translatable(effect.value().getDescriptionId().formatted(effect.value().getCategory().getTooltipFormatting())).withStyle(ChatFormatting.RED));
             }
         }
     }
