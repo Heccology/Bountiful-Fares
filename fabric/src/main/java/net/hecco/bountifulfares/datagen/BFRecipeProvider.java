@@ -1107,6 +1107,16 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .copyPrimaryToSecondary()
                 .unlockedBy(getHasName(Items.NETHER_GOLD_ORE), has(Items.NETHER_GOLD_ORE))
                 .save(exporter);
+        MillingRecipeBuilder.create(Items.SANDSTONE, Items.SAND, 2, GristmillBookCategory.MINERALS)
+                .group("sand")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.SANDSTONE), has(Items.SANDSTONE))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.RED_SANDSTONE, Items.RED_SAND, 2, GristmillBookCategory.MINERALS)
+                .group("red_sand")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.RED_SANDSTONE), has(Items.RED_SANDSTONE))
+                .save(exporter);
         MillingRecipeBuilder.create(Items.SHORT_GRASS, BFItems.GRASS_SEEDS.get(), 1, GristmillBookCategory.MATERIALS)
                 .group("grass_seeds")
                 .copyPrimaryToSecondary()
