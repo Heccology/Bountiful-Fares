@@ -4,6 +4,7 @@ import net.hecco.bountifulfares.definition.block.custom.InfusedCandleBlock;
 import net.hecco.bountifulfares.definition.platform.Services;
 import net.hecco.bountifulfares.registry.content.BFBlockEntities;
 import net.hecco.bountifulfares.registry.content.BFEffects;
+import net.hecco.bountifulfares.registry.tags.BFEffectTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
@@ -30,11 +31,13 @@ public class ChamomileCandleBlockEntity extends BlockEntity {
             if (state.getValue(isLit)) {
                 if (!world.isClientSide() && !list.isEmpty()) {
                     for (Player playerEntity : list) {
-                        MobEffectInstance existingEffect = playerEntity.getEffect(BFEffects.SATED);
-                        if (existingEffect == null) {
-                            playerEntity.addEffect(new MobEffectInstance(BFEffects.SATED, 50, 0, true, false, true));
-                        } else if (existingEffect.isAmbient() || existingEffect.getAmplifier() < 0 || existingEffect.endsWithin(50)) {
-                            playerEntity.addEffect(new MobEffectInstance(BFEffects.SATED, 50, 0, true, false, true));
+                        if (playerEntity.getActiveEffects().stream().noneMatch(instance -> instance.getEffect().is(BFEffectTags.APERITIF_EFFECTS))) {
+                            MobEffectInstance existingEffect = playerEntity.getEffect(BFEffects.SATED);
+                            if (existingEffect == null) {
+                                playerEntity.addEffect(new MobEffectInstance(BFEffects.SATED, 50, 0, true, false, true));
+                            } else if (existingEffect.isAmbient() || existingEffect.getAmplifier() < 0 || existingEffect.endsWithin(50)) {
+                                playerEntity.addEffect(new MobEffectInstance(BFEffects.SATED, 50, 0, true, false, true));
+                            }
                         }
                     }
                 }

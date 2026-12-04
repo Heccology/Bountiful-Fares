@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mistletoe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "bountifulfares:mistletoe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bountifulfares:mistletoe_tea_cup"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mistletoe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bountifulfares:mistletoe_tea_cup"
+    ]
+  }
+}

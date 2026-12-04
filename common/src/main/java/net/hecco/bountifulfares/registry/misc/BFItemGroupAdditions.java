@@ -211,7 +211,8 @@ public class BFItemGroupAdditions {
         FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.CHAMOMILE_CANDLE.get(), BFBlocks.HONEYSUCKLE_CANDLE.get().asItem().getDefaultInstance()));
         FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.HONEYSUCKLE_CANDLE.get(), BFBlocks.BELLFLOWER_CANDLE.get().asItem().getDefaultInstance()));
         FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.BELLFLOWER_CANDLE.get(), BFBlocks.TORCHFLOWER_CANDLE.get().asItem().getDefaultInstance()));
-        FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.TORCHFLOWER_CANDLE.get(), BFBlocks.WALNUT_CANDLE.get().asItem().getDefaultInstance()));
+        FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.TORCHFLOWER_CANDLE.get(), BFBlocks.MISTLETOE_CANDLE.get().asItem().getDefaultInstance()));
+        FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.MISTLETOE_CANDLE.get(), BFBlocks.WALNUT_CANDLE.get().asItem().getDefaultInstance()));
         FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.WALNUT_CANDLE.get(), BFBlocks.FERMENTATION_VESSEL.get().asItem().getDefaultInstance()));
         FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.FERMENTATION_VESSEL.get(), BFBlocks.COCONUT_CANDLE.get().asItem().getDefaultInstance()));
         FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.COCONUT_CANDLE.get(), BFBlocks.GOLDEN_APPLE_SAPLING.get().asItem().getDefaultInstance()));

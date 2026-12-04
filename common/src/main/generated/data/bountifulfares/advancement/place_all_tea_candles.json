@@ -56,6 +56,17 @@
       },
       "trigger": "minecraft:placed_block"
     },
+    "mistletoe": {
+      "conditions": {
+        "location": [
+          {
+            "block": "bountifulfares:mistletoe_candle",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
     "torchflower": {
       "conditions": {
         "location": [
@@ -110,6 +121,9 @@
     ],
     [
       "torchflower"
+    ],
+    [
+      "mistletoe"
     ],
     [
       "walnut"

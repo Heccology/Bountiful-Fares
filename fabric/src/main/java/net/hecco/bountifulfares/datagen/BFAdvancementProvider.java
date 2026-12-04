@@ -377,6 +377,7 @@ public class BFAdvancementProvider extends FabricAdvancementProvider {
                 .addCriterion("honeysuckle", ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(BFBlocks.HONEYSUCKLE_CANDLE.get()))
                 .addCriterion("bellflower", ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(BFBlocks.BELLFLOWER_CANDLE.get()))
                 .addCriterion("torchflower", ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(BFBlocks.TORCHFLOWER_CANDLE.get()))
+                .addCriterion("mistletoe", ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(BFBlocks.MISTLETOE_CANDLE.get()))
                 .addCriterion("walnut", ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(BFBlocks.WALNUT_CANDLE.get()))
                 .save(consumer, BountifulFares.MOD_ID + ":place_all_tea_candles");
         AdvancementHolder obtain_walnut = Advancement.Builder.advancement()

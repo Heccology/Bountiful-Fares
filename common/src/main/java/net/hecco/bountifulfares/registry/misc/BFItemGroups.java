@@ -343,6 +343,7 @@ public class BFItemGroups {
                         entries.accept(BFBlocks.HONEYSUCKLE.get());
                         entries.accept(BFBlocks.VIOLET_BELLFLOWER.get());
                         entries.accept(BFBlocks.MISTLETOE.get());
+                        entries.accept(BFBlocks.MISTLETOE_LANTERN.get());
                         entries.accept(BFBlocks.SPONGEKIN.get());
                         entries.accept(BFItems.SPONGEKIN_SLICE.get());
                         entries.accept(BFBlocks.PRISMARINE_BLOSSOM.get());
@@ -366,6 +367,7 @@ public class BFItemGroups {
                         entries.accept(BFBlocks.HONEYSUCKLE_CANDLE.get());
                         entries.accept(BFBlocks.BELLFLOWER_CANDLE.get());
                         entries.accept(BFBlocks.TORCHFLOWER_CANDLE.get());
+                        entries.accept(BFBlocks.MISTLETOE_CANDLE.get());
                         entries.accept(BFBlocks.WALNUT_CANDLE.get());
                         entries.accept(BFBlocks.FERMENTATION_VESSEL.get());
                         entries.accept(BFItems.ELDERBERRY_WINE_BOTTLE.get());

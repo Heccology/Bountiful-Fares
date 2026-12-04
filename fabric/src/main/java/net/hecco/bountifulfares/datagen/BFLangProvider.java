@@ -121,6 +121,7 @@ public class BFLangProvider extends FabricLanguageProvider {
         generate(translationBuilder, BFItems.BELLFLOWER_TEA_CUP.get(), "Bellflower Tea Cup");
         generate(translationBuilder, BFItems.TORCHFLOWER_TEA_CUP.get(), "Torchflower Tea Cup");
         generate(translationBuilder, BFItems.MISTLETOE_TEA_CUP.get(), "Mistletoe Tea Cup");
+        generate(translationBuilder, BFItems.COOKED_TURNIP.get(), "Turnip Steak");
 
         generate(translationBuilder, BFItems.MUSIC_DISC_CHATEAU.get(), "Music Disc");
         generate(translationBuilder, "item.bountifulfares.music_disc_chateau.desc", "Artyrian - Chateau");
@@ -626,10 +627,11 @@ public class BFLangProvider extends FabricLanguageProvider {
         generateTag(translationBuilder, BFItemTags.PICKETS, "Pickets");
         generateTag(translationBuilder, BFItemTags.MULCH, "Mulches");
         generateTag(translationBuilder, BFItemTags.SUGAR_INGREDIENTS, "Sugar Ingredients");
-        generateTag(translationBuilder, BFItemTags.CERAMIC_DISH_BLACKLIST, "Inedible On Ceramic Dish");
+        generateTag(translationBuilder, BFItemTags.CERAMIC_DISH_BLACKLIST, "Inedible On Ceramic Dishes");
         generateTag(translationBuilder, BFItemTags.TIFFINS, "Tiffins");
         generateTag(translationBuilder, BFItemTags.SPONGEKIN_INGREDIENTS, "Spongekin Ingredients");
         generateTag(translationBuilder, BFItemTags.BEETROOT_INGREDIENTS, "Beetroot Ingredient");
+        generateTag(translationBuilder, BFItemTags.COOKED_MEAT_INGREDIENTS, "Cooked Meat Ingredient");
         generateTag(translationBuilder, BFItemTags.TIFFIN_FOOD_WHITELIST, "Storeable Inside Shulker Tiffin");
         generateTag(translationBuilder, BFItemTags.FERMENTATION_WATER_SOURCES, "Fermentation Vessel Water Sources");
         generateTag(translationBuilder, BFItemTags.FOOD_CONTAINERS_TIFFINS_CAN_HOLD, "Food Containers Storeable Inside Shulker Tiffin");

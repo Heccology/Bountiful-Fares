@@ -66,6 +66,10 @@ public class BFBlockEntities {
             () -> NLServices.REGISTRY.createBlockEntity(TorchflowerCandleBlockEntity::new, TORCHFLOWER_CANDLE)
     );
 
+    public static final Supplier<BlockEntityType<MistletoeCandleBlockEntity>> MISTLETOE_CANDLE_BLOCK_ENTITY = NLServices.REGISTRY.registerBlockEntityType(BountifulFares.MOD_ID, "mistletoe_candle_entity",
+            () -> NLServices.REGISTRY.createBlockEntity(MistletoeCandleBlockEntity::new, MISTLETOE_CANDLE)
+    );
+
     public static final Supplier<BlockEntityType<WalnutCandleBlockEntity>> WALNUT_CANDLE_BLOCK_ENTITY = NLServices.REGISTRY.registerBlockEntityType(BountifulFares.MOD_ID, "walnut_candle_entity",
             () -> NLServices.REGISTRY.createBlockEntity(WalnutCandleBlockEntity::new, WALNUT_CANDLE)
     );

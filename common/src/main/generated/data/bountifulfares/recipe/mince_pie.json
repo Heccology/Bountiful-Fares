@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "c:foods/cooked_meat"
+      "tag": "bountifulfares:cooked_meat_ingredients"
     },
     {
       "tag": "c:flour"

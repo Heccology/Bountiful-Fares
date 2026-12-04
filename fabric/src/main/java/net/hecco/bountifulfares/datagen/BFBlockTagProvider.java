@@ -283,6 +283,7 @@ public class BFBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(BFBlocks.HONEYSUCKLE_CANDLE.get())
                 .add(BFBlocks.BELLFLOWER_CANDLE.get())
                 .add(BFBlocks.TORCHFLOWER_CANDLE.get())
+                .add(BFBlocks.MISTLETOE_CANDLE.get())
                 .add(BFBlocks.WALNUT_CANDLE.get());
 
         getOrCreateTagBuilder(BFBlockTags.APPLE_LEAVES).add(BFBlocks.APPLE_LEAVES.get(), BFBlocks.FLOWERING_APPLE_LEAVES.get());

@@ -88,5 +88,5 @@ public class BountifulFares {
 	//RIP diemant yunidieer :(
 	//bountifulfares:cup is better than stupid ah bountifulfares:jar (update as of 12/3/26: IT MIGHT SEEM CRAZY WHAT IM AB TO SAY - Artyrian)
 	//i am here too guys -- Zeus
-	//1 character as said... wait this is more than one now also take this merge arty fuck you
+	//1 character as said... wait this is more than one now also take this merge arty
 }

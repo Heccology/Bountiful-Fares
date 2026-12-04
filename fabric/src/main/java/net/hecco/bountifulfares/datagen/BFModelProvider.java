@@ -422,6 +422,7 @@ public class BFModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(BFBlocks.GREEN_TEA_CANDLE.get().asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFBlocks.COCONUT_CANDLE.get().asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFBlocks.TORCHFLOWER_CANDLE.get().asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFBlocks.MISTLETOE_CANDLE.get().asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFBlocks.HONEYSUCKLE_CANDLE.get().asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFBlocks.WALNUT_CANDLE.get().asItem(), ModelTemplates.FLAT_ITEM);
 

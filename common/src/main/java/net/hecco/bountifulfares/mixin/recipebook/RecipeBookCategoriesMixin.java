@@ -1,7 +1,5 @@
 package net.hecco.bountifulfares.mixin.recipebook;
 
-import com.google.common.collect.ImmutableMap;
-import net.hecco.bountifulfares.BountifulFares;
 import net.hecco.bountifulfares.registry.misc.BFRecipeBookCategories;
 import net.hecco.bountifulfares.registry.misc.BFRecipeBookTypes;
 import net.minecraft.client.RecipeBookCategories;
@@ -40,7 +38,7 @@ public class RecipeBookCategoriesMixin {
             opcode = 179, // PUTSTATIC
             target = "Lnet/minecraft/client/RecipeBookCategories;$VALUES:[Lnet/minecraft/client/RecipeBookCategories;",
             shift = At.Shift.AFTER))
-    private static void bountifulfares$yesICopiedThisFromDungeonsDelightIArtyrianFuckingMADETHIS(CallbackInfo ci) {
+    private static void bountifulfares$recipeBookCategories(CallbackInfo ci) {
         var values = new ArrayList<>(Arrays.asList($VALUES));
         var last = values.get(values.size() - 1);
         int i = last.ordinal() + 1;

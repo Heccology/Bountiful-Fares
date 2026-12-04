@@ -772,6 +772,7 @@ public class BFRecipeProvider extends FabricRecipeProvider {
         offerTeaRecipes(exporter, BFItems.HONEYSUCKLE_TEA_CUP.get(), BFBlocks.HONEYSUCKLE_CANDLE.get(), BFBlocks.HONEYSUCKLE.get());
         offerTeaRecipes(exporter, BFItems.BELLFLOWER_TEA_CUP.get(), BFBlocks.BELLFLOWER_CANDLE.get(), BFBlocks.VIOLET_BELLFLOWER.get());
         offerTeaRecipes(exporter, BFItems.TORCHFLOWER_TEA_CUP.get(), BFBlocks.TORCHFLOWER_CANDLE.get(), Items.TORCHFLOWER);
+        offerTeaRecipes(exporter, BFItems.MISTLETOE_TEA_CUP.get(), BFBlocks.MISTLETOE_CANDLE.get(), BFBlocks.MISTLETOE.get().asItem());
         //offerTeaRecipes(exporter, BFItems.MISTLETOE_TEA_CUP.get(), BFBlocks.TORCHFLOWER_CANDLE.get(), BFBlocks.MISTLETOE.get());
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BFBlocks.WALNUT_CANDLE.get(), 1)
                 .define('S', Items.STRING)
@@ -807,13 +808,13 @@ public class BFRecipeProvider extends FabricRecipeProvider {
         offerTartAndPieRecipe(exporter, BFBlocks.MELON_PIE.get(), Items.MELON_SLICE);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFBlocks.MINCE_PIE.get())
-                .requires(BFItemTags.C_COOKED_MEAT)
+                .requires(BFItemTags.COOKED_MEAT_INGREDIENTS)
                 .requires(BFItemTags.C_FLOUR)
                 .requires(Items.EGG)
                 .requires(BFItemTags.C_WALNUTS)
                 .unlockedBy(getHasName(BFItems.FLOUR.get()), has(BFItemTags.C_FLOUR))
                 .unlockedBy(getHasName(Items.EGG), has(Items.EGG))
-                .unlockedBy("has_meat", has(BFItemTags.C_COOKED_MEAT))
+                .unlockedBy("has_meat", has(BFItemTags.COOKED_MEAT_INGREDIENTS))
                 .save(exporter);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BFBlocks.FELDSPAR_BLOCK.get())

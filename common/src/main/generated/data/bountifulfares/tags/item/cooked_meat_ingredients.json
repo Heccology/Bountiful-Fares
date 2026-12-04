@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/cooked_meat",
+      "required": false
+    },
+    "bountifulfares:cooked_turnip"
+  ]
+}

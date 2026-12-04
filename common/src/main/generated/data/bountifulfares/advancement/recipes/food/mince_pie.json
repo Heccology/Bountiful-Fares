@@ -25,7 +25,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:foods/cooked_meat"
+            "items": "#bountifulfares:cooked_meat_ingredients"
           }
         ]
       },

@@ -62,6 +62,7 @@ public class BFItemTags {
     public static final TagKey<Item> SPONGEKIN_INGREDIENTS = createItemTag("spongekin_ingredients");
     public static final TagKey<Item> BEETROOT_INGREDIENTS = createItemTag("beetroot_ingredients");
     public static final TagKey<Item> SUGAR_INGREDIENTS = createItemTag("sugar_ingredients");
+    public static final TagKey<Item> COOKED_MEAT_INGREDIENTS = createItemTag("cooked_meat_ingredients");
 
     //Technical Tags
     public static final TagKey<Item> JACK_O_STRAW_LIGHTABLE = createItemTag("jack_o_straw_lightable");

@@ -265,6 +265,7 @@ public class BFItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(BFBlocks.HONEYSUCKLE_CANDLE.get().asItem())
                 .add(BFBlocks.BELLFLOWER_CANDLE.get().asItem())
                 .add(BFBlocks.TORCHFLOWER_CANDLE.get().asItem())
+                .add(BFBlocks.MISTLETOE_CANDLE.get().asItem())
                 .add(BFBlocks.WALNUT_CANDLE.get().asItem())
                 .add(BFBlocks.COCONUT_CANDLE.get().asItem());
 
@@ -490,6 +491,11 @@ public class BFItemTagProvider extends FabricTagProvider.ItemTagProvider {
         getOrCreateTagBuilder(BFItemTags.SUGAR_INGREDIENTS)
                 .add(Items.SUGAR)
                 .add(Items.HONEY_BOTTLE)
+        ;
+
+        getOrCreateTagBuilder(BFItemTags.COOKED_MEAT_INGREDIENTS)
+                .addOptionalTag(BFItemTags.C_COOKED_MEAT)
+                .add(BFItems.COOKED_TURNIP.get())
         ;
 
         getOrCreateTagBuilder(ItemTags.DIRT)
