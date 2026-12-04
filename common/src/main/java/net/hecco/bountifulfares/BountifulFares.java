@@ -62,6 +62,7 @@ public class BountifulFares {
 		BFTrunkPlacerTypes.registerTrunkPlacers();
 		BFFeatures.register();
 		BFMenus.registerScreenHandlers();
+		BFAttributes.registerAttributes();
 		BFEntities.registerEntities();
 		BFDamageTypes.registerDamageTypes();
 		BFItemGroups.registerItemGroups();

@@ -578,6 +578,10 @@ public class BFLangProvider extends FabricLanguageProvider {
 
         generate(translationBuilder, "death.attack.falling_coconut", "%1$s was bonked too hard");
 
+        generate(translationBuilder, "attribute.bountifulfares.exhaustion_negation", "Exhaustion Negation");
+        generate(translationBuilder, "attribute.bountifulfares.eating_speed", "Consume Speed");
+        generate(translationBuilder, "effect.bountifulfares.sustentation.effect_desc", "Heal When Eating Food");
+
         generate(translationBuilder, "bountifulfares.milling", "Milling");
         generate(translationBuilder, "bountifulfares.fermenting", "Fermenting");
         generate(translationBuilder, "bountifulfares.prismarine_propagation", "Prismarine Propagation");
