@@ -43,7 +43,7 @@ public abstract class AcidicAndStuporLivingEntityMixin {
     @Shadow
     protected abstract void onEffectUpdated(MobEffectInstance effectInstance, boolean forced, @Nullable Entity entity);
 
-    @Inject(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD"))
+    @Inject(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD")) //TODO: fix teas not properly removing acidic, acidified effects still keep their higher levels
     private void bountifulfares$acidicApply(MobEffectInstance effectInstance, Entity entity, CallbackInfoReturnable<Boolean> cir) {
         if (effectInstance.getEffect() == BFEffects.STUPOR) {
             ArrayList<Holder<MobEffect>> removedEffects = new ArrayList<>();
