@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class PlayerMixin {
 
     @Inject(method = "causeFoodExhaustion", at = @At("HEAD"), cancellable = true)
-    private void bountifulfares$ebullienceNegation(float exhaustion, CallbackInfo ci) {
-        if (((Player)(Object)this).hasEffect(BFEffects.EBULLIENCE)) {
+    private void bountifulfares$satedNegation(float exhaustion, CallbackInfo ci) {
+        if (((Player)(Object)this).hasEffect(BFEffects.SATED)) {
             ci.cancel();
         }
     }

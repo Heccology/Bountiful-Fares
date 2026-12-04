@@ -416,7 +416,7 @@
   "death.attack.falling_coconut": "%1$sは強く頭を打たれた",
   "effect.bountifulfares.acidic": "酸性",
   "effect.bountifulfares.acidic.description": "他のすべての効果を強化します。この効果が切れると元に戻ります。",
-  "effect.bountifulfares.ebullience": "熱気",
+  "effect.bountifulfares.sated": "熱気",
   "effect.bountifulfares.ebullience.description": "疲労が無効化され、走ったり泳いだりしても満腹度を消費しなくなります。",
   "effect.bountifulfares.enrichment": "充実",
   "effect.bountifulfares.enrichment.description": "ステータスを少しだけ強化します。",

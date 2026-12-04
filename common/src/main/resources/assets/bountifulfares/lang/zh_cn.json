@@ -418,7 +418,7 @@
   "death.attack.falling_coconut": "%1$s被砸成了凹字形",
   "effect.bountifulfares.acidic": "酸度",
   "effect.bountifulfares.acidic.description": "放大所有其他效果的等级，当酸性效果结束后恢复原有等级。",
-  "effect.bountifulfares.ebullience": "精神饱满",
+  "effect.bountifulfares.sated": "精神饱满",
   "effect.bountifulfares.ebullience.description": "抵消挖掘、行走等动作带来的疲惫感。",
   "effect.bountifulfares.enrichment": "营养富集",
   "effect.bountifulfares.enrichment.description": "轻微增强大多数实体属性。",

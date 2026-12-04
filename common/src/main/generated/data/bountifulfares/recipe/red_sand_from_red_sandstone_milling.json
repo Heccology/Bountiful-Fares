@@ -1,0 +1,18 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:red_sandstone"
+  },
+  "primary": {
+    "count": 2,
+    "id": "minecraft:red_sand"
+  },
+  "primary_category": "minerals",
+  "primary_group": "red_sand",
+  "secondary": {
+    "count": 2,
+    "id": "minecraft:red_sand"
+  },
+  "secondary_category": "minerals",
+  "secondary_group": "red_sand"
+}

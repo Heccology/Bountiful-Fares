@@ -1,6 +1,5 @@
 package net.hecco.bountifulfares.definition.block.entity;
 
-import net.hecco.bountifulfares.BountifulFares;
 import net.hecco.bountifulfares.definition.block.custom.InfusedCandleBlock;
 import net.hecco.bountifulfares.definition.platform.Services;
 import net.hecco.bountifulfares.registry.content.BFBlockEntities;
@@ -31,11 +30,11 @@ public class ChamomileCandleBlockEntity extends BlockEntity {
             if (state.getValue(isLit)) {
                 if (!world.isClientSide() && !list.isEmpty()) {
                     for (Player playerEntity : list) {
-                        MobEffectInstance existingEffect = playerEntity.getEffect(BFEffects.EBULLIENCE);
+                        MobEffectInstance existingEffect = playerEntity.getEffect(BFEffects.SATED);
                         if (existingEffect == null) {
-                            playerEntity.addEffect(new MobEffectInstance(BFEffects.EBULLIENCE, 50, 0, true, false, true));
+                            playerEntity.addEffect(new MobEffectInstance(BFEffects.SATED, 50, 0, true, false, true));
                         } else if (existingEffect.isAmbient() || existingEffect.getAmplifier() < 0 || existingEffect.endsWithin(50)) {
-                            playerEntity.addEffect(new MobEffectInstance(BFEffects.EBULLIENCE, 50, 0, true, false, true));
+                            playerEntity.addEffect(new MobEffectInstance(BFEffects.SATED, 50, 0, true, false, true));
                         }
                     }
                 }

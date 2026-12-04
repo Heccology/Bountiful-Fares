@@ -146,8 +146,8 @@ public class BFLangProvider extends FabricLanguageProvider {
         generate(translationBuilder, "effect.bountifulfares.restoration.description", "Regenerates health up to the health the player or mob had when this was applied.");
         generate(translationBuilder, "effect.bountifulfares.enrichment", "Enrichment");
         generate(translationBuilder, "effect.bountifulfares.enrichment.description", "Minor buffs to most stats.");
-        generate(translationBuilder, "effect.bountifulfares.ebullience", "Ebullience");
-        generate(translationBuilder, "effect.bountifulfares.ebullience.description", "Negates exhaustion from actions like mining or walking.");
+        generate(translationBuilder, "effect.bountifulfares.sated", "Sated");
+        generate(translationBuilder, "effect.bountifulfares.sated.description", "Negates exhaustion from actions like mining or running.");
         generate(translationBuilder, "effect.bountifulfares.sustentation", "Sustentation");
         generate(translationBuilder, "effect.bountifulfares.sustentation.description", "Has a chance to heal the player when eating food, based on the food's saturation.");
         generate(translationBuilder, "effect.bountifulfares.appetite", "Appetite");

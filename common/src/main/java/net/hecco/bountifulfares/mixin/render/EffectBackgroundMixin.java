@@ -38,13 +38,16 @@ public abstract class EffectBackgroundMixin {
     @Unique
     private static final ResourceLocation APERITIF_EFFECT_BACKGROUND_TEXTURE = ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "hud/aperitif_effect_background");
     @Unique
-    private static final ResourceLocation APERITIF_EFFECT_BACKGROUND_AMBIENT_TEXTURE = ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "hud/aperitif_effect_background_ambient");
+    private static final ResourceLocation ACIDIFIED_APERITIF_EFFECT_BACKGROUND_TEXTURE = ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "hud/acidified_aperitif_effect_background");
 
     @ModifyArg(method = "renderEffects", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lnet/minecraft/resources/ResourceLocation;IIII)V"), index = 0)
     private ResourceLocation bountifulfares$renderAcidifiedBackgrounds(ResourceLocation sprite, @Local MobEffectInstance effect) {
         if (Services.PLATFORM.get().getBoolConfigValue("acidifiedEffectIconEffects")) {
             Collection<MobEffectInstance> collection = this.minecraft.player.getActiveEffects();
             if (collection.stream().map(MobEffectInstance::getEffect).collect(Collectors.toSet()).contains(BFEffects.ACIDIC) && effect.getEffect().value() != BFEffects.ACIDIC.value() && !effect.getEffect().is(BFEffectTags.ACIDIC_BLACKLIST)) {
+                if (effect.getEffect().is(BFEffectTags.APERITIF_EFFECTS)) {
+                    return ACIDIFIED_APERITIF_EFFECT_BACKGROUND_TEXTURE;
+                }
                 if (sprite.equals(EFFECT_BACKGROUND_AMBIENT_SPRITE)) {
                     return ACIDFIED_EFFECT_BACKGROUND_AMBIENT_TEXTURE;
                 }

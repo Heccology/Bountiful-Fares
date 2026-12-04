@@ -510,7 +510,7 @@
   "death.attack.falling_coconut": "%1$s был раздавлен кокосом",
   "effect.bountifulfares.acidic": "Кислотность",
   "effect.bountifulfares.acidic.description": "Усиляет уровень всех других активных эффектов. Если Кислотность изчезает, усиление пропадает.",
-  "effect.bountifulfares.ebullience": "Энтузиазм",
+  "effect.bountifulfares.sated": "Энтузиазм",
   "effect.bountifulfares.ebullience.description": "Такие действия, как копание и бег, не расходуют сытость.",
   "effect.bountifulfares.enrichment": "Обогащение",
   "effect.bountifulfares.enrichment.description": "Небольшие усиления к большинству характеристик.",

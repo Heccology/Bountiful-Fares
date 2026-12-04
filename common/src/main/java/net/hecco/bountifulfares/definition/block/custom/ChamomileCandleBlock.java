@@ -14,7 +14,7 @@ import org.jetbrains.annotations.Nullable;
 public class ChamomileCandleBlock extends InfusedCandleBlock{
 
     public ChamomileCandleBlock(Properties settings) {
-        super(BFEffects.EBULLIENCE, settings);
+        super(BFEffects.SATED, settings);
     }
 
     @Override

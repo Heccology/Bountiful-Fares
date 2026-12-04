@@ -22,12 +22,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
 
 @Mixin(LivingEntity.class)
-public abstract class LivingEntityMixin {
+public abstract class AcidicAndStuporLivingEntityMixin {
 
     @Shadow @Final
     private Map<Holder<MobEffect>, MobEffectInstance> activeEffects;

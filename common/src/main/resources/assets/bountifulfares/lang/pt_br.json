@@ -418,7 +418,7 @@
   "death.attack.falling_coconut": "%1$s levou uma cocada muito forte no coco",
   "effect.bountifulfares.acidic": "Acidez",
   "effect.bountifulfares.acidic.description": "Aumenta o amplificador de todos os outros efeitos aplicados. É revertido quando o efeito Acidez é removido.",
-  "effect.bountifulfares.ebullience": "Entusiasmo",
+  "effect.bountifulfares.sated": "Entusiasmo",
   "effect.bountifulfares.ebullience.description": "Nega a exaustão de ações como minerar ou andar.",
   "effect.bountifulfares.enrichment": "Enriquecimento",
   "effect.bountifulfares.enrichment.description": "Pequenos aumentos na maioria dos atributos.",

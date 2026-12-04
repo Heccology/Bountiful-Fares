@@ -79,6 +79,21 @@ public abstract class GuiHeartsMixin
         hearts.add(bf_restoration);
         i++;
 
+        var bf_sustentation = newHeartType(
+                "BOUNTIFUL_FARES_SUSTENTATION",
+                last.ordinal() + i,
+                ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "hud/heart/sustentation_full"),
+                ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "hud/heart/sustentation_full_blinking"),
+                ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "hud/heart/sustentation_half"),
+                ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "hud/heart/sustentation_half_blinking"),
+                ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "hud/heart/sustentation_hardcore_full"),
+                ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "hud/heart/sustentation_hardcore_full_blinking"),
+                ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "hud/heart/sustentation_hardcore_half"),
+                ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "hud/heart/sustentation_hardcore_half_blinking")
+        );
+        BFHeartTypes.BF_SUSTENTATION = bf_sustentation;
+        hearts.add(bf_sustentation);
+
         /*
             If need be, adding new heart types is simple.
             Copy the code above from `var bf_restoration` to `i++` and replace the values with unique ones:
@@ -98,14 +113,23 @@ public abstract class GuiHeartsMixin
     // This will directly inject the new heart usage.
     @Inject(method = "forPlayer", at = @At("TAIL"), cancellable = true)
     private static void bfPlayerStateCheck(Player player, CallbackInfoReturnable<Gui.HeartType> cir) {
-        // Prefetch config values.
-        boolean useRestorationHeart = Services.PLATFORM.get().getBoolConfigValue("restorationHeartOverlay");
+//        // Prefetch config values.
+//        boolean useRestorationHeart = Services.PLATFORM.get().getBoolConfigValue("restorationHeartOverlay");
+//
+//        // Check for if the normal heart type is the candidate for return.
+//        boolean isNormal = (cir.getReturnValue() == Gui.HeartType.NORMAL);
+//        if (isNormal) {
+//            if (player.hasEffect(BFEffects.RESTORATION) && useRestorationHeart) {
+//                cir.setReturnValue(BFHeartTypes.BF_RESTORATION);
+//            }
+//        }
+
 
         // Check for if the normal heart type is the candidate for return.
         boolean isNormal = (cir.getReturnValue() == Gui.HeartType.NORMAL);
         if (isNormal) {
-            if (player.hasEffect(BFEffects.RESTORATION) && useRestorationHeart) {
-                cir.setReturnValue(BFHeartTypes.BF_RESTORATION);
+            if (player.hasEffect(BFEffects.SUSTENTATION)) {
+                cir.setReturnValue(BFHeartTypes.BF_SUSTENTATION);
             }
         }
     }

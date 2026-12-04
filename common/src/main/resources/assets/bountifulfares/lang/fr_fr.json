@@ -375,7 +375,7 @@
   "death.attack.falling_coconut": "%1$s s'est pris un coup de coco",
   "effect.bountifulfares.acidic": "Acidité",
   "effect.bountifulfares.acidic.description": "Renforce l'effet de tous les autres effets appliqués. Cet effet disparaît dès que Acidité est désactivé.",
-  "effect.bountifulfares.ebullience": "Ébullition",
+  "effect.bountifulfares.sated": "Ébullition",
   "effect.bountifulfares.ebullience.description": "Annule la fatigue causée par des actions comme miner ou marcher.",
   "effect.bountifulfares.enrichment": "Enrichissement",
   "effect.bountifulfares.enrichment.description": "Améliorations mineures pour la plupart des statistiques.",

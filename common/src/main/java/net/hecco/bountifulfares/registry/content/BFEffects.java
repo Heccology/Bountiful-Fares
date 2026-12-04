@@ -16,9 +16,9 @@ public class BFEffects {
     public static final Holder<MobEffect> ACIDIC = registerStatusEffect("acidic", () -> new AcidicEffect(MobEffectCategory.NEUTRAL, 0xD1FF00));
     public static final Holder<MobEffect> STUPOR = registerStatusEffect("stupor", () -> new StuporEffect(MobEffectCategory.NEUTRAL, 0x5F1ED8));
 
-    public static final Holder<MobEffect> EBULLIENCE = registerStatusEffect("ebullience", () -> new AperitifEffect(MobEffectCategory.BENEFICIAL, 0xE9DEE2));
-    public static final Holder<MobEffect> SUSTENTATION = registerStatusEffect("sustentation", () -> new AperitifEffect(MobEffectCategory.BENEFICIAL, 0xE9DEE2));
-    public static final Holder<MobEffect> APPETITE = registerStatusEffect("appetite", () -> new AperitifEffect(MobEffectCategory.BENEFICIAL, 0xE9DEE2));
+    public static final Holder<MobEffect> SATED = registerStatusEffect("sated", () -> new AperitifEffect(MobEffectCategory.BENEFICIAL, 0x806d5b));
+    public static final Holder<MobEffect> SUSTENTATION = registerStatusEffect("sustentation", () -> new AperitifEffect(MobEffectCategory.BENEFICIAL, 0x806d5b));
+    public static final Holder<MobEffect> APPETITE = registerStatusEffect("appetite", () -> new AperitifEffect(MobEffectCategory.BENEFICIAL, 0x806d5b));
 
     //    public static final StatusEffect GORGING = registerStatusEffect("gorging", new GorgingEffect(StatusEffectCategory.NEUTRAL, 0x8d6f3a).addAttributeModifier(EntityAttributes.GENERIC_MOVEMENT_SPEED, "91AEAA56-376B-4498-935B-2F7F68070635", 0.13, EntityAttributeModifier.Operation.MULTIPLY_TOTAL));
 
