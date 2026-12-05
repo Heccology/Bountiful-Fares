@@ -1,0 +1,56 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench by Hecco",
+	"parent": "block/block",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "bountifulfares:block/mistletoe_bush_0",
+		"1": "bountifulfares:block/mistletoe_0",
+		"particle": "bountifulfares:block/mistletoe_bush_0"
+	},
+	"elements": [
+		{
+			"from": [4, 9.9, 4],
+			"to": [12, 15.9, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [2, 8.9, 2]},
+			"faces": {
+				"north": {"uv": [0, 4, 4, 7], "texture": "#1"},
+				"east": {"uv": [0, 4, 4, 7], "texture": "#1"},
+				"south": {"uv": [0, 4, 4, 7], "texture": "#1"},
+				"west": {"uv": [0, 4, 4, 7], "texture": "#1"},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#1"},
+				"down": {"uv": [4, 0, 8, 4], "texture": "#1"}
+			}
+		},
+		{
+			"from": [12, 15.9, 12],
+			"to": [4, 9.9, 4],
+			"rotation": {"angle": 0, "axis": "y", "origin": [2, 8.9, 2]},
+			"faces": {
+				"north": {"uv": [0, 6, 6, 9.5], "rotation": 180, "texture": "#1"},
+				"east": {"uv": [0, 6, 6, 9.5], "rotation": 180, "texture": "#1"},
+				"south": {"uv": [0, 6, 6, 9.5], "rotation": 180, "texture": "#1"},
+				"west": {"uv": [0, 6, 6, 9.5], "rotation": 180, "texture": "#1"},
+				"down": {"uv": [0, 0, 6, 6], "texture": "#1"}
+			}
+		},
+		{
+			"from": [8, -0.1, -0.5],
+			"to": [8, 15.9, 16.5],
+			"rotation": {"angle": -45, "axis": "y", "origin": [8, 7.9, 8], "rescale": true},
+			"faces": {
+				"east": {"uv": [2.5, 0, 13.5, 8], "texture": "#0"},
+				"west": {"uv": [2.5, 0, 13.5, 8], "texture": "#0"}
+			}
+		},
+		{
+			"from": [8, -0.1, -0.5],
+			"to": [8, 15.9, 16.5],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 7.9, 8], "rescale": true},
+			"faces": {
+				"east": {"uv": [2.5, 0, 13.5, 8], "texture": "#0"},
+				"west": {"uv": [2.5, 0, 13.5, 8], "texture": "#0"}
+			}
+		}
+	]
+}

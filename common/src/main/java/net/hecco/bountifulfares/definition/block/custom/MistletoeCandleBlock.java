@@ -1,7 +1,6 @@
 package net.hecco.bountifulfares.definition.block.custom;
 
 import net.hecco.bountifulfares.definition.block.entity.MistletoeCandleBlockEntity;
-import net.hecco.bountifulfares.definition.block.entity.TorchflowerCandleBlockEntity;
 import net.hecco.bountifulfares.registry.content.BFBlockEntities;
 import net.hecco.bountifulfares.registry.content.BFEffects;
 import net.minecraft.core.BlockPos;
@@ -20,7 +19,7 @@ public class MistletoeCandleBlock extends InfusedCandleBlock {
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
-        return new TorchflowerCandleBlockEntity(blockPos, blockState);
+        return new MistletoeCandleBlockEntity(blockPos, blockState);
     }
 
     @Override

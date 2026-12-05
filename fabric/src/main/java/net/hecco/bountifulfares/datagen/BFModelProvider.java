@@ -279,6 +279,7 @@ public class BFModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(BFBlocks.FELDSPAR_LANTERN.get().asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFBlocks.WALNUT_MULCH.get().asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFBlocks.PALM_MULCH.get().asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFBlocks.MISTLETOE_LANTERN.get().asItem(), ModelTemplates.FLAT_ITEM);
 
         // Using Block Tex
         generateFlatItemFromBlock(itemModelGenerator, BFBlocks.VIOLET_BELLFLOWER.get(), ModelTemplates.FLAT_ITEM);

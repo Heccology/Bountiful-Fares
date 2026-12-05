@@ -28,7 +28,7 @@ public class MistletoeBlock extends Block implements BonemealableBlock {
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return (Block.canSupportCenter(level, pos.above(), Direction.DOWN) || level.getBlockState(pos.above()).is(BlockTags.LEAVES)) && !level.isWaterAt(pos);
+        return level.getBlockState(pos.above()).is(BlockTags.LEAVES) && !level.isWaterAt(pos);
     }
 
     protected BlockState updateShape(BlockState state, Direction direction, BlockState otherState, LevelAccessor level, BlockPos pos, BlockPos otherPos) {

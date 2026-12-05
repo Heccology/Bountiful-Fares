@@ -32,8 +32,8 @@ public class MistletoeCandleBlockEntity extends BlockEntity {
             if (state.getValue(isLit)) {
                 if (!world.isClientSide() && !list.isEmpty()) {
                     for (Player playerEntity : list) {
-                        if (playerEntity.getActiveEffects().stream().noneMatch(instance -> instance.getEffect().is(BFEffectTags.APERITIF_EFFECTS))) {
-                            MobEffectInstance existingEffect = playerEntity.getEffect(BFEffects.SUSTENTATION);
+                        MobEffectInstance existingEffect = playerEntity.getEffect(BFEffects.SUSTENTATION);
+                        if (existingEffect != null || playerEntity.getActiveEffects().stream().noneMatch(instance -> instance.getEffect().is(BFEffectTags.APERITIF_EFFECTS))) {
                             if (existingEffect == null) {
                                 playerEntity.addEffect(new MobEffectInstance(BFEffects.SUSTENTATION, 50, 0, true, false, true));
                             } else if (existingEffect.isAmbient() || existingEffect.getAmplifier() < 0 || existingEffect.endsWithin(50)) {

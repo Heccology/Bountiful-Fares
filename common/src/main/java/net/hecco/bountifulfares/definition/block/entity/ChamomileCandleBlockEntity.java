@@ -31,8 +31,8 @@ public class ChamomileCandleBlockEntity extends BlockEntity {
             if (state.getValue(isLit)) {
                 if (!world.isClientSide() && !list.isEmpty()) {
                     for (Player playerEntity : list) {
-                        if (playerEntity.getActiveEffects().stream().noneMatch(instance -> instance.getEffect().is(BFEffectTags.APERITIF_EFFECTS))) {
-                            MobEffectInstance existingEffect = playerEntity.getEffect(BFEffects.SATED);
+                        MobEffectInstance existingEffect = playerEntity.getEffect(BFEffects.SATED);
+                        if (existingEffect != null || playerEntity.getActiveEffects().stream().noneMatch(instance -> instance.getEffect().is(BFEffectTags.APERITIF_EFFECTS))) {
                             if (existingEffect == null) {
                                 playerEntity.addEffect(new MobEffectInstance(BFEffects.SATED, 50, 0, true, false, true));
                             } else if (existingEffect.isAmbient() || existingEffect.getAmplifier() < 0 || existingEffect.endsWithin(50)) {

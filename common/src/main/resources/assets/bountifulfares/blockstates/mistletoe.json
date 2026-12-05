@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
-      "model":  "bountifulfares:block/mistletoe"
+    "age=0": {
+      "model":  "bountifulfares:block/mistletoe_0"
+    },
+    "age=1": {
+      "model":  "bountifulfares:block/mistletoe_1"
+    },
+    "age=2": {
+      "model":  "bountifulfares:block/mistletoe_2"
     }
   }
 }
