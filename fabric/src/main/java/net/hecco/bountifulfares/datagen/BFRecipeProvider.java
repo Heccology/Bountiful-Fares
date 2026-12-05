@@ -144,6 +144,17 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(BFItems.FELDSPAR.get()), has(BFItems.FELDSPAR.get()))
                 .save(exporter);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BFBlocks.MISTLETOE_LANTERN.get())
+                .pattern(" S ")
+                .pattern("MTM")
+                .pattern(" M ")
+                .define('M', BFBlocks.MISTLETOE.get())
+                .define('S', Items.STRING)
+                .define('T', Items.TORCH)
+                .unlockedBy(getHasName(BFBlocks.MISTLETOE.get()), has(BFBlocks.MISTLETOE.get()))
+                .unlockedBy(getHasName(Items.TORCH), has(Items.TORCH))
+                .save(exporter);
+
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BFItems.CERAMIC_CLAY.get(), 4)
                 .requires(Items.CLAY_BALL, 3)
                 .requires(BFItems.FELDSPAR.get())
@@ -921,6 +932,10 @@ public class BFRecipeProvider extends FabricRecipeProvider {
         MillingRecipeBuilder.create(Items.GLOW_BERRIES, BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
                 .group(plantMeal)
                 .unlockedBy(getHasName(Items.GLOW_BERRIES), has(Items.GLOW_BERRIES))
+                .save(exporter);
+        MillingRecipeBuilder.create(BFBlocks.MISTLETOE.get().asItem(), BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
+                .group(plantMeal)
+                .unlockedBy(getHasName(BFBlocks.MISTLETOE.get().asItem()), has(BFBlocks.MISTLETOE.get().asItem()))
                 .save(exporter);
         MillingRecipeBuilder.create(BFItems.WALNUT.get(), BFBlocks.WALNUT_MULCH.get(), 1, GristmillBookCategory.MATERIALS)
                 .group("walnut_mulch")

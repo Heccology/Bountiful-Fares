@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "bountifulfares:mistletoe"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "T": {
+      "item": "minecraft:torch"
+    }
+  },
+  "pattern": [
+    " S ",
+    "MTM",
+    " M "
+  ],
+  "result": {
+    "count": 1,
+    "id": "bountifulfares:mistletoe_lantern"
+  }
+}

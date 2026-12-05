@@ -12,6 +12,7 @@ public class BFParticles {
     public static final Supplier<SimpleParticleType> PRISMARINE_BLOSSOM = registerParticle("prismarine_blossom");
     public static final Supplier<SimpleParticleType> FERMENTED_BUBBLE = registerParticle("fermented_bubble");
     public static final Supplier<SimpleParticleType> GOLDEN_PETAL = registerParticle("golden_petal");
+    public static final Supplier<SimpleParticleType> MISTLETOE_HEART = registerParticle("mistletoe_heart");
 
     private static Supplier<SimpleParticleType> registerParticle(String name) {
         return NLServices.REGISTRY.registerParticleType(BountifulFares.MOD_ID, name);

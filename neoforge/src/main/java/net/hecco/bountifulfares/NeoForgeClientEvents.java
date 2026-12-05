@@ -2,10 +2,7 @@ package net.hecco.bountifulfares;
 
 import net.hecco.bountifulfares.definition.block.entity.renderer.*;
 import net.hecco.bountifulfares.definition.block.entity.renderer.model.TrellisBlockEntityModel;
-import net.hecco.bountifulfares.definition.particle.FermentedBubbleParticle;
-import net.hecco.bountifulfares.definition.particle.FlourCloudParticle;
-import net.hecco.bountifulfares.definition.particle.GoldenPetalParticle;
-import net.hecco.bountifulfares.definition.particle.PrismarineBlossomParticle;
+import net.hecco.bountifulfares.definition.particle.*;
 import net.hecco.bountifulfares.definition.screen.gristmill.GristmillScreen;
 import net.hecco.bountifulfares.registry.content.BFBlockEntities;
 import net.hecco.bountifulfares.registry.content.BFEntities;
@@ -90,6 +87,7 @@ public class NeoForgeClientEvents {
     public static void onRegisterParticles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(BFParticles.FLOUR_CLOUD.get(), FlourCloudParticle.Factory::new);
         event.registerSpriteSet(BFParticles.PRISMARINE_BLOSSOM.get(), PrismarineBlossomParticle.Factory::new);
+        event.registerSpriteSet(BFParticles.MISTLETOE_HEART.get(), MistletoeHeartParticle.Provider::new);
         event.registerSpriteSet(BFParticles.FERMENTED_BUBBLE.get(), FermentedBubbleParticle.Factory::new);
         event.registerSpriteSet(BFParticles.GOLDEN_PETAL.get(), GoldenPetalParticle.Factory::new);
     }
