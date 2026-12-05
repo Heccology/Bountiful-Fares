@@ -7,6 +7,7 @@ import net.hecco.bountifulfares.registry.content.BFItems;
 import net.hecco.bountifulfares.registry.util.BFLootTables;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -51,6 +52,22 @@ public class BFChestLootTableProvider extends SimpleFabricLootTableProvider {
                         .add(LootItem.lootTableItem(BFItems.MUSIC_DISC_CHATEAU.get()).setWeight(5))
                 )
                 .setRandomSequence(BFLootTables.MANSION_GOLDEN_APPLE_NURSERY.location())
+        );
+
+        generateFruit(builder, BFLootTables.HANGING_APPLE, Items.APPLE);
+        generateFruit(builder, BFLootTables.HANGING_GOLDEN_APPLE, Items.GOLDEN_APPLE);
+        generateFruit(builder, BFLootTables.HANGING_ORANGE, BFItems.ORANGE.get());
+        generateFruit(builder, BFLootTables.HANGING_LEMON, BFItems.LEMON.get());
+        generateFruit(builder, BFLootTables.HANGING_PLUM, BFItems.PLUM.get());
+        generateFruit(builder, BFLootTables.HANGING_HOARY_APPLE, BFItems.HOARY_APPLE.get());
+    }
+
+    private static void generateFruit(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> builder, ResourceKey<LootTable> table, Item fruit) {
+        builder.accept(table, LootTable.lootTable()
+                .withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(fruit))
+                )
+                .setRandomSequence(table.location())
         );
     }
 }

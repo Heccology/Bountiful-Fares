@@ -6,6 +6,7 @@ import net.hecco.bountifulfares.definition.trigger.PickFruitInteractionTrigger;
 import net.hecco.bountifulfares.registry.content.BFSounds;
 import net.hecco.bountifulfares.registry.misc.BFCriteriaTriggers;
 import net.hecco.bountifulfares.registry.tags.BFBlockTags;
+import net.hecco.bountifulfares.registry.util.BFLootTables;
 import net.hecco.nexuslib.platform.NLServices;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -81,7 +82,7 @@ public class HangingAppleBlock extends HangingFruitBlock {
     public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         int i = state.getValue(AGE);
         if (i == 4) {
-            HangingFruitBlock.popResource(world, pos, new ItemStack(Items.APPLE, 1));
+            HangingFruitBlock.popResource(BFLootTables.HANGING_APPLE, player, world, pos);
             world.playSound(null, pos, BFSounds.HANGING_FRUIT_PICK.get(), SoundSource.BLOCKS, 1.0f, 0.8f + world.random.nextFloat() * 0.4f);
             if (!world.isClientSide()) {
                 if (Services.PLATFORM.get().getBoolConfigValue("fruitReplaceWhenPicked")) {

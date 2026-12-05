@@ -8,15 +8,18 @@ import net.hecco.bountifulfares.registry.content.BFSounds;
 import net.hecco.bountifulfares.registry.misc.BFCriteriaTriggers;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -27,7 +30,13 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
+
+import java.util.List;
 
 public class HangingFruitBlock extends BushBlock implements BonemealableBlock {
 
@@ -86,5 +95,21 @@ public class HangingFruitBlock extends BushBlock implements BonemealableBlock {
             world.destroyBlock(hit.getBlockPos(), true);
         }
         super.onProjectileHit(world, state, hit, projectile);
+    }
+
+    protected static void popResource(ResourceKey<LootTable> table, Player player, Level level, BlockPos pos) {
+        boolean do_loot = level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS);
+        if (do_loot && level instanceof ServerLevel server) {
+            LootTable lootTable = level.getServer().reloadableRegistries().getLootTable(table);
+            LootParams lootContextParameterSet = new LootParams.Builder(server)
+                    .withParameter(LootContextParams.ORIGIN, pos.getCenter())
+                    .withParameter(LootContextParams.THIS_ENTITY, player)
+                    .create(LootContextParamSets.CHEST);
+
+            List<ItemStack> list = lootTable.getRandomItems(lootContextParameterSet);
+            for (ItemStack itemStack : list) {
+                Block.popResource(level, pos, itemStack);
+            }
+        }
     }
 }

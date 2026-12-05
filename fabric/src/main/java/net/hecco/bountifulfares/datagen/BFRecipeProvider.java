@@ -889,6 +889,10 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .group(plantMeal)
                 .unlockedBy(getHasName(Items.BEETROOT), has(Items.BEETROOT))
                 .save(exporter);
+        MillingRecipeBuilder.create(BFItems.TURNIP.get(), BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
+                .group(plantMeal)
+                .unlockedBy(getHasName(BFItems.TURNIP.get()), has(BFItems.TURNIP.get()))
+                .save(exporter);
         MillingRecipeBuilder.create(Items.APPLE, BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
                 .group(plantMeal)
                 .unlockedBy(getHasName(Items.APPLE), has(Items.APPLE))
