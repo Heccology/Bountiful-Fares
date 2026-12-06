@@ -1,10 +1,13 @@
 package net.hecco.bountifulfares.definition.block.custom;
 
+import net.hecco.bountifulfares.BountifulFares;
+import net.hecco.nexuslib.platform.NLServices;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -17,6 +20,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class MistletoeBlock extends Block implements BonemealableBlock {
     public static final IntegerProperty AGE = BlockStateProperties.AGE_2;
@@ -48,6 +54,26 @@ public class MistletoeBlock extends Block implements BonemealableBlock {
             level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(blockState));
         }
         super.randomTick(state, level, pos, random);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        VoxelShape shape = state.getValue(AGE) == 0 ? Block.box(4, 9.9, 4, 12, 15.9, 12) : Block.box(2, 8.9, 2, 14, 15.9, 14);
+        if (!NLServices.PLATFORM.isModLoaded(BountifulFares.TWIGS_MOD_ID) && !NLServices.PLATFORM.isModLoaded(BountifulFares.ETCETERA_MOD_ID)) {
+            Vec3 vec3d = state.getOffset(level, pos);
+            return shape.move(vec3d.x, vec3d.y, vec3d.z);
+        }
+        return shape;
+    }
+
+
+
+    @Override
+    public float getMaxHorizontalOffset() {
+        if (NLServices.PLATFORM.isModLoaded(BountifulFares.TWIGS_MOD_ID) || NLServices.PLATFORM.isModLoaded(BountifulFares.ETCETERA_MOD_ID)) {
+            return 0;
+        }
+        return 0.2f;
     }
 
     @Override

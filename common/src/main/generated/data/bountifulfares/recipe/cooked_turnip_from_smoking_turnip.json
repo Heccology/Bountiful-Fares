@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 50,
+  "experience": 0.1,
+  "group": "cooked_turnip",
+  "ingredient": {
+    "item": "bountifulfares:turnip"
+  },
+  "result": {
+    "id": "bountifulfares:cooked_turnip"
+  }
+}

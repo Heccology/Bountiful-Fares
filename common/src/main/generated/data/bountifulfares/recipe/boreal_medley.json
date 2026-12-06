@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "bountifulfares:cooked_turnip"
+    },
+    {
+      "item": "bountifulfares:walnut"
+    },
+    {
+      "item": "bountifulfares:walnut"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "bountifulfares:boreal_medley"
+  }
+}

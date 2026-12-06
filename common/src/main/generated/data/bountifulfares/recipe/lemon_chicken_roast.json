@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:cooked_chicken"
+    },
+    {
+      "tag": "bountifulfares:beetroot_ingredients"
+    },
+    {
+      "item": "bountifulfares:lemon"
+    },
+    {
+      "item": "bountifulfares:cooked_turnip"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "bountifulfares:lemon_chicken_roast"
+  }
+}

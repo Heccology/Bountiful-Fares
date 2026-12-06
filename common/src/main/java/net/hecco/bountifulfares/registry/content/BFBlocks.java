@@ -7,6 +7,7 @@ import net.hecco.bountifulfares.definition.block.MistletoeLanternBlock;
 import net.hecco.bountifulfares.definition.block.custom.*;
 import net.hecco.bountifulfares.definition.item.custom.CeramicDishBlockItem;
 import net.hecco.bountifulfares.definition.item.custom.DyeableCeramicBlockItem;
+import net.hecco.bountifulfares.definition.item.custom.MistletoeLanternBlockItem;
 import net.hecco.bountifulfares.registry.misc.BFSaplingGenerators;
 import net.hecco.bountifulfares.registry.util.BFBlockSetTypes;
 import net.hecco.bountifulfares.registry.util.BFNoteBlockInstruments;
@@ -35,6 +36,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
@@ -242,7 +244,7 @@ public class BFBlocks {
     public static final Supplier<Block> VIOLET_BELLFLOWER = registerBlock("violet_bellflower", () -> new TeaFlowerBlock(MobEffects.INVISIBILITY, 5, BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY)));
     public static final Supplier<Block> POTTED_VIOLET_BELLFLOWER = registerBlockNoItem("potted_violet_bellflower", () -> new FlowerPotBlock(BFBlocks.VIOLET_BELLFLOWER.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_POPPY)));
     public static final Supplier<Block> MISTLETOE = registerBlock("mistletoe", () -> new MistletoeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instabreak().noCollission().randomTicks().sound(SoundType.CROP).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
-    public static final Supplier<Block> MISTLETOE_LANTERN = registerBlock("mistletoe_lantern", () -> new MistletoeLanternBlock(BlockBehaviour.Properties.of().randomTicks().mapColor(MapColor.METAL).strength(1.5F).sound(SoundType.CROP).lightLevel((p_187433_) -> 10).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final Supplier<Block> MISTLETOE_LANTERN = registerBlock("mistletoe_lantern", () -> new MistletoeLanternBlock(BlockBehaviour.Properties.of().randomTicks().mapColor(MapColor.METAL).strength(1.5F).sound(SoundType.CROP).lightLevel((p_187433_) -> 10).noOcclusion().pushReaction(PushReaction.DESTROY)), block -> () -> new MistletoeLanternBlockItem(block.get(), new Item.Properties()));
 
     public static final Supplier<Block> GRISTMILL = registerBlock("gristmill", () -> new GristmillBlock(BlockBehaviour.Properties.of().destroyTime(2.5f).instrument(NoteBlockInstrument.DIDGERIDOO).mapColor(MapColor.WOOD).sound(SoundType.WOOD)));
     public static final Supplier<Block> GREEN_TEA_CANDLE = registerBlock("green_tea_candle", () -> new GreenTeaCandleBlock(BlockBehaviour.Properties.of().noOcclusion().strength(0.1f).sound(SoundType.CANDLE).lightLevel(createLightLevelFromLitBlockState(12)).pushReaction(PushReaction.DESTROY)));
@@ -331,6 +333,12 @@ public class BFBlocks {
 
     public static Supplier<Block> registerBlock(String name, Supplier<Block> block) {
         return NLServices.REGISTRY.registerBlock(BountifulFares.MOD_ID, name, block);
+    }
+
+    public static Supplier<Block> registerBlock(String name, Supplier<Block> block, Function<Supplier<Block>, Supplier<Item>> blockItem) {
+        Supplier<Block> supplier = NLServices.REGISTRY.registerBlockNoItem(BountifulFares.MOD_ID, name, block);
+        NLServices.REGISTRY.registerItem(BountifulFares.MOD_ID, name, blockItem.apply(supplier));
+        return supplier;
     }
 
     public static Supplier<Block> registerBlock(String name, Supplier<Block> block, Item.Properties properties) {

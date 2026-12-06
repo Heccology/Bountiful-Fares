@@ -1,6 +1,16 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
+    "has_beef": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:beef"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "has_cooked_beef": {
       "conditions": {
         "items": [
@@ -51,6 +61,7 @@
   "requirements": [
     [
       "has_the_recipe",
+      "has_beef",
       "has_cooked_beef",
       "has_potato",
       "has_walnut",

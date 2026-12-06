@@ -30,7 +30,7 @@ public abstract class AperitifLivingEntityMixin {
         if (this.hasEffect(BFEffects.SUSTENTATION) && !foodProperties.canAlwaysEat()) {
             float nutrition = foodProperties.nutrition();
             float saturation = foodProperties.saturation();
-            float heal = (nutrition/2) + (saturation/2) / Math.max(5f - this.getEffect(BFEffects.SUSTENTATION).getAmplifier(), 0.7f);
+            float heal = (nutrition/2) + (saturation/2) / Math.max(7f - this.getEffect(BFEffects.SUSTENTATION).getAmplifier(), 0.7f);
             heal(heal);
         }
     }

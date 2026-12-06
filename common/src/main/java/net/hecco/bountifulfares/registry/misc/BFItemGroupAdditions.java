@@ -204,6 +204,7 @@ public class BFItemGroupAdditions {
 
 
         FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(Items.LANTERN, BFBlocks.FELDSPAR_LANTERN.get().asItem().getDefaultInstance()));
+        FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(Items.SOUL_LANTERN, BFBlocks.MISTLETOE_LANTERN.get().asItem().getDefaultInstance()));
         FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(Items.GRINDSTONE, BFBlocks.GRISTMILL.get().asItem().getDefaultInstance()));
         FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(Items.SOUL_CAMPFIRE, BFBlocks.GREEN_TEA_CANDLE.get().asItem().getDefaultInstance()));
         FUNCTIONAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.GREEN_TEA_CANDLE.get(), BFBlocks.BLACK_TEA_CANDLE.get().asItem().getDefaultInstance()));
@@ -347,17 +348,18 @@ public class BFItemGroupAdditions {
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.SPIDER_EYE, BFItems.MIRE_MEDLEY.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.SPIDER_EYE, BFItems.COASTAL_MEDLEY.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.SPIDER_EYE, BFItems.TROPICAL_MEDLEY.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.SPIDER_EYE, BFItems.BOREAL_MEDLEY.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.SPIDER_EYE, BFItems.SEA_SALAD.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.LEEK_STEW.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.FISH_STEW.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.APPLE_STEW.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.COCONUT_STEW.get().asItem().getDefaultInstance()));
-        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.TURNIP_STEW.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.STONE_STEW.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.BOUNTIFUL_STEW.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.COCONUT_CRUSTED_COD.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.PASSION_GLAZED_SALMON.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.CRUSTED_BEEF.get().asItem().getDefaultInstance()));
+        FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.LEMON_CHICKEN_ROAST.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.CRIMSON_CHOW.get().asItem().getDefaultInstance()));
         FOOD_AND_DRINKS.add(ItemGroupAddition.create(Items.RABBIT_STEW, BFItems.WARPED_CHOW.get().asItem().getDefaultInstance()));
 

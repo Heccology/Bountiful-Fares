@@ -65,6 +65,14 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "boreal_medley": {
+      "conditions": {
+        "item": {
+          "items": "bountifulfares:boreal_medley"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "bountiful_stew": {
       "conditions": {
         "item": {
@@ -321,6 +329,14 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "lemon_chicken_roast": {
+      "conditions": {
+        "item": {
+          "items": "bountifulfares:lemon_chicken_roast"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "lemon_compote_cup": {
       "conditions": {
         "item": {
@@ -553,14 +569,6 @@
       },
       "trigger": "minecraft:consume_item"
     },
-    "turnip_stew": {
-      "conditions": {
-        "item": {
-          "items": "bountifulfares:turnip_stew"
-        }
-      },
-      "trigger": "minecraft:consume_item"
-    },
     "walnut": {
       "conditions": {
         "item": {
@@ -752,6 +760,9 @@
       "crusted_beef"
     ],
     [
+      "lemon_chicken_roast"
+    ],
+    [
       "leek_stew"
     ],
     [
@@ -765,9 +776,6 @@
     ],
     [
       "coconut_stew"
-    ],
-    [
-      "turnip_stew"
     ],
     [
       "sea_salad"
@@ -789,6 +797,9 @@
     ],
     [
       "tropical_medley"
+    ],
+    [
+      "boreal_medley"
     ],
     [
       "stuffed_hoary_apple"

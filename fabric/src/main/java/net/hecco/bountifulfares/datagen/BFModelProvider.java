@@ -336,10 +336,10 @@ public class BFModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(BFItems.BOUNTIFUL_STEW.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.COCONUT_STEW.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.DIRT_STEW.get(), ModelTemplates.FLAT_ITEM);
-        itemModelGenerator.generateFlatItem(BFItems.TURNIP_STEW.get(), ModelTemplates.FLAT_ITEM);
 
         // Medleys
         itemModelGenerator.generateFlatItem(BFItems.TROPICAL_MEDLEY.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.BOREAL_MEDLEY.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.MIRE_MEDLEY.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.FOREST_MEDLEY.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.ARID_MEDLEY.get(), ModelTemplates.FLAT_ITEM);
@@ -377,6 +377,7 @@ public class BFModelProvider extends FabricModelProvider {
 
         // Misc Meals
         itemModelGenerator.generateFlatItem(BFItems.CRUSTED_BEEF.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.LEMON_CHICKEN_ROAST.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.SEA_SALAD.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.CRIMSON_CHOW.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.WARPED_CHOW.get(), ModelTemplates.FLAT_ITEM);

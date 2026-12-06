@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sweet_berries": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:sweet_berries"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "bountifulfares:boreal_medley"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_turnip": {
+      "conditions": {
+        "items": [
+          {
+            "items": "bountifulfares:turnip"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_walnut": {
+      "conditions": {
+        "items": [
+          {
+            "items": "bountifulfares:walnut"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_turnip",
+      "has_walnut",
+      "has_sweet_berries"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bountifulfares:boreal_medley"
+    ]
+  }
+}

@@ -452,6 +452,7 @@ public class BFItemGroups {
                         entries.accept(BFItems.MIRE_MEDLEY.get());
                         entries.accept(BFItems.COASTAL_MEDLEY.get());
                         entries.accept(BFItems.TROPICAL_MEDLEY.get());
+                        entries.accept(BFItems.BOREAL_MEDLEY.get());
                         entries.accept(BFItems.MUSHROOM_STUFFED_POTATO.get());
                         entries.accept(BFItems.BERRY_STUFFED_POTATO.get());
                         entries.accept(BFItems.MAIZE_STUFFED_POTATO.get());
@@ -460,13 +461,13 @@ public class BFItemGroups {
                         entries.accept(BFItems.FISH_STEW.get());
                         entries.accept(BFItems.APPLE_STEW.get());
                         entries.accept(BFItems.COCONUT_STEW.get());
-                        entries.accept(BFItems.TURNIP_STEW.get());
                         entries.accept(BFItems.STONE_STEW.get());
                         entries.accept(BFItems.BOUNTIFUL_STEW.get());
                         entries.accept(BFItems.SEA_SALAD.get());
                         entries.accept(BFItems.PASSION_GLAZED_SALMON.get());
                         entries.accept(BFItems.COCONUT_CRUSTED_COD.get());
                         entries.accept(BFItems.CRUSTED_BEEF.get());
+                        entries.accept(BFItems.LEMON_CHICKEN_ROAST.get());
                         entries.accept(BFItems.CRIMSON_CHOW.get());
                         entries.accept(BFItems.WARPED_CHOW.get());
 //                        entries.accept(BFItems.CUSTARD.get());

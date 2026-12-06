@@ -362,6 +362,9 @@ public class BFRecipeProvider extends FabricRecipeProvider {
         oreCooking(exporter, RecipeSerializer.SMOKING_RECIPE, SmokingRecipe::new, ImmutableList.of(Items.EGG), RecipeCategory.FOOD, BFItems.COOKED_EGG.get(), 0.1f, 50, "cooked_egg", "_from_smoking");
         oreCooking(exporter, RecipeSerializer.CAMPFIRE_COOKING_RECIPE, CampfireCookingRecipe::new, ImmutableList.of(Items.EGG), RecipeCategory.FOOD, BFItems.COOKED_EGG.get(), 0.1f, 300, "cooked_egg", "_from_campfire_cooking");
 
+        oreSmelting(exporter, ImmutableList.of(BFItems.TURNIP.get()), RecipeCategory.FOOD, BFItems.COOKED_TURNIP.get(), 0.1f, 100, "cooked_turnip");
+        oreCooking(exporter, RecipeSerializer.SMOKING_RECIPE, SmokingRecipe::new, ImmutableList.of(BFItems.TURNIP.get()), RecipeCategory.FOOD, BFItems.COOKED_TURNIP.get(), 0.1f, 50, "cooked_turnip", "_from_smoking");
+        oreCooking(exporter, RecipeSerializer.CAMPFIRE_COOKING_RECIPE, CampfireCookingRecipe::new, ImmutableList.of(BFItems.TURNIP.get()), RecipeCategory.FOOD, BFItems.COOKED_TURNIP.get(), 0.1f, 300, "cooked_turnip", "_from_campfire_cooking");
 
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, BFItems.WALNUT_COOKIE.get(), 4)
                 .pattern("#W#")
@@ -433,6 +436,15 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(Items.COCOA_BEANS), has(Items.COCOA_BEANS))
                 .unlockedBy(getHasName(BFItems.PASSION_FRUIT.get()), has(BFItemTags.C_PASSION_FRUIT))
                 .unlockedBy(getHasName(BFItems.COCONUT_HALF.get()), has(BFItems.COCONUT_HALF.get()))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.BOREAL_MEDLEY.get())
+                .requires(BFItems.COOKED_TURNIP.get())
+                .requires(BFItems.WALNUT.get(), 2)
+                .requires(Items.SWEET_BERRIES)
+                .unlockedBy(getHasName(BFItems.TURNIP.get()), has(BFItems.TURNIP.get()))
+                .unlockedBy(getHasName(BFItems.WALNUT.get()), has(BFItems.WALNUT.get()))
+                .unlockedBy(getHasName(Items.SWEET_BERRIES), has(Items.SWEET_BERRIES))
                 .save(exporter);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.STUFFED_HOARY_APPLE.get())
@@ -611,10 +623,24 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .requires(Items.POTATO)
                 .requires(BFItemTags.C_ELDERBERRIES)
                 .requires(Items.BOWL)
+                .unlockedBy(getHasName(Items.BEEF), has(Items.BEEF))
                 .unlockedBy(getHasName(Items.COOKED_BEEF), has(Items.COOKED_BEEF))
                 .unlockedBy(getHasName(Items.POTATO), has(Items.POTATO))
                 .unlockedBy(getHasName(BFItems.WALNUT.get()), has(BFItemTags.C_WALNUTS))
                 .unlockedBy(getHasName(BFItems.ELDERBERRIES.get()), has(BFItemTags.C_ELDERBERRIES))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.LEMON_CHICKEN_ROAST.get())
+                .requires(Items.COOKED_CHICKEN)
+                .requires(BFItemTags.BEETROOT_INGREDIENTS)
+                .requires(BFItems.LEMON.get())
+                .requires(BFItems.COOKED_TURNIP.get())
+                .requires(Items.BOWL)
+                .unlockedBy(getHasName(Items.CHICKEN), has(Items.CHICKEN))
+                .unlockedBy(getHasName(Items.COOKED_CHICKEN), has(Items.COOKED_CHICKEN))
+                .unlockedBy("has_beetroot", has(BFItemTags.BEETROOT_INGREDIENTS))
+                .unlockedBy(getHasName(BFItems.LEMON.get()), has(BFItems.LEMON.get()))
+                .unlockedBy(getHasName(BFItems.COOKED_TURNIP.get()), has(BFItems.COOKED_TURNIP.get()))
                 .save(exporter);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.CRIMSON_CHOW.get())
