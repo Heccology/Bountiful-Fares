@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "bountifulfares:turnip"
+  },
+  "primary": {
+    "count": 1,
+    "id": "bountifulfares:turnip_seeds"
+  },
+  "primary_category": "materials",
+  "primary_group": "turnip_seeds",
+  "secondary": {
+    "count": 1,
+    "id": "bountifulfares:plant_meal"
+  },
+  "secondary_group": "plant_meal"
+}

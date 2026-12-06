@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bountifulfares:plant_meal_from_turnip_milling"
+        "recipe": "bountifulfares:turnip_seeds_from_turnip_milling"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "bountifulfares:plant_meal_from_turnip_milling"
+      "bountifulfares:turnip_seeds_from_turnip_milling"
     ]
   }
 }

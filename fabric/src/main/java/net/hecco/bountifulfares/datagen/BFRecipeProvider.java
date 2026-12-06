@@ -915,10 +915,6 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .group(plantMeal)
                 .unlockedBy(getHasName(Items.BEETROOT), has(Items.BEETROOT))
                 .save(exporter);
-        MillingRecipeBuilder.create(BFItems.TURNIP.get(), BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
-                .group(plantMeal)
-                .unlockedBy(getHasName(BFItems.TURNIP.get()), has(BFItems.TURNIP.get()))
-                .save(exporter);
         MillingRecipeBuilder.create(Items.APPLE, BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
                 .group(plantMeal)
                 .unlockedBy(getHasName(Items.APPLE), has(Items.APPLE))
@@ -986,6 +982,12 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .secondaryResult(BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
                 .secondaryGroup(plantMeal)
                 .unlockedBy(getHasName(Items.SWEET_BERRIES), has(Items.SWEET_BERRIES))
+                .save(exporter);
+        MillingRecipeBuilder.create(BFItems.TURNIP.get(), BFItems.TURNIP_SEEDS.get(), 1, GristmillBookCategory.MATERIALS)
+                .group("turnip_seeds")
+                .secondaryResult(BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
+                .secondaryGroup(plantMeal)
+                .unlockedBy(getHasName(BFItems.TURNIP.get()), has(BFItems.TURNIP.get()))
                 .save(exporter);
         MillingRecipeBuilder.create(Items.MELON_SLICE, Items.MELON_SEEDS, 1, GristmillBookCategory.MATERIALS)
                 .group("melon_seeds")
