@@ -50,6 +50,13 @@ public class BFFoliageGeneration {
             BiomeModifications.addFeature(BiomeSelectors.tag(BFBiomeTags.HAS_LARGE_WILD_BEETROOT),
                     GenerationStep.Decoration.VEGETAL_DECORATION, BFPlacedFeatures.LARGE_WILD_BEETROOTS_PLACED_KEY);
         }
+        if (FabricBountifulFares.CONFIG.getBoolValue("generateWildTurnips")) {
+            BiomeModifications.addFeature(BiomeSelectors.tag(BFBiomeTags.HAS_WILD_TURNIPS),
+                    GenerationStep.Decoration.VEGETAL_DECORATION, BFPlacedFeatures.WILD_TURNIPS_PLACED_KEY);
+
+            BiomeModifications.addFeature(BiomeSelectors.tag(BFBiomeTags.HAS_LARGE_WILD_TURNIPS),
+                    GenerationStep.Decoration.VEGETAL_DECORATION, BFPlacedFeatures.LARGE_WILD_TURNIPS_PLACED_KEY);
+        }
         if (FabricBountifulFares.CONFIG.getBoolValue("generateWildLeeks")) {
             BiomeModifications.addFeature(BiomeSelectors.tag(BFBiomeTags.HAS_WILD_LEEKS),
                     GenerationStep.Decoration.VEGETAL_DECORATION, BFPlacedFeatures.WILD_LEEKS_PLACED_KEY);
@@ -66,6 +73,9 @@ public class BFFoliageGeneration {
         }
         BiomeModifications.addFeature(BiomeSelectors.tag(BFBiomeTags.HAS_TEA_SHRUB),
                 GenerationStep.Decoration.VEGETAL_DECORATION, BFPlacedFeatures.TEA_SHRUB_PLACED_KEY);
+
+            BiomeModifications.addFeature(BiomeSelectors.tag(BFBiomeTags.HAS_MISTLETOE),
+                    GenerationStep.Decoration.VEGETAL_DECORATION, BFPlacedFeatures.MISTLETOE_PLACED_KEY);
 
             BiomeModifications.addFeature(BiomeSelectors.tag(BFBiomeTags.HAS_WILD_PASSION_FRUIT),
                     GenerationStep.Decoration.VEGETAL_DECORATION, BFPlacedFeatures.WILD_PASSION_FRUIT_PLACED_KEY);

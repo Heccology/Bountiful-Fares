@@ -523,6 +523,7 @@ public class BFLangProvider extends FabricLanguageProvider {
         generate(translationBuilder, "bountifulfares.configuration.generate_palm_trees", "Palm trees generate");
         generate(translationBuilder, "bountifulfares.configuration.generate_walnut_trees", "Walnut trees generate");
         generate(translationBuilder, "bountifulfares.configuration.generate_wild_beetroot", "Wild Beetroot generates");
+        generate(translationBuilder, "bountifulfares.configuration.generate_wild_turnips", "Wild Turnips generate");
         generate(translationBuilder, "bountifulfares.configuration.generate_wild_carrots", "Wild Carrots generate");
         generate(translationBuilder, "bountifulfares.configuration.generate_wild_leeks", "Wild Leeks generate");
         generate(translationBuilder, "bountifulfares.configuration.generate_wild_maize", "Wild Maize generates");

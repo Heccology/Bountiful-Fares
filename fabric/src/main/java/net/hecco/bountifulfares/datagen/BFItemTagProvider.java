@@ -112,6 +112,7 @@ public class BFItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(BFItems.HOARY_SEEDS.get())
                 .add(BFItems.MAIZE_SEEDS.get())
                 .add(BFItems.LEEK_SEEDS.get())
+                .add(BFItems.TURNIP_SEEDS.get())
                 .add(BFItems.SWEET_BERRY_PIPS.get())
                 .add(BFItems.TEA_BERRIES.get())
                 .add(BFItems.TEA_LEAVES.get())
@@ -124,6 +125,7 @@ public class BFItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(BFItems.HOARY_SEEDS.get())
                 .add(BFItems.MAIZE_SEEDS.get())
                 .add(BFItems.LEEK_SEEDS.get())
+                .add(BFItems.TURNIP_SEEDS.get())
                 .add(BFItems.SWEET_BERRY_PIPS.get())
                 .add(BFItems.TEA_BERRIES.get())
         ;
@@ -138,6 +140,7 @@ public class BFItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(BFItems.HOARY_SEEDS.get())
                 .add(BFItems.LAPISBERRY_SEEDS.get())
                 .add(BFItems.LEEK_SEEDS.get())
+                .add(BFItems.TURNIP_SEEDS.get())
                 .add(BFItems.MAIZE_SEEDS.get())
                 .add(BFItems.SPONGEKIN_SEEDS.get())
         ;
@@ -148,6 +151,7 @@ public class BFItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(BFItems.HOARY_SEEDS.get())
                 .add(BFItems.LAPISBERRY_SEEDS.get())
                 .add(BFItems.LEEK_SEEDS.get())
+                .add(BFItems.TURNIP_SEEDS.get())
                 .add(BFItems.MAIZE_SEEDS.get())
                 .add(BFItems.SPONGEKIN_SEEDS.get())
                 .add(BFItems.WALNUT.get())
@@ -477,6 +481,7 @@ public class BFItemTagProvider extends FabricTagProvider.ItemTagProvider {
         getOrCreateTagBuilder(ItemTags.VILLAGER_PLANTABLE_SEEDS)
                 .add(BFItems.LEEK_SEEDS.get())
                 .add(BFItems.MAIZE_SEEDS.get())
+                .add(BFItems.TURNIP_SEEDS.get())
         ;
 
         for (Supplier<Block> block : BFBlocks.PICKETS.values()) {

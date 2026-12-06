@@ -1,0 +1,11 @@
+{
+  "type": "bountifulfares:add_features_by_config",
+  "biomes":
+    "#bountifulfares:has_large_wild_turnips"
+  ,
+  "config_value": "generateWildTurnips",
+  "features": [
+    "bountifulfares:large_wild_turnips_placed"
+  ],
+  "step": "vegetal_decoration"
+}

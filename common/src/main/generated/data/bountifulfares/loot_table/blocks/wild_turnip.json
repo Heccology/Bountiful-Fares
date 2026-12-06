@@ -42,7 +42,7 @@
               "function": "minecraft:explosion_decay"
             }
           ],
-          "name": "bountifulfares:turnip"
+          "name": "bountifulfares:turnip_seeds"
         }
       ],
       "rolls": 1.0

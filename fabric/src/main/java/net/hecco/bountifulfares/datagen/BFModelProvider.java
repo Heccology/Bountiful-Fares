@@ -287,6 +287,7 @@ public class BFModelProvider extends FabricModelProvider {
         // Seeds
         itemModelGenerator.generateFlatItem(BFItems.GRASS_SEEDS.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.LEEK_SEEDS.get(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(BFItems.TURNIP_SEEDS.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.MAIZE_SEEDS.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.SWEET_BERRY_PIPS.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(BFItems.HOARY_SEEDS.get(), ModelTemplates.FLAT_ITEM);

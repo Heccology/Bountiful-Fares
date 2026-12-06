@@ -36,6 +36,7 @@ public class NeoForgeBFConfig {
             VALUES.put("generatePalmTrees", builder.comment("Palm trees generate").gameRestart().define("generate_palm_trees", true));
             VALUES.put("generateWalnutTrees", builder.comment("Walnut trees generate").gameRestart().define("generate_walnut_trees", true));
             VALUES.put("generateWildBeetroot", builder.comment("Wild Beetroot generates").gameRestart().define("generate_wild_beetroot", true));
+            VALUES.put("generateWildTurnips", builder.comment("Wild Turnips generate").gameRestart().define("generate_wild_turnips", true));
             VALUES.put("generateWildCarrots", builder.comment("Wild Carrots generate").gameRestart().define("generate_wild_carrots", true));
             VALUES.put("generateWildLeeks", builder.comment("Wild Leeks generate").gameRestart().define("generate_wild_leeks", true));
             VALUES.put("generateWildMaize", builder.comment("Wild Maize generates").gameRestart().define("generate_wild_maize", true));

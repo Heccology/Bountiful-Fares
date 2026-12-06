@@ -49,6 +49,7 @@ public class FabricBFConfig {
             new Pair<>("generatePalmTrees", true),
             new Pair<>("generateWalnutTrees", true),
             new Pair<>("generateWildBeetroot", true),
+            new Pair<>("generateWildTurnips", true),
             new Pair<>("generateWildCarrots", true),
             new Pair<>("generateWildLeeks", true),
             new Pair<>("generateWildMaize", true),

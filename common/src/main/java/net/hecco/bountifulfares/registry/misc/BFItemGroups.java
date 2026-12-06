@@ -296,6 +296,7 @@ public class BFItemGroups {
                         entries.accept(BFItems.SWEET_BERRY_PIPS.get());
                         entries.accept(BFItems.MAIZE_SEEDS.get());
                         entries.accept(BFItems.LEEK_SEEDS.get());
+                        entries.accept(BFItems.TURNIP_SEEDS.get());
                         entries.accept(BFItems.SPONGEKIN_SEEDS.get());
                         entries.accept(BFItems.LAPISBERRY_SEEDS.get());
                         entries.accept(BFItems.HOARY_SEEDS.get());

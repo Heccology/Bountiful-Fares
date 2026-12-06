@@ -108,7 +108,7 @@ public class BFBlockLootTableProvider extends FabricBlockLootTableProvider {
         add(BFBlocks.WILD_POTATOES.get(), WildCropDrops(Items.POTATO, BFBlocks.WILD_POTATOES.get()));
         add(BFBlocks.WILD_BEETROOTS.get(), WildCropDrops(Items.BEETROOT_SEEDS, BFBlocks.WILD_BEETROOTS.get()));
         add(BFBlocks.WILD_LEEKS.get(), WildCropDrops(BFItems.LEEK_SEEDS.get(), BFBlocks.WILD_LEEKS.get()));
-        add(BFBlocks.WILD_TURNIP.get(), WildCropDrops(BFItems.TURNIP.get(), BFBlocks.WILD_TURNIP.get()));
+        add(BFBlocks.WILD_TURNIP.get(), WildCropDrops(BFItems.TURNIP_SEEDS.get(), BFBlocks.WILD_TURNIP.get()));
         add(BFBlocks.WILD_PASSION_FRUIT_VINE.get(), WildCropDrops(BFItems.PASSION_FRUIT.get(), BFBlocks.WILD_PASSION_FRUIT_VINE.get()));
         add(BFBlocks.WILD_ELDERBERRY_VINE.get(), WildCropDrops(BFItems.ELDERBERRIES.get(), BFBlocks.WILD_ELDERBERRY_VINE.get()));
         add(BFBlocks.WILD_MAIZE.get(), LootTable.lootTable()
@@ -174,6 +174,7 @@ public class BFBlockLootTableProvider extends FabricBlockLootTableProvider {
                         .add(this.applyExplosionDecay(BFBlocks.FALLEN_WALNUTS.get(), LootItem.lootTableItem(BFItems.WALNUT.get())))));
 
         add(BFBlocks.LEEKS.get(), createCropDrops(BFBlocks.LEEKS.get(), BFItems.LEEK.get(), BFItems.LEEK_SEEDS.get(), LootItemBlockStatePropertyCondition.hasBlockStateProperties(BFBlocks.LEEKS.get()).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BeetrootBlock.AGE, 7))));
+        add(BFBlocks.TURNIP.get(), createCropDrops(BFBlocks.TURNIP.get(), BFItems.TURNIP.get(), BFItems.TURNIP_SEEDS.get(), LootItemBlockStatePropertyCondition.hasBlockStateProperties(BFBlocks.TURNIP.get()).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(BeetrootBlock.AGE, 7))));
 
         for (Supplier<Block> block : BFBlocks.JACK_O_STRAWS.values()) {
             jackOStrawDrops(block.get());

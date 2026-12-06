@@ -192,7 +192,8 @@ public class BFItemGroupAdditions {
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFBlocks.VIOLET_BELLFLOWER.get(), BFBlocks.MISTLETOE.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(Items.BEETROOT_SEEDS, BFItems.MAIZE_SEEDS.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFItems.MAIZE_SEEDS.get(), BFItems.LEEK_SEEDS.get().asItem().getDefaultInstance()));
-        NATURAL_BLOCKS.add(ItemGroupAddition.create(BFItems.LEEK_SEEDS.get(), BFItems.TEA_BERRIES.get().asItem().getDefaultInstance()));
+        NATURAL_BLOCKS.add(ItemGroupAddition.create(BFItems.LEEK_SEEDS.get(), BFItems.TURNIP_SEEDS.get().asItem().getDefaultInstance()));
+        NATURAL_BLOCKS.add(ItemGroupAddition.create(BFItems.TURNIP_SEEDS.get(), BFItems.TEA_BERRIES.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFItems.TEA_BERRIES.get(), BFItems.SPONGEKIN_SEEDS.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(Items.PITCHER_POD, BFItems.LAPISBERRY_SEEDS.get().asItem().getDefaultInstance()));
         NATURAL_BLOCKS.add(ItemGroupAddition.create(BFItems.LAPISBERRY_SEEDS.get(), BFItems.HOARY_SEEDS.get().asItem().getDefaultInstance()));

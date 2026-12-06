@@ -12,6 +12,6 @@ public class TurnipCropBlock extends CropBlock {
 
     @Override
     protected ItemLike getBaseSeedId() {
-        return BFItems.TURNIP.get();
+        return BFItems.TURNIP_SEEDS.get();
     }
 }

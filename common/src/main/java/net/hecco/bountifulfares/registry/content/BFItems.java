@@ -88,6 +88,7 @@ public class BFItems {
     public static final Supplier<Item> LEEK = registerItem("leek", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6f).build())));
     public static final Supplier<Item> LEEK_SEEDS = registerItem("leek_seeds", () -> new ItemNameBlockItem(BFBlocks.LEEKS.get(), new Item.Properties()));
     public static final Supplier<Item> TURNIP = registerItem("turnip", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5f).build())));
+    public static final Supplier<Item> TURNIP_SEEDS = registerItem("turnip_seeds", () -> new ItemNameBlockItem(BFBlocks.TURNIP.get(), new Item.Properties()));
     public static final Supplier<Item> COOKED_TURNIP = registerItem("cooked_turnip", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(1.2f).build())));
     public static final Supplier<Item> SPONGEKIN_SEEDS = registerItem("spongekin_seeds", () -> new ItemNameBlockItem(BFBlocks.SPONGEKIN_STEM.get(), new Item.Properties()));
     public static final Supplier<Item> SPONGEKIN_SLICE = registerItem("spongekin_slice", () -> new AirTimeIncreasingItem( 150, new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).alwaysEdible().build())));

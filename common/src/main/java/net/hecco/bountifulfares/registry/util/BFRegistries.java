@@ -316,6 +316,8 @@ public class BFRegistries {
         compostables.put(BFItems.MAIZE_SEEDS.get(), 0.3f);
         compostables.put(BFItems.MAIZE.get(), 0.65f);
         compostables.put(BFItems.LEEK_SEEDS.get(), 0.3f);
+        compostables.put(BFItems.TURNIP.get(), 0.75f);
+        compostables.put(BFItems.TURNIP_SEEDS.get(), 0.3f);
         compostables.put(BFItems.LEEK.get(), 0.65f);
         compostables.put(BFItems.FLOUR.get(), 0.3f);
         compostables.put(BFBlocks.FLOUR_BLOCK.get(), 1.0f);

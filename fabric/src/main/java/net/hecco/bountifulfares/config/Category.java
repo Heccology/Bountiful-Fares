@@ -18,6 +18,8 @@ public enum Category {
                     newValue -> FabricBountifulFares.CONFIG.setBoolValue("generateWalnutTrees", newValue), true),
             Entry.booleanEntry("bountifulfares.configuration.generate_wild_beetroot", () -> FabricBountifulFares.CONFIG.getBoolValue("generateWildBeetroot"),
                     newValue -> FabricBountifulFares.CONFIG.setBoolValue("generateWildBeetroot", newValue), true),
+            Entry.booleanEntry("bountifulfares.configuration.generate_wild_turnips", () -> FabricBountifulFares.CONFIG.getBoolValue("generateWildTurnips"),
+                    newValue -> FabricBountifulFares.CONFIG.setBoolValue("generateWildTurnips", newValue), true),
             Entry.booleanEntry("bountifulfares.configuration.generate_wild_carrots", () -> FabricBountifulFares.CONFIG.getBoolValue("generateWildCarrots"),
                     newValue -> FabricBountifulFares.CONFIG.setBoolValue("generateWildCarrots", newValue), true),
             Entry.booleanEntry("bountifulfares.configuration.generate_wild_leeks", () -> FabricBountifulFares.CONFIG.getBoolValue("generateWildLeeks"),

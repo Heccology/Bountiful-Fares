@@ -35,6 +35,8 @@ public class BFPlacedFeatures {
     public static final ResourceKey<PlacedFeature> LARGE_WILD_POTATOES_PLACED_KEY = registerKey("large_wild_potatoes_placed");
     public static final ResourceKey<PlacedFeature> WILD_BEETROOTS_PLACED_KEY = registerKey("wild_beetroots_placed");
     public static final ResourceKey<PlacedFeature> LARGE_WILD_BEETROOTS_PLACED_KEY = registerKey("large_wild_beetroots_placed");
+    public static final ResourceKey<PlacedFeature> WILD_TURNIPS_PLACED_KEY = registerKey("wild_turnips_placed");
+    public static final ResourceKey<PlacedFeature> LARGE_WILD_TURNIPS_PLACED_KEY = registerKey("large_wild_turnips_placed");
     public static final ResourceKey<PlacedFeature> WILD_LEEKS_PLACED_KEY = registerKey("wild_leeks_placed");
     public static final ResourceKey<PlacedFeature> LARGE_WILD_LEEKS_PLACED_KEY = registerKey("large_wild_leeks_placed");
     public static final ResourceKey<PlacedFeature> WILD_MAIZE_PLACED_KEY = registerKey("wild_maize_placed");
@@ -43,6 +45,7 @@ public class BFPlacedFeatures {
     public static final ResourceKey<PlacedFeature> FOREST_TEA_SHRUB_PLACED_KEY = registerKey("forest_tea_shrub_placed");
     public static final ResourceKey<PlacedFeature> WALNUT_PLACED_KEY = registerKey("walnut_placed");
     public static final ResourceKey<PlacedFeature> PALM_PLACED_KEY = registerKey("palm_placed");
+    public static final ResourceKey<PlacedFeature> MISTLETOE_PLACED_KEY = registerKey("mistletoe_placed");
     public static final ResourceKey<PlacedFeature> WILD_PASSION_FRUIT_PLACED_KEY = registerKey("wild_passion_fruit_placed");
     public static final ResourceKey<PlacedFeature> WILD_ELDERBERRY_PLACED_KEY = registerKey("wild_elderberry_placed");
     public static final ResourceKey<PlacedFeature> PATCH_GRASSY_DIRT_KEY = registerKey("patch_grassy_dirt");

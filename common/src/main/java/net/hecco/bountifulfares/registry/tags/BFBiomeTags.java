@@ -13,6 +13,7 @@ public class BFBiomeTags {
     public static final TagKey<Biome> HAS_PLUM_TREES = createBiomeTag("has_plum_trees");
     public static final TagKey<Biome> HAS_WALNUT_TREES = createBiomeTag("has_walnut_trees");
     public static final TagKey<Biome> HAS_PALM_TREES = createBiomeTag("has_palm_trees");
+    public static final TagKey<Biome> HAS_MISTLETOE = createBiomeTag("has_mistletoe");
     public static final TagKey<Biome> HAS_WILD_PASSION_FRUIT = createBiomeTag("has_wild_passion_fruit");
     public static final TagKey<Biome> HAS_WILD_ELDERBERRIES = createBiomeTag("has_wild_elderberries");
     public static final TagKey<Biome> HAS_HONEYSUCKLE = createBiomeTag("has_honeysuckle");
@@ -26,6 +27,8 @@ public class BFBiomeTags {
     public static final TagKey<Biome> HAS_LARGE_WILD_POTATOES = createBiomeTag("has_large_wild_potatoes");
     public static final TagKey<Biome> HAS_WILD_BEETROOT = createBiomeTag("has_wild_beetroot");
     public static final TagKey<Biome> HAS_LARGE_WILD_BEETROOT = createBiomeTag("has_large_wild_beetroot");
+    public static final TagKey<Biome> HAS_WILD_TURNIPS = createBiomeTag("has_wild_turnips");
+    public static final TagKey<Biome> HAS_LARGE_WILD_TURNIPS = createBiomeTag("has_large_wild_turnips");
     public static final TagKey<Biome> HAS_WILD_LEEKS = createBiomeTag("has_wild_leeks");
     public static final TagKey<Biome> HAS_LARGE_WILD_LEEKS = createBiomeTag("has_large_wild_leeks");
     public static final TagKey<Biome> HAS_WILD_MAIZE = createBiomeTag("has_wild_maize");
