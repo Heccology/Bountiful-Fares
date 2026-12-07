@@ -26,7 +26,7 @@ public class MillingRecipeCategory implements IRecipeCategory<MillingRecipe> {
     public MillingRecipeCategory(IGuiHelper helper) {
         icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(BFBlocks.GRISTMILL.get().asItem()));
         ResourceLocation backgroundImage = ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "textures/gui/jei/milling.png");
-        background = helper.createDrawable(backgroundImage, 0, 0, 105, 36);
+        background = helper.createDrawable(backgroundImage, 0, 0, 131, 36);
     }
 
     @Override
@@ -41,31 +41,8 @@ public class MillingRecipeCategory implements IRecipeCategory<MillingRecipe> {
 
         builder.addSlot(RecipeIngredientRole.INPUT, 7, 10).addItemStack(recipeIngredients.getItems()[0]);
         builder.addSlot(RecipeIngredientRole.OUTPUT, 79, 10).addItemStack(resultStack);
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 105, 10).addItemStack(recipe.getSecondary());
     }
-
-//    @Override
-//    public List<Text> getTooltipStrings(FermentationRecipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
-//        List<Text> tooltipStrings = new ArrayList<>();
-//        if (recipe.getOutput().getRecipeRemainder().getItem() != Items.AIR && mouseX >= 67 && mouseX <= 75 && mouseY >= 33 && mouseY <= 44) {
-//            tooltipStrings.add(Text.translatable("jei.bountifulfares.collect_using").append(recipe.getOutput().getRecipeRemainder().getName()));
-//        }
-//        if (mouseX >= 35 && mouseX <= 47 && mouseY >= 39 && mouseY <= 54) {
-//            int minutes = (int) Math.floor((double) BountifulFares.CONFIG.getFermentationTime() / 60);
-//            int seconds = (int) Math.floor((double) BountifulFares.CONFIG.getFermentationTime() - (minutes * 60));
-//            MutableText text = Text.literal("");
-//            if (minutes != 0) {
-//                text = text.append(minutes + " ").append(Text.translatable("jei.bountifulfares.minutes"));
-//            }
-//            if (minutes != 0 && seconds != 0) {
-//                text = text.append(", ");
-//            }
-//            if (seconds != 0) {
-//                text = text.append(seconds + " ").append(Text.translatable("jei.bountifulfares.seconds"));
-//            }
-//            tooltipStrings.add(text);
-//        }
-//        return tooltipStrings; //hovering over specific icons to display text (id suggest using it for the clock to show how long itll take and the water)
-//    }
 
     @Override
     public Component getTitle() {
