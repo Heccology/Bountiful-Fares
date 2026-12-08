@@ -6,9 +6,11 @@ import net.hecco.bountifulfares.definition.screen.gristmill.recipebook.Gristmill
 import net.hecco.bountifulfares.definition.screen.gristmill.recipebook.GristmillRecipeBookComponent;
 import net.hecco.bountifulfares.registry.misc.BFRecipeBookCategories;
 import net.minecraft.client.RecipeBookCategories;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.recipebook.GhostRecipe;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -17,14 +19,23 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+
 @Mixin(RecipeBookComponent.class)
 public class RecipeBookComponentMixin {
     @Shadow @Final @Mutable protected GhostRecipe ghostRecipe;
+    @Shadow @Nullable private EditBox searchBox;
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void bountifulfares$hotswapGhostRecipe(CallbackInfo ci) {
         if ((Object)this instanceof GristmillRecipeBookComponent) {
             this.ghostRecipe = new GristmillGhostRecipe();
+        }
+    }
+
+    @Inject(method = "checkSearchStringUpdate", at = @At("HEAD"))
+    private void dungeonsDelight$checkSearchStringCrap(CallbackInfo ci) {
+        if ((Object)this instanceof GristmillRecipeBookComponent) {
+            GristmillRecipeBookComponent.searchStringUpdateExcl(this.searchBox);
         }
     }
 

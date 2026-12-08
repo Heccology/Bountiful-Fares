@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:rose_bush"
+  },
+  "primary": {
+    "count": 2,
+    "id": "minecraft:red_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "red_dye",
+  "secondary": {
+    "count": 2,
+    "id": "minecraft:red_dye"
+  },
+  "secondary_group": "red_dye"
+}

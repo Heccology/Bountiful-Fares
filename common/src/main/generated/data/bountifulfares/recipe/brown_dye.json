@@ -1,6 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
+  "group": "brown_dye",
   "ingredients": [
     {
       "item": "bountifulfares:walnut_mulch"

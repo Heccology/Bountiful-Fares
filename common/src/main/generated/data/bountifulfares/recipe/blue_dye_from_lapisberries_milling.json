@@ -5,8 +5,13 @@
   },
   "primary": {
     "count": 1,
-    "id": "bountifulfares:plant_meal"
+    "id": "minecraft:blue_dye"
   },
   "primary_category": "materials",
-  "primary_group": "plant_meal"
+  "primary_group": "blue_dye",
+  "secondary": {
+    "count": 1,
+    "id": "bountifulfares:plant_meal"
+  },
+  "secondary_group": "plant_meal"
 }

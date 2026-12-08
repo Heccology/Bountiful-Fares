@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:pitcher_plant"
+  },
+  "primary": {
+    "count": 2,
+    "id": "minecraft:cyan_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "cyan_dye",
+  "secondary": {
+    "count": 2,
+    "id": "minecraft:cyan_dye"
+  },
+  "secondary_group": "cyan_dye"
+}

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_beetroot": {
+    "has_honeysuckle": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:beetroot"
+            "items": "bountifulfares:honeysuckle"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bountifulfares:plant_meal_from_beetroot_milling"
+        "recipe": "bountifulfares:yellow_dye_from_honeysuckle_milling"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_beetroot"
+      "has_honeysuckle"
     ]
   ],
   "rewards": {
     "recipes": [
-      "bountifulfares:plant_meal_from_beetroot_milling"
+      "bountifulfares:yellow_dye_from_honeysuckle_milling"
     ]
   }
 }

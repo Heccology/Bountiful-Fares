@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:orange_tulip"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:orange_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "orange_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:orange_dye"
+  },
+  "secondary_group": "orange_dye"
+}

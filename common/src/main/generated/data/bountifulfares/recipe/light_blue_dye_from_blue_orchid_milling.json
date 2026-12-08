@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:blue_orchid"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:light_blue_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "light_blue_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:light_blue_dye"
+  },
+  "secondary_group": "light_blue_dye"
+}

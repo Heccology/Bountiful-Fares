@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "bountifulfares:violet_bellflower"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:purple_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "purple_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:purple_dye"
+  },
+  "secondary_group": "purple_dye"
+}

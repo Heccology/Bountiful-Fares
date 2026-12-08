@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:red_tulip"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:red_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "red_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:red_dye"
+  },
+  "secondary_group": "red_dye"
+}

@@ -48,6 +48,19 @@ public class BFRecipeProvider extends FabricRecipeProvider {
 
     @Override
     public void buildRecipes(RecipeOutput exporter) {
+        crafting(exporter);
+        craftingShapeless(exporter);
+        smelting(exporter);
+        foodCooking(exporter);
+        fermenting(exporter);
+        gristmill(exporter);
+        stonecutting(exporter);
+        ceramicCrafting(exporter);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    private void crafting(RecipeOutput exporter) {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BFBlocks.GRISTMILL.get())
                 .pattern("IP")
                 .pattern("BB")
@@ -65,63 +78,25 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(Items.WHEAT), has(Items.WHEAT))
                 .save(exporter);
 
-        oneToOneConversionRecipe(exporter, BFItems.SWEET_BERRY_PIPS.get(), Items.SWEET_BERRIES, "sweet_berry_seeds");
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BFItems.ARTISAN_BRUSH.get())
+                .pattern("FFF")
+                .pattern(" G ")
+                .pattern(" S ")
+                .define('F', Items.STRING)
+                .define('G', Items.GOLD_INGOT)
+                .define('S', Items.STICK)
+                .unlockedBy(getHasName(BFBlocks.CERAMIC_TILES.get()), has(BFItemTags.DYEABLE_CERAMIC_BLOCKS))
+                .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
+                .unlockedBy(getHasName(Items.STRING), has(Items.STRING))
+                .save(exporter);
 
-        for (String wood : BountifulFaresUtil.WOOD_TYPES) {
-            List<Block> WOOD_PLANKS = List.of(Blocks.OAK_PLANKS, Blocks.SPRUCE_PLANKS, Blocks.BIRCH_PLANKS, Blocks.JUNGLE_PLANKS, Blocks.ACACIA_PLANKS, Blocks.DARK_OAK_PLANKS, Blocks.MANGROVE_PLANKS, Blocks.CHERRY_PLANKS, Blocks.BAMBOO_PLANKS, BFBlocks.WALNUT_PLANKS.get(), BFBlocks.HOARY_PLANKS.get(), Blocks.CRIMSON_PLANKS, Blocks.WARPED_PLANKS);
-            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BFBlocks.TRELLISES.get(wood).get())
-                    .pattern("# #")
-                    .pattern(" P ")
-                    .pattern("# #")
-                    .define('#', Items.STICK)
-                    .define('P', WOOD_PLANKS.get(BountifulFaresUtil.WOOD_TYPES.indexOf(wood)))
-                    .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
-                    .unlockedBy(getHasName(WOOD_PLANKS.get(BountifulFaresUtil.WOOD_TYPES.indexOf(wood))), has(WOOD_PLANKS.get(BountifulFaresUtil.WOOD_TYPES.indexOf(wood))))
-                    .group("trellis")
-                    .save(exporter);
-        }
-
-//        for (TrellisVariant trellis : TrellisVariants.TrellisVariants) {
-//            if (Objects.equals(trellis.getId(), BountifulFares.MOD_ID)) {
-//                if (trellis.getPlanks() != Items.STICK) {
-//                    ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, TrellisUtil.getTrellisFromVariant(trellis))
-//                            .pattern("# #")
-//                            .pattern(" P ")
-//                            .pattern("# #")
-//                            .input('#', Items.STICK)
-//                            .input('P', trellis.getPlanks())
-//                            .criterion(hasItem(Items.STICK), conditionsFromItem(Items.STICK))
-//                            .criterion(hasItem(trellis.getPlanks()), conditionsFromItem(trellis.getPlanks()))
-//                            .group("trellis")
-//                            .offerTo(exporter);
-//                } else {
-//                    ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, TrellisUtil.getTrellisFromVariant(trellis))
-//                            .pattern("# #")
-//                            .pattern(" # ")
-//                            .pattern("# #")
-//                            .input('#', Items.STICK)
-//                            .criterion(hasItem(Items.STICK), conditionsFromItem(Items.STICK))
-//                            .group("trellis")
-//                            .offerTo(exporter);
-//                }
-//            }
-//        }
-//        TrellisUtil.registerTrellisRecipe(exporter, BFTrellises.OAK);
-//        TrellisUtil.registerTrellisRecipe(exporter, BFTrellises.SPRUCE);
-//        TrellisUtil.registerTrellisRecipe(exporter, BFTrellises.BIRCH);
-//        TrellisUtil.registerTrellisRecipe(exporter, BFTrellises.JUNGLE);
-//        TrellisUtil.registerTrellisRecipe(exporter, BFTrellises.ACACIA);
-//        TrellisUtil.registerTrellisRecipe(exporter, BFTrellises.DARK_OAK);
-//        TrellisUtil.registerTrellisRecipe(exporter, BFTrellises.MANGROVE);
-//        TrellisUtil.registerTrellisRecipe(exporter, BFTrellises.CHERRY);
-//        TrellisUtil.registerTrellisRecipe(exporter, BFTrellises.BAMBOO);
-//        TrellisUtil.registerTrellisRecipe(exporter, BFTrellises.WALNUT);
-//        TrellisUtil.registerTrellisRecipe(exporter, BFTrellises.HOARY);
-//        TrellisUtil.registerTrellisRecipe(exporter, BFTrellises.CRIMSON);
-//        TrellisUtil.registerTrellisRecipe(exporter, BFTrellises.WARPED);
-
-
-
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Items.DIORITE)
+                .pattern("CF")
+                .pattern("FC")
+                .define('C', Items.COBBLESTONE)
+                .define('F', BFItems.FELDSPAR.get())
+                .unlockedBy(getHasName(BFItems.FELDSPAR.get()), has(BFItems.FELDSPAR.get()))
+                .save(exporter);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BFBlocks.FELDSPAR_LANTERN.get())
                 .pattern("III")
@@ -210,6 +185,22 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(BFItems.CERAMIC_CLAY.get()), has(BFItems.CERAMIC_CLAY.get()))
                 .save(exporter);
 
+        // Trellis
+        for (String wood : BountifulFaresUtil.WOOD_TYPES) {
+            List<Block> WOOD_PLANKS = List.of(Blocks.OAK_PLANKS, Blocks.SPRUCE_PLANKS, Blocks.BIRCH_PLANKS, Blocks.JUNGLE_PLANKS, Blocks.ACACIA_PLANKS, Blocks.DARK_OAK_PLANKS, Blocks.MANGROVE_PLANKS, Blocks.CHERRY_PLANKS, Blocks.BAMBOO_PLANKS, BFBlocks.WALNUT_PLANKS.get(), BFBlocks.HOARY_PLANKS.get(), Blocks.CRIMSON_PLANKS, Blocks.WARPED_PLANKS);
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BFBlocks.TRELLISES.get(wood).get())
+                    .pattern("# #")
+                    .pattern(" P ")
+                    .pattern("# #")
+                    .define('#', Items.STICK)
+                    .define('P', WOOD_PLANKS.get(BountifulFaresUtil.WOOD_TYPES.indexOf(wood)))
+                    .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+                    .unlockedBy(getHasName(WOOD_PLANKS.get(BountifulFaresUtil.WOOD_TYPES.indexOf(wood))), has(WOOD_PLANKS.get(BountifulFaresUtil.WOOD_TYPES.indexOf(wood))))
+                    .group("trellis")
+                    .save(exporter);
+        }
+
+        // Hoary
         BlockFamily hoaryFamily = familyBuilder(BFBlocks.HOARY_PLANKS.get())
                 .button(BFBlocks.HOARY_BUTTON.get())
                 .fence(BFBlocks.HOARY_FENCE.get())
@@ -225,8 +216,9 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .getFamily();
         generateRecipes(exporter, hoaryFamily, FeatureFlagSet.of(FeatureFlags.VANILLA));
         planksFromLogs(exporter, BFBlocks.HOARY_PLANKS.get(), BFItemTags.HOARY_LOGS, 4);
+        hangingSign(exporter, BFItems.HOARY_HANGING_SIGN.get(), BFBlocks.STRIPPED_HOARY_LOG.get());
 
-
+        // Walnut
         BlockFamily walnutFamily = familyBuilder(BFBlocks.WALNUT_PLANKS.get())
                 .button(BFBlocks.WALNUT_BUTTON.get())
                 .fence(BFBlocks.WALNUT_FENCE.get())
@@ -242,24 +234,18 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .getFamily();
         generateRecipes(exporter, walnutFamily, FeatureFlagSet.of(FeatureFlags.VANILLA));
         planksFromLogs(exporter, BFBlocks.WALNUT_PLANKS.get(), BFItemTags.WALNUT_LOGS, 4);
+        hangingSign(exporter, BFItems.WALNUT_HANGING_SIGN.get(), BFBlocks.STRIPPED_WALNUT_LOG.get());
 
+        // Ceramics
         BlockFamily ceramicFamily = familyBuilder(BFBlocks.CERAMIC_TILES.get())
                 .slab(BFBlocks.CERAMIC_TILE_SLAB.get())
                 .stairs(BFBlocks.CERAMIC_TILE_STAIRS.get())
-                /*.wall(BFBlocks.CERAMIC_TILE_WALL)*/
                 .recipeGroupPrefix("ceramic_tiles")
                 .recipeUnlockedBy("has_ceramic_tiles")
                 .getFamily();
         generateRecipes(exporter, ceramicFamily, FeatureFlagSet.of(FeatureFlags.VANILLA));
 
-//        BlockFamily checkeredCeramicFamily = register(ModBlocks.CHECKERED_CERAMIC_TILES)
-//                .slab(ModBlocks.CERAMIC_TILE_SLAB)
-//                .stairs(ModBlocks.CERAMIC_TILE_STAIRS)
-//                .group("checkered_ceramic_tiles")
-//                .unlockCriterionName("has_checkered_ceramic_tiles")
-//                .build();
-//        generateFamily(exporter, checkeredCeramicFamily);
-
+        // Ceramic Mosaics
         BlockFamily ceramicMosaicFamily = familyBuilder(BFBlocks.CERAMIC_MOSAIC.get())
                 .slab(BFBlocks.CERAMIC_MOSAIC_SLAB.get())
                 .stairs(BFBlocks.CERAMIC_MOSAIC_STAIRS.get())
@@ -290,23 +276,6 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .pattern("###")
                 .define('#', BFItems.CERAMIC_TILE.get())
                 .unlockedBy(getHasName(BFItems.CERAMIC_TILE.get()), has(BFItems.CERAMIC_TILE.get()))
-                .save(exporter);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFBlocks.ARTISAN_BREAD.get())
-                .requires(BFItemTags.C_FLOUR)
-                .requires(BFItemTags.C_FLOUR)
-                .requires(BFItemTags.C_FLOUR)
-                .requires(Items.EGG)
-                .unlockedBy(getHasName(Items.EGG), has(Items.EGG))
-                .unlockedBy(getHasName(BFItems.FLOUR.get()), has(BFItemTags.C_FLOUR))
-                .save(exporter);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.ARTISAN_COOKIE.get(), 4)
-                .requires(BFItemTags.C_FLOUR)
-                .requires(BFItemTags.C_ELDERBERRIES)
-                .requires(Items.SUGAR)
-                .unlockedBy(getHasName(BFItems.ELDERBERRIES.get()), has(BFItemTags.C_ELDERBERRIES))
-                .unlockedBy(getHasName(BFItems.FLOUR.get()), has(BFItemTags.C_FLOUR))
                 .save(exporter);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, BFBlocks.COCOA_CAKE.get())
@@ -354,18 +323,6 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(BFItems.MAIZE.get()), has(BFItemTags.C_CORN))
                 .save(exporter);
 
-        oreSmelting(exporter, ImmutableList.of(BFItems.MAIZE_SEEDS.get()), RecipeCategory.FOOD, BFItems.POPPED_MAIZE.get(), 0.1f, 100, "popped_maize");
-        oreCooking(exporter, RecipeSerializer.SMOKING_RECIPE, SmokingRecipe::new, ImmutableList.of(BFItems.MAIZE_SEEDS.get()), RecipeCategory.FOOD, BFItems.POPPED_MAIZE.get(), 0.1f, 50, "popped_maize", "_from_smoking");
-        oreCooking(exporter, RecipeSerializer.CAMPFIRE_COOKING_RECIPE, CampfireCookingRecipe::new, ImmutableList.of(BFItems.MAIZE_SEEDS.get()), RecipeCategory.FOOD, BFItems.POPPED_MAIZE.get(), 0.1f, 300, "popped_maize", "_from_campfire_cooking");
-
-        oreSmelting(exporter, ImmutableList.of(Items.EGG), RecipeCategory.FOOD, BFItems.COOKED_EGG.get(), 0.1f, 100, "cooked_egg");
-        oreCooking(exporter, RecipeSerializer.SMOKING_RECIPE, SmokingRecipe::new, ImmutableList.of(Items.EGG), RecipeCategory.FOOD, BFItems.COOKED_EGG.get(), 0.1f, 50, "cooked_egg", "_from_smoking");
-        oreCooking(exporter, RecipeSerializer.CAMPFIRE_COOKING_RECIPE, CampfireCookingRecipe::new, ImmutableList.of(Items.EGG), RecipeCategory.FOOD, BFItems.COOKED_EGG.get(), 0.1f, 300, "cooked_egg", "_from_campfire_cooking");
-
-        oreSmelting(exporter, ImmutableList.of(BFItems.TURNIP.get()), RecipeCategory.FOOD, BFItems.COOKED_TURNIP.get(), 0.1f, 100, "cooked_turnip");
-        oreCooking(exporter, RecipeSerializer.SMOKING_RECIPE, SmokingRecipe::new, ImmutableList.of(BFItems.TURNIP.get()), RecipeCategory.FOOD, BFItems.COOKED_TURNIP.get(), 0.1f, 50, "cooked_turnip", "_from_smoking");
-        oreCooking(exporter, RecipeSerializer.CAMPFIRE_COOKING_RECIPE, CampfireCookingRecipe::new, ImmutableList.of(BFItems.TURNIP.get()), RecipeCategory.FOOD, BFItems.COOKED_TURNIP.get(), 0.1f, 300, "cooked_turnip", "_from_campfire_cooking");
-
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, BFItems.WALNUT_COOKIE.get(), 4)
                 .pattern("#W#")
                 .define('#', BFItemTags.C_FLOUR)
@@ -373,6 +330,327 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(BFItems.FLOUR.get()), has(BFItemTags.C_FLOUR))
                 .unlockedBy(getHasName(BFItems.WALNUT.get()), has(BFItemTags.C_WALNUTS))
                 .save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_TILE_PILLAR.get(), 2)
+                .pattern("#")
+                .pattern("#")
+                .define('#', BFBlocks.CERAMIC_TILES.get())
+                .unlockedBy(getHasName(BFBlocks.CERAMIC_TILES.get()), has(BFBlocks.CERAMIC_TILES.get()))
+                .save(exporter);
+        twoByTwoPacker(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_MOSAIC.get(), BFBlocks.CERAMIC_TILES.get());
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BFItems.TIFFINS.get(null).get())
+                .pattern("S")
+                .pattern("B")
+                .pattern("S")
+                .define('S', Items.SHULKER_SHELL)
+                .define('B', Items.BOWL)
+                .unlockedBy(getHasName(Items.SHULKER_SHELL), has(Items.SHULKER_SHELL))
+                .save(exporter);
+
+        nineBlockStorageRecipesRecipesWithCustomUnpacking(exporter, RecipeCategory.MISC, BFItems.PLANT_MEAL.get(), RecipeCategory.BUILDING_BLOCKS, BFBlocks.PLANT_MEAL_BLOCK.get(), "plant_meal_from_block", "plant_meal");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, Items.BROWN_DYE)
+                .group("brown_dye")
+                .requires(BFBlocks.WALNUT_MULCH.get())
+                .unlockedBy("has_mulch", has(BFBlocks.WALNUT_MULCH.get()))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, BFBlocks.WALNUT_MULCH.get(), 4)
+                .group("walnut_mulch")
+                .requires(BFBlocks.WALNUT_MULCH_BLOCK.get())
+                .unlockedBy("has_mulch", has(BFBlocks.WALNUT_MULCH_BLOCK.get()))
+                .save(exporter);
+        twoByTwoPacker(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.WALNUT_MULCH_BLOCK.get(), BFBlocks.WALNUT_MULCH.get());
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, BFBlocks.PALM_MULCH.get(), 4)
+                .group("palm_mulch")
+                .requires(BFBlocks.PALM_MULCH_BLOCK.get())
+                .unlockedBy("has_mulch", has(BFBlocks.PALM_MULCH_BLOCK.get()))
+                .save(exporter);
+        twoByTwoPacker(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.PALM_MULCH_BLOCK.get(), BFBlocks.PALM_MULCH.get());
+
+        oneToOneConversionRecipe(exporter, BFItems.COCONUT_HALF.get(), BFItems.COCONUT.get(), "coconut_half", 2);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PAPER, 2)
+                .pattern("##")
+                .define('#', BFItems.PALM_FROND.get())
+                .unlockedBy(getHasName(BFItems.PALM_FROND.get()), has(BFItems.PALM_FROND.get()))
+                .save(exporter);
+
+        twoByTwoPacker(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.PACKED_COCONUT_COIR.get(), BFItems.COCONUT_COIR.get());
+        polished(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.COIR_BRICKS.get(), BFBlocks.PACKED_COCONUT_COIR.get());
+        BlockFamily coirBricksFamily = familyBuilder(BFBlocks.COIR_BRICKS.get())
+                .stairs(BFBlocks.COIR_BRICK_STAIRS.get())
+                .slab(BFBlocks.COIR_BRICK_SLAB.get())
+                .wall(BFBlocks.COIR_BRICK_WALL.get())
+                .recipeUnlockedBy("has_coir_bricks")
+                .getFamily();
+        generateRecipes(exporter, coirBricksFamily, FeatureFlagSet.of(FeatureFlags.VANILLA));
+        carpet(exporter, BFBlocks.COIR_CARPET.get(), BFBlocks.PACKED_COCONUT_COIR.get());
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BFBlocks.COIR_BED.get())
+                .pattern("###")
+                .pattern("PPP")
+                .define('#', BFItems.COCONUT_COIR.get())
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy(getHasName(BFItems.COCONUT_COIR.get()), has(BFItems.COCONUT_COIR.get()))
+                .save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BFBlocks.COCONUT_CANDLE.get(), 1)
+                .define('S', Items.STRING)
+                .define('H', Items.HONEYCOMB)
+                .define('#', BFItemTags.C_COCONUT_HALVES)
+                .pattern("S")
+                .pattern("H")
+                .pattern("#")
+                .unlockedBy(getHasName(Items.HONEYCOMB), has(Items.HONEYCOMB))
+                .unlockedBy("has_coconut", has(BFItemTags.C_COCONUT_HALVES))
+                .save(exporter);
+
+        nineBlockStorageRecipes(exporter, RecipeCategory.FOOD, Items.GOLDEN_APPLE, RecipeCategory.FOOD, BFBlocks.GOLDEN_APPLE_BLOCK.get());
+        nineBlockStorageRecipes(exporter, RecipeCategory.FOOD, Items.APPLE, RecipeCategory.FOOD, BFBlocks.APPLE_BLOCK.get());
+        nineBlockStorageRecipes(exporter, RecipeCategory.FOOD, BFItems.ORANGE.get(), RecipeCategory.FOOD, BFBlocks.ORANGE_BLOCK.get());
+        nineBlockStorageRecipes(exporter, RecipeCategory.FOOD, BFItems.LEMON.get(), RecipeCategory.FOOD, BFBlocks.LEMON_BLOCK.get());
+        nineBlockStorageRecipes(exporter, RecipeCategory.FOOD, BFItems.PLUM.get(), RecipeCategory.FOOD, BFBlocks.PLUM_BLOCK.get());
+        nineBlockStorageRecipes(exporter, RecipeCategory.FOOD, BFItems.HOARY_APPLE.get(), RecipeCategory.FOOD, BFBlocks.HOARY_APPLE_BLOCK.get());
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BFBlocks.WALNUT_CANDLE.get(), 1)
+                .define('S', Items.STRING)
+                .define('H', Items.HONEYCOMB)
+                .define('#', BFItemTags.C_WALNUTS)
+                .pattern("S")
+                .pattern("H")
+                .pattern("#")
+                .unlockedBy(getHasName(Items.HONEYCOMB), has(Items.HONEYCOMB))
+                .unlockedBy(getHasName(BFItems.WALNUT.get()), has(BFItemTags.C_WALNUTS))
+                .save(exporter);
+        threeByThreePacker(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.SPONGEKIN.get(), BFItems.SPONGEKIN_SLICE.get());
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFBlocks.MINCE_PIE.get())
+                .requires(BFItemTags.COOKED_MEAT_INGREDIENTS)
+                .requires(BFItemTags.C_FLOUR)
+                .requires(Items.EGG)
+                .requires(BFItemTags.C_WALNUTS)
+                .unlockedBy(getHasName(BFItems.FLOUR.get()), has(BFItemTags.C_FLOUR))
+                .unlockedBy(getHasName(Items.EGG), has(Items.EGG))
+                .unlockedBy("has_meat", has(BFItemTags.COOKED_MEAT_INGREDIENTS))
+                .save(exporter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BFBlocks.FELDSPAR_BLOCK.get())
+                .pattern("##")
+                .pattern("##")
+                .define('#', BFItems.FELDSPAR.get())
+                .unlockedBy(getHasName(BFItems.FELDSPAR.get()), has(BFItems.FELDSPAR.get()))
+                .save(exporter);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BFItems.FELDSPAR.get(), 4)
+                .requires(BFBlocks.FELDSPAR_BLOCK.get())
+                .unlockedBy(getHasName(BFBlocks.FELDSPAR_BLOCK.get()), has(BFBlocks.FELDSPAR_BLOCK.get()))
+                .save(exporter);
+        nineBlockStorageRecipes(exporter, RecipeCategory.MISC, BFItems.CERAMIC_CLAY.get(), RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_CLAY_BLOCK.get(), "ceramic_clay_block", null, "ceramic_clay_from_block", "ceramic_clay");
+        nineBlockStorageRecipes(exporter, RecipeCategory.MISC, BFItems.FLOUR.get(), RecipeCategory.MISC, BFBlocks.FLOUR_BLOCK.get(), "flour_block", null, "flour_from_block", "flour");
+        twoByTwoPacker(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_TILES.get(), BFItems.CERAMIC_TILE.get());
+
+        woodenBoat(exporter, BFItems.HOARY_BOAT.get(), BFBlocks.HOARY_PLANKS.get());
+        woodenBoat(exporter, BFItems.WALNUT_BOAT.get(), BFBlocks.WALNUT_PLANKS.get());
+        chestBoat(exporter, BFItems.HOARY_CHEST_BOAT.get(), BFItems.HOARY_BOAT.get());
+        chestBoat(exporter, BFItems.WALNUT_CHEST_BOAT.get(), BFItems.WALNUT_BOAT.get());
+
+        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("oak").get(), Items.OAK_PLANKS);
+        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("spruce").get(), Items.SPRUCE_PLANKS);
+        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("birch").get(), Items.BIRCH_PLANKS);
+        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("jungle").get(), Items.JUNGLE_PLANKS);
+        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("acacia").get(), Items.ACACIA_PLANKS);
+        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("dark_oak").get(), Items.DARK_OAK_PLANKS);
+        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("mangrove").get(), Items.MANGROVE_PLANKS);
+        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("cherry").get(), Items.CHERRY_PLANKS);
+        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("bamboo").get(), Items.BAMBOO_PLANKS);
+        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("walnut").get(), BFBlocks.WALNUT_PLANKS.get());
+        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("hoary").get(), BFBlocks.HOARY_PLANKS.get());
+        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("crimson").get(), Items.CRIMSON_PLANKS);
+        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("warped").get(), Items.WARPED_PLANKS);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BFBlocks.IRON_RAILING.get(), 8)
+                .define('#', Items.IRON_INGOT)
+                .define('S', Items.IRON_NUGGET)
+                .pattern("#S#")
+                .unlockedBy("has_iron", has(Items.IRON_INGOT)).save(exporter);
+
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.WHITE).get(), Items.WHITE_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.LIGHT_GRAY).get(), Items.LIGHT_GRAY_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.GRAY).get(), Items.GRAY_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.BLACK).get(), Items.BLACK_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.BROWN).get(), Items.BROWN_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.RED).get(), Items.RED_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.ORANGE).get(), Items.ORANGE_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.YELLOW).get(), Items.YELLOW_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.LIME).get(), Items.LIME_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.GREEN).get(), Items.GREEN_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.CYAN).get(), Items.CYAN_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.LIGHT_BLUE).get(), Items.LIGHT_BLUE_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.BLUE).get(), Items.BLUE_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.PURPLE).get(), Items.PURPLE_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.MAGENTA).get(), Items.MAGENTA_WOOL);
+        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.PINK).get(), Items.PINK_WOOL);
+
+        polished(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CUT_FELDSPAR_BLOCK.get(), BFBlocks.FELDSPAR_BLOCK.get());
+        polished(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.FELDSPAR_BRICKS.get(), BFBlocks.CUT_FELDSPAR_BLOCK.get());
+        BlockFamily feldsparBricksFamily = familyBuilder(BFBlocks.FELDSPAR_BRICKS.get())
+                .stairs(BFBlocks.FELDSPAR_BRICK_STAIRS.get())
+                .slab(BFBlocks.FELDSPAR_BRICK_SLAB.get())
+                .wall(BFBlocks.FELDSPAR_BRICK_WALL.get())
+                .recipeUnlockedBy("has_feldspar_bricks")
+                .getFamily();
+        generateRecipes(exporter, feldsparBricksFamily, FeatureFlagSet.of(FeatureFlags.VANILLA));
+
+        woodFromLogs(exporter, BFBlocks.APPLE_WOOD.get(), BFBlocks.APPLE_LOG.get());
+        woodFromLogs(exporter, BFBlocks.STRIPPED_APPLE_WOOD.get(), BFBlocks.STRIPPED_APPLE_LOG.get());
+        woodFromLogs(exporter, BFBlocks.GOLDEN_APPLE_WOOD.get(), BFBlocks.GOLDEN_APPLE_LOG.get());
+        woodFromLogs(exporter, BFBlocks.ORANGE_WOOD.get(), BFBlocks.ORANGE_LOG.get());
+        woodFromLogs(exporter, BFBlocks.STRIPPED_ORANGE_WOOD.get(), BFBlocks.STRIPPED_ORANGE_LOG.get());
+        woodFromLogs(exporter, BFBlocks.LEMON_WOOD.get(), BFBlocks.LEMON_LOG.get());
+        woodFromLogs(exporter, BFBlocks.STRIPPED_LEMON_WOOD.get(), BFBlocks.STRIPPED_LEMON_LOG.get());
+        woodFromLogs(exporter, BFBlocks.PLUM_WOOD.get(), BFBlocks.PLUM_LOG.get());
+        woodFromLogs(exporter, BFBlocks.STRIPPED_PLUM_WOOD.get(), BFBlocks.STRIPPED_PLUM_LOG.get());
+        woodFromLogs(exporter, BFBlocks.PALM_WOOD.get(), BFBlocks.PALM_LOG.get());
+        woodFromLogs(exporter, BFBlocks.STRIPPED_PALM_WOOD.get(), BFBlocks.STRIPPED_PALM_LOG.get());
+
+        woodFromLogs(exporter, BFBlocks.HOARY_WOOD.get(), BFBlocks.HOARY_LOG.get());
+        woodFromLogs(exporter, BFBlocks.STRIPPED_HOARY_WOOD.get(), BFBlocks.STRIPPED_HOARY_LOG.get());
+        woodFromLogs(exporter, BFBlocks.WALNUT_WOOD.get(), BFBlocks.WALNUT_LOG.get());
+        woodFromLogs(exporter, BFBlocks.STRIPPED_WALNUT_WOOD.get(), BFBlocks.STRIPPED_WALNUT_LOG.get());
+
+        offerTeaRecipes(exporter, BFItems.GREEN_TEA_CUP.get(), BFBlocks.GREEN_TEA_CANDLE.get(), BFItems.TEA_LEAVES.get());
+        offerTeaRecipes(exporter, BFItems.BLACK_TEA_CUP.get(), BFBlocks.BLACK_TEA_CANDLE.get(), BFItems.DRIED_TEA_LEAVES.get());
+        offerTeaRecipes(exporter, BFItems.CHAMOMILE_TEA_CUP.get(), BFBlocks.CHAMOMILE_CANDLE.get(), BFBlocks.CHAMOMILE_FLOWERS.get());
+        offerTeaRecipes(exporter, BFItems.HONEYSUCKLE_TEA_CUP.get(), BFBlocks.HONEYSUCKLE_CANDLE.get(), BFBlocks.HONEYSUCKLE.get());
+        offerTeaRecipes(exporter, BFItems.BELLFLOWER_TEA_CUP.get(), BFBlocks.BELLFLOWER_CANDLE.get(), BFBlocks.VIOLET_BELLFLOWER.get());
+        offerTeaRecipes(exporter, BFItems.TORCHFLOWER_TEA_CUP.get(), BFBlocks.TORCHFLOWER_CANDLE.get(), Items.TORCHFLOWER);
+        offerTeaRecipes(exporter, BFItems.MISTLETOE_TEA_CUP.get(), BFBlocks.MISTLETOE_CANDLE.get(), BFBlocks.MISTLETOE.get().asItem());
+
+        offerCompoteCupRecipe(exporter, BFItems.APPLE_COMPOTE_CUP.get(), Items.APPLE);
+        offerCompoteCupRecipe(exporter, BFItems.ORANGE_COMPOTE_CUP.get(), BFItemTags.C_ORANGES, BFItems.ORANGE.get());
+        offerCompoteCupRecipe(exporter, BFItems.LEMON_COMPOTE_CUP.get(), BFItemTags.C_LEMONS, BFItems.LEMON.get());
+        offerCompoteCupRecipe(exporter, BFItems.PLUM_COMPOTE_CUP.get(), BFItemTags.C_PLUMS, BFItems.PLUM.get());
+        offerCompoteCupRecipe(exporter, BFItems.HOARY_COMPOTE_CUP.get(), BFItems.HOARY_APPLE.get());
+
+        offerCandyRecipe(exporter, BFItems.CANDY.get(), Items.HONEY_BOTTLE);
+        offerCandyRecipe(exporter, BFItems.PIQUANT_CANDY.get(), Items.SWEET_BERRIES);
+        offerCandyRecipe(exporter, BFItems.SOUR_CANDY.get(), BFItems.CITRUS_ESSENCE.get());
+        offerCandyRecipe(exporter, BFItems.BITTER_CANDY.get(), BFItemTags.C_ELDERBERRIES, BFItems.ELDERBERRIES.get());
+        offerCandyRecipe(exporter, BFItems.STRANGE_CANDY.get(), BFItems.LAPISBERRIES.get());
+
+        offerTartAndPieRecipe(exporter, BFBlocks.PASSION_FRUIT_TART.get(), BFItemTags.C_PASSION_FRUIT, BFItems.PASSION_FRUIT.get());
+        offerTartAndPieRecipe(exporter, BFBlocks.ELDERBERRY_TART.get(), BFItemTags.C_ELDERBERRIES, BFItems.ELDERBERRIES.get());
+        offerTartAndPieRecipe(exporter, BFBlocks.GLOW_BERRY_TART.get(), Items.GLOW_BERRIES);
+        offerTartAndPieRecipe(exporter, BFBlocks.LAPISBERRY_TART.get(), BFItems.LAPISBERRIES.get());
+        offerTartAndPieRecipe(exporter, BFBlocks.SWEET_BERRY_TART.get(), Items.SWEET_BERRIES);
+        offerTartAndPieRecipe(exporter, BFBlocks.APPLE_PIE.get(), Items.APPLE);
+        offerTartAndPieRecipe(exporter, BFBlocks.ORANGE_PIE.get(), BFItemTags.C_ORANGES, BFItems.ORANGE.get());
+        offerTartAndPieRecipe(exporter, BFBlocks.LEMON_PIE.get(), BFItemTags.C_LEMONS, BFItems.LEMON.get());
+        offerTartAndPieRecipe(exporter, BFBlocks.PLUM_PIE.get(), BFItemTags.C_PLUMS, BFItems.PLUM.get());
+        offerTartAndPieRecipe(exporter, BFBlocks.HOARY_PIE.get(), BFItems.HOARY_APPLE.get());
+        offerTartAndPieRecipe(exporter, BFBlocks.MELON_PIE.get(), Items.MELON_SLICE);
+
+        oreSmelting(exporter, ImmutableList.of(BFItems.CERAMIC_CLAY.get()), RecipeCategory.MISC, BFItems.CERAMIC_TILE.get(), 0.3f, 200, "ceramic_tile");
+        oreSmelting(exporter, ImmutableList.of(BFItems.TEA_LEAVES.get()), RecipeCategory.FOOD, BFItems.DRIED_TEA_LEAVES.get(), 0.3f, 200, "dried_tea_leaves");
+        oreCooking(exporter, RecipeSerializer.SMOKING_RECIPE, SmokingRecipe::new, ImmutableList.of(BFItems.TEA_LEAVES.get()), RecipeCategory.FOOD, BFItems.DRIED_TEA_LEAVES.get(), 0.2f, 100, "dried_tea_leaves", "_from_smoking");
+        oreCooking(exporter, RecipeSerializer.CAMPFIRE_COOKING_RECIPE, CampfireCookingRecipe::new, ImmutableList.of(BFItems.TEA_LEAVES.get()), RecipeCategory.FOOD, BFItems.DRIED_TEA_LEAVES.get(), 0.2f, 600, "dried_tea_leaves", "_from_campfire_cooking");
+        oreSmelting(exporter, ImmutableList.of(BFBlocks.CERAMIC_TILES.get()), RecipeCategory.FOOD, BFBlocks.CRACKED_CERAMIC_TILES.get(), 0.3f, 200, "cracked_ceramic_tiles");
+    }
+
+    private void craftingShapeless(RecipeOutput exporter) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, BFBlocks.GRASSY_DIRT.get())
+                .requires(BFItems.GRASS_SEEDS.get())
+                .requires(BFItemTags.GRASS_SEEDS_PLANTABLE_ON)
+                .unlockedBy(getHasName(BFItems.GRASS_SEEDS.get()), has(BFItems.GRASS_SEEDS.get()))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.GRANITE)
+                .requires(Items.DIORITE)
+                .requires(BFItems.FELDSPAR.get())
+                .unlockedBy(getHasName(BFItems.FELDSPAR.get()), has(BFItems.FELDSPAR.get()))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFBlocks.ARTISAN_BREAD.get())
+                .requires(BFItemTags.C_FLOUR)
+                .requires(BFItemTags.C_FLOUR)
+                .requires(BFItemTags.C_FLOUR)
+                .requires(Items.EGG)
+                .unlockedBy(getHasName(Items.EGG), has(Items.EGG))
+                .unlockedBy(getHasName(BFItems.FLOUR.get()), has(BFItemTags.C_FLOUR))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.ARTISAN_COOKIE.get(), 4)
+                .requires(BFItemTags.C_FLOUR)
+                .requires(BFItemTags.C_ELDERBERRIES)
+                .requires(Items.SUGAR)
+                .unlockedBy(getHasName(BFItems.ELDERBERRIES.get()), has(BFItemTags.C_ELDERBERRIES))
+                .unlockedBy(getHasName(BFItems.FLOUR.get()), has(BFItemTags.C_FLOUR))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.CRUSTED_BEEF.get())
+                .requires(Items.COOKED_BEEF)
+                .requires(BFItemTags.C_WALNUTS)
+                .requires(BFItemTags.C_WALNUTS)
+                .requires(Items.POTATO)
+                .requires(BFItemTags.C_ELDERBERRIES)
+                .requires(Items.BOWL)
+                .unlockedBy(getHasName(Items.BEEF), has(Items.BEEF))
+                .unlockedBy(getHasName(Items.COOKED_BEEF), has(Items.COOKED_BEEF))
+                .unlockedBy(getHasName(Items.POTATO), has(Items.POTATO))
+                .unlockedBy(getHasName(BFItems.WALNUT.get()), has(BFItemTags.C_WALNUTS))
+                .unlockedBy(getHasName(BFItems.ELDERBERRIES.get()), has(BFItemTags.C_ELDERBERRIES))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.LEMON_CHICKEN_ROAST.get())
+                .requires(Items.COOKED_CHICKEN)
+                .requires(BFItemTags.BEETROOT_INGREDIENTS)
+                .requires(BFItems.LEMON.get())
+                .requires(BFItems.COOKED_TURNIP.get())
+                .requires(Items.BOWL)
+                .unlockedBy(getHasName(Items.CHICKEN), has(Items.CHICKEN))
+                .unlockedBy(getHasName(Items.COOKED_CHICKEN), has(Items.COOKED_CHICKEN))
+                .unlockedBy("has_beetroot", has(BFItemTags.BEETROOT_INGREDIENTS))
+                .unlockedBy(getHasName(BFItems.LEMON.get()), has(BFItems.LEMON.get()))
+                .unlockedBy(getHasName(BFItems.COOKED_TURNIP.get()), has(BFItems.COOKED_TURNIP.get()))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.CRIMSON_CHOW.get())
+                .requires(Items.COOKED_PORKCHOP)
+                .requires(Items.CRIMSON_FUNGUS, 2)
+                .requires(Items.CRIMSON_ROOTS)
+                .requires(Items.BOWL)
+                .unlockedBy(getHasName(Items.CRIMSON_FUNGUS), has(Items.CRIMSON_FUNGUS))
+                .unlockedBy(getHasName(Items.CRIMSON_ROOTS), has(Items.CRIMSON_ROOTS))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.WARPED_CHOW.get())
+                .requires(Items.WARPED_FUNGUS, 2)
+                .requires(Items.WARPED_ROOTS)
+                .requires(Items.NETHER_SPROUTS)
+                .requires(Items.BOWL)
+                .unlockedBy(getHasName(Items.WARPED_FUNGUS), has(Items.WARPED_FUNGUS))
+                .unlockedBy(getHasName(Items.WARPED_ROOTS), has(Items.WARPED_ROOTS))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.STICK, 8)
+                .group("stick")
+                .requires(BFItemTags.FRUIT_LOGS)
+                .unlockedBy("has_fruit_log", has(BFItemTags.FRUIT_LOGS))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.RED_DYE)
+                .group("red_dye")
+                .requires(BFItems.TEA_BERRIES.get())
+                .unlockedBy(getHasName(BFItems.TEA_BERRIES.get()), has(BFItems.TEA_BERRIES.get()))
+                .save(exporter);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.DIRT, 2)
+                .requires(Items.DIRT)
+                .requires(BFItems.PLANT_MEAL.get(), 2)
+                .unlockedBy(getHasName(BFItems.PLANT_MEAL.get()), has(BFItems.PLANT_MEAL.get()))
+                .save(exporter, "dirt_from_plant_meal");
+        ;
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.FOREST_MEDLEY.get())
                 .requires(Items.COOKED_PORKCHOP)
@@ -558,169 +836,6 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(Items.DRIED_KELP), has(Items.DRIED_KELP))
                 .save(exporter);
 
-//        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.CUSTARD.get())
-//                .requires(BFItemTags.C_MILKS)
-//                .requires(Items.SUGAR)
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_milk", has(BFItemTags.C_MILKS))
-//                .unlockedBy(getHasName(Items.SUGAR), has(Items.SUGAR))
-//                .save(exporter);
-//
-//        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.PIQUANT_CUSTARD.get())
-//                .requires(BFItemTags.C_MILKS)
-//                .requires(Items.SUGAR)
-//                .requires(Items.SWEET_BERRIES)
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_milk", has(BFItemTags.C_MILKS))
-//                .unlockedBy(getHasName(Items.SUGAR), has(Items.SUGAR))
-//                .unlockedBy(getHasName(Items.SWEET_BERRIES), has(Items.SWEET_BERRIES))
-//                .save(exporter);
-//
-//        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.PASSION_CUSTARD.get())
-//                .requires(BFItemTags.C_MILKS)
-//                .requires(Items.SUGAR)
-//                .requires(BFItemTags.C_PASSION_FRUIT)
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_milk", has(BFItemTags.C_MILKS))
-//                .unlockedBy(getHasName(Items.SUGAR), has(Items.SUGAR))
-//                .unlockedBy(getHasName(BFItems.PASSION_FRUIT.get()), has(BFItemTags.C_PASSION_FRUIT))
-//                .save(exporter);
-//
-//        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.COCOA_CUSTARD.get())
-//                .requires(BFItemTags.C_MILKS)
-//                .requires(Items.SUGAR)
-//                .requires(Items.COCOA_BEANS)
-//                .requires(BFItemTags.C_WALNUTS)
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_milk", has(BFItemTags.C_MILKS))
-//                .unlockedBy(getHasName(Items.SUGAR), has(Items.SUGAR))
-//                .unlockedBy(getHasName(Items.COCOA_BEANS), has(Items.COCOA_BEANS))
-//                .unlockedBy(getHasName(BFItems.WALNUT.get()), has(BFItemTags.C_WALNUTS))
-//                .save(exporter);
-//
-//
-//        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.ANCIENT_CUSTARD.get())
-//                .requires(BFItemTags.C_MILKS)
-//                .requires(Items.SUGAR)
-//                .requires(BFItems.LAPISBERRIES.get())
-//                .requires(BFItems.HOARY_APPLE.get())
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_milk", has(BFItemTags.C_MILKS))
-//                .unlockedBy(getHasName(Items.SUGAR), has(Items.SUGAR))
-//                .unlockedBy(getHasName(BFItems.HOARY_APPLE.get()), has(BFItems.HOARY_APPLE.get()))
-//                .unlockedBy(getHasName(BFItems.LAPISBERRIES.get()), has(BFItems.LAPISBERRIES.get()))
-//                .save(exporter);
-
-        offerCandiedFruitRecipe(exporter, Items.APPLE, BFItems.CANDIED_APPLE.get(), 1);
-        offerCandiedFruitRecipe(exporter, BFItems.PLUM.get(), BFItemTags.C_PLUMS, BFItems.CANDIED_PLUM.get(), 1);
-        offerCandiedFruitRecipe(exporter, BFItems.ORANGE.get(), BFItemTags.C_ORANGES, BFItems.CANDIED_ORANGE.get(), 4);
-        offerCandiedFruitRecipe(exporter, BFItems.LEMON.get(), BFItemTags.C_LEMONS, BFItems.CANDIED_LEMON.get(), 4);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.CRUSTED_BEEF.get())
-                .requires(Items.COOKED_BEEF)
-                .requires(BFItemTags.C_WALNUTS)
-                .requires(BFItemTags.C_WALNUTS)
-                .requires(Items.POTATO)
-                .requires(BFItemTags.C_ELDERBERRIES)
-                .requires(Items.BOWL)
-                .unlockedBy(getHasName(Items.BEEF), has(Items.BEEF))
-                .unlockedBy(getHasName(Items.COOKED_BEEF), has(Items.COOKED_BEEF))
-                .unlockedBy(getHasName(Items.POTATO), has(Items.POTATO))
-                .unlockedBy(getHasName(BFItems.WALNUT.get()), has(BFItemTags.C_WALNUTS))
-                .unlockedBy(getHasName(BFItems.ELDERBERRIES.get()), has(BFItemTags.C_ELDERBERRIES))
-                .save(exporter);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.LEMON_CHICKEN_ROAST.get())
-                .requires(Items.COOKED_CHICKEN)
-                .requires(BFItemTags.BEETROOT_INGREDIENTS)
-                .requires(BFItems.LEMON.get())
-                .requires(BFItems.COOKED_TURNIP.get())
-                .requires(Items.BOWL)
-                .unlockedBy(getHasName(Items.CHICKEN), has(Items.CHICKEN))
-                .unlockedBy(getHasName(Items.COOKED_CHICKEN), has(Items.COOKED_CHICKEN))
-                .unlockedBy("has_beetroot", has(BFItemTags.BEETROOT_INGREDIENTS))
-                .unlockedBy(getHasName(BFItems.LEMON.get()), has(BFItems.LEMON.get()))
-                .unlockedBy(getHasName(BFItems.COOKED_TURNIP.get()), has(BFItems.COOKED_TURNIP.get()))
-                .save(exporter);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.CRIMSON_CHOW.get())
-                .requires(Items.COOKED_PORKCHOP)
-                .requires(Items.CRIMSON_FUNGUS, 2)
-                .requires(Items.CRIMSON_ROOTS)
-                .requires(Items.BOWL)
-                .unlockedBy(getHasName(Items.CRIMSON_FUNGUS), has(Items.CRIMSON_FUNGUS))
-                .unlockedBy(getHasName(Items.CRIMSON_ROOTS), has(Items.CRIMSON_ROOTS))
-                .save(exporter);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFItems.WARPED_CHOW.get())
-                .requires(Items.WARPED_FUNGUS, 2)
-                .requires(Items.WARPED_ROOTS)
-                .requires(Items.NETHER_SPROUTS)
-                .requires(Items.BOWL)
-                .unlockedBy(getHasName(Items.WARPED_FUNGUS), has(Items.WARPED_FUNGUS))
-                .unlockedBy(getHasName(Items.WARPED_ROOTS), has(Items.WARPED_ROOTS))
-                .save(exporter);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.STICK, 8)
-                        .group("stick")
-                        .requires(BFItemTags.FRUIT_LOGS)
-                        .unlockedBy("has_fruit_log", has(BFItemTags.FRUIT_LOGS))
-                        .save(exporter);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, BFBlocks.WALNUT_MULCH.get(), 4)
-                .group("walnut_mulch")
-                .requires(BFBlocks.WALNUT_MULCH_BLOCK.get())
-                .unlockedBy("has_mulch", has(BFBlocks.WALNUT_MULCH_BLOCK.get()))
-                .save(exporter);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.RED_DYE)
-                .requires(BFItems.TEA_BERRIES.get())
-                .unlockedBy(getHasName(BFItems.TEA_BERRIES.get()), has(BFItems.TEA_BERRIES.get()))
-                .save(exporter);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.DIRT, 2)
-                .requires(Items.DIRT)
-                .requires(BFItems.PLANT_MEAL.get(), 2)
-                .unlockedBy(getHasName(BFItems.PLANT_MEAL.get()), has(BFItems.PLANT_MEAL.get()))
-                .save(exporter, "dirt_from_plant_meal");
-        ;
-
-        woodFromLogs(exporter, BFBlocks.APPLE_WOOD.get(), BFBlocks.APPLE_LOG.get());
-        woodFromLogs(exporter, BFBlocks.STRIPPED_APPLE_WOOD.get(), BFBlocks.STRIPPED_APPLE_LOG.get());
-        woodFromLogs(exporter, BFBlocks.GOLDEN_APPLE_WOOD.get(), BFBlocks.GOLDEN_APPLE_LOG.get());
-        woodFromLogs(exporter, BFBlocks.ORANGE_WOOD.get(), BFBlocks.ORANGE_LOG.get());
-        woodFromLogs(exporter, BFBlocks.STRIPPED_ORANGE_WOOD.get(), BFBlocks.STRIPPED_ORANGE_LOG.get());
-        woodFromLogs(exporter, BFBlocks.LEMON_WOOD.get(), BFBlocks.LEMON_LOG.get());
-        woodFromLogs(exporter, BFBlocks.STRIPPED_LEMON_WOOD.get(), BFBlocks.STRIPPED_LEMON_LOG.get());
-        woodFromLogs(exporter, BFBlocks.PLUM_WOOD.get(), BFBlocks.PLUM_LOG.get());
-        woodFromLogs(exporter, BFBlocks.STRIPPED_PLUM_WOOD.get(), BFBlocks.STRIPPED_PLUM_LOG.get());
-        woodFromLogs(exporter, BFBlocks.PALM_WOOD.get(), BFBlocks.PALM_LOG.get());
-        woodFromLogs(exporter, BFBlocks.STRIPPED_PALM_WOOD.get(), BFBlocks.STRIPPED_PALM_LOG.get());
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, Items.BROWN_DYE)
-                .requires(BFBlocks.WALNUT_MULCH.get())
-                .unlockedBy("has_mulch", has(BFBlocks.WALNUT_MULCH.get()))
-                .save(exporter);
-
-        twoByTwoPacker(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.WALNUT_MULCH_BLOCK.get(), BFBlocks.WALNUT_MULCH.get());
-
-        nineBlockStorageRecipesRecipesWithCustomUnpacking(exporter, RecipeCategory.MISC, BFItems.PLANT_MEAL.get(), RecipeCategory.BUILDING_BLOCKS, BFBlocks.PLANT_MEAL_BLOCK.get(), "plant_meal_from_block", "plant_meal");
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, BFBlocks.PALM_MULCH.get(), 4)
-                .group("coconut_mulch")
-                .requires(BFBlocks.PALM_MULCH_BLOCK.get())
-                .unlockedBy("has_mulch", has(BFBlocks.PALM_MULCH_BLOCK.get()))
-                .save(exporter);
-        twoByTwoPacker(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.PALM_MULCH_BLOCK.get(), BFBlocks.PALM_MULCH.get());
-
-        oneToOneConversionRecipe(exporter, BFItems.COCONUT_HALF.get(), BFItems.COCONUT.get(), "coconut_half", 2);
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.PAPER, 2)
-                .pattern("##")
-                .define('#', BFItems.PALM_FROND.get())
-                .unlockedBy(getHasName(BFItems.PALM_FROND.get()), has(BFItems.PALM_FROND.get()))
-                .save(exporter);
-
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.PACKED_MUD)
                 .requires(Items.MUD)
                 .requires(BFItems.COCONUT_COIR.get())
@@ -728,66 +843,12 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(Items.MUD), has(Items.MUD))
                 .save(exporter);
 
-        twoByTwoPacker(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.PACKED_COCONUT_COIR.get(), BFItems.COCONUT_COIR.get());
-        polished(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.COIR_BRICKS.get(), BFBlocks.PACKED_COCONUT_COIR.get());
-        BlockFamily coirBricksFamily = familyBuilder(BFBlocks.COIR_BRICKS.get())
-                .stairs(BFBlocks.COIR_BRICK_STAIRS.get())
-                .slab(BFBlocks.COIR_BRICK_SLAB.get())
-                .wall(BFBlocks.COIR_BRICK_WALL.get())
-                .recipeUnlockedBy("has_coir_bricks")
-                .getFamily();
-        generateRecipes(exporter, coirBricksFamily, FeatureFlagSet.of(FeatureFlags.VANILLA));
-        carpet(exporter, BFBlocks.COIR_CARPET.get(), BFBlocks.PACKED_COCONUT_COIR.get());
+        offerCandiedFruitRecipe(exporter, Items.APPLE, BFItems.CANDIED_APPLE.get(), 1);
+        offerCandiedFruitRecipe(exporter, BFItems.PLUM.get(), BFItemTags.C_PLUMS, BFItems.CANDIED_PLUM.get(), 1);
+        offerCandiedFruitRecipe(exporter, BFItems.ORANGE.get(), BFItemTags.C_ORANGES, BFItems.CANDIED_ORANGE.get(), 4);
+        offerCandiedFruitRecipe(exporter, BFItems.LEMON.get(), BFItemTags.C_LEMONS, BFItems.CANDIED_LEMON.get(), 4);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BFBlocks.COIR_BED.get())
-                .pattern("###")
-                .pattern("PPP")
-                .define('#', BFItems.COCONUT_COIR.get())
-                .define('P', ItemTags.PLANKS)
-                .unlockedBy(getHasName(BFItems.COCONUT_COIR.get()), has(BFItems.COCONUT_COIR.get()))
-                .save(exporter);
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BFBlocks.COCONUT_CANDLE.get(), 1)
-                .define('S', Items.STRING)
-                .define('H', Items.HONEYCOMB)
-                .define('#', BFItemTags.C_COCONUT_HALVES)
-                .pattern("S")
-                .pattern("H")
-                .pattern("#")
-                .unlockedBy(getHasName(Items.HONEYCOMB), has(Items.HONEYCOMB))
-                .unlockedBy("has_coconut", has(BFItemTags.C_COCONUT_HALVES))
-                .save(exporter);
-
-        woodFromLogs(exporter, BFBlocks.HOARY_WOOD.get(), BFBlocks.HOARY_LOG.get());
-        woodFromLogs(exporter, BFBlocks.STRIPPED_HOARY_WOOD.get(), BFBlocks.STRIPPED_HOARY_LOG.get());
-        woodFromLogs(exporter, BFBlocks.WALNUT_WOOD.get(), BFBlocks.WALNUT_LOG.get());
-        woodFromLogs(exporter, BFBlocks.STRIPPED_WALNUT_WOOD.get(), BFBlocks.STRIPPED_WALNUT_LOG.get());
-        woodenBoat(exporter, BFItems.HOARY_BOAT.get(), BFBlocks.HOARY_PLANKS.get());
-        woodenBoat(exporter, BFItems.WALNUT_BOAT.get(), BFBlocks.WALNUT_PLANKS.get());
-        chestBoat(exporter, BFItems.HOARY_CHEST_BOAT.get(), BFItems.HOARY_BOAT.get());
-        chestBoat(exporter, BFItems.WALNUT_CHEST_BOAT.get(), BFItems.WALNUT_BOAT.get());
-
-        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("oak").get(), Items.OAK_PLANKS);
-        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("spruce").get(), Items.SPRUCE_PLANKS);
-        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("birch").get(), Items.BIRCH_PLANKS);
-        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("jungle").get(), Items.JUNGLE_PLANKS);
-        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("acacia").get(), Items.ACACIA_PLANKS);
-        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("dark_oak").get(), Items.DARK_OAK_PLANKS);
-        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("mangrove").get(), Items.MANGROVE_PLANKS);
-        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("cherry").get(), Items.CHERRY_PLANKS);
-        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("bamboo").get(), Items.BAMBOO_PLANKS);
-        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("walnut").get(), BFBlocks.WALNUT_PLANKS.get());
-        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("hoary").get(), BFBlocks.HOARY_PLANKS.get());
-        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("crimson").get(), Items.CRIMSON_PLANKS);
-        offerPicketsRecipe(exporter, BFBlocks.PICKETS.get("warped").get(), Items.WARPED_PLANKS);
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BFBlocks.IRON_RAILING.get(), 8)
-                .define('#', Items.IRON_INGOT)
-                .define('S', Items.IRON_NUGGET)
-                .pattern("#S#")
-                .unlockedBy("has_iron", has(Items.IRON_INGOT)).save(exporter);
-
-
-
+        oneToOneConversionRecipe(exporter, BFItems.SWEET_BERRY_PIPS.get(), Items.SWEET_BERRIES, "sweet_berry_seeds");
         oneToOneConversionRecipe(exporter, BFItems.MAIZE_SEEDS.get(), BFItems.MAIZE.get(), null, 2);
         oneToOneConversionRecipe(exporter, BFItems.SPONGEKIN_SEEDS.get(), BFItems.SPONGEKIN_SLICE.get(), null, 1);
         oneToOneConversionRecipe(exporter, Items.BLUE_DYE, BFItems.LAPISBERRIES.get(), "blue_dye", 1);
@@ -796,111 +857,43 @@ public class BFRecipeProvider extends FabricRecipeProvider {
         oneToOneConversionRecipe(exporter, Items.LIGHT_GRAY_DYE, BFBlocks.CHAMOMILE_FLOWERS.get(), "light_gray_dye", 1);
         oneToOneConversionRecipe(exporter, Items.YELLOW_DYE, BFBlocks.HONEYSUCKLE.get(), "yellow_dye", 1);
         oneToOneConversionRecipe(exporter, Items.PURPLE_DYE, BFBlocks.VIOLET_BELLFLOWER.get(), "purple_dye", 1);
+    }
 
-        nineBlockStorageRecipes(exporter, RecipeCategory.FOOD, Items.GOLDEN_APPLE, RecipeCategory.FOOD, BFBlocks.GOLDEN_APPLE_BLOCK.get());
-        nineBlockStorageRecipes(exporter, RecipeCategory.FOOD, Items.APPLE, RecipeCategory.FOOD, BFBlocks.APPLE_BLOCK.get());
-        nineBlockStorageRecipes(exporter, RecipeCategory.FOOD, BFItems.ORANGE.get(), RecipeCategory.FOOD, BFBlocks.ORANGE_BLOCK.get());
-        nineBlockStorageRecipes(exporter, RecipeCategory.FOOD, BFItems.LEMON.get(), RecipeCategory.FOOD, BFBlocks.LEMON_BLOCK.get());
-        nineBlockStorageRecipes(exporter, RecipeCategory.FOOD, BFItems.PLUM.get(), RecipeCategory.FOOD, BFBlocks.PLUM_BLOCK.get());
-        nineBlockStorageRecipes(exporter, RecipeCategory.FOOD, BFItems.HOARY_APPLE.get(), RecipeCategory.FOOD, BFBlocks.HOARY_APPLE_BLOCK.get());
-        offerTeaRecipes(exporter, BFItems.GREEN_TEA_CUP.get(), BFBlocks.GREEN_TEA_CANDLE.get(), BFItems.TEA_LEAVES.get());
-        offerTeaRecipes(exporter, BFItems.BLACK_TEA_CUP.get(), BFBlocks.BLACK_TEA_CANDLE.get(), BFItems.DRIED_TEA_LEAVES.get());
-        offerTeaRecipes(exporter, BFItems.CHAMOMILE_TEA_CUP.get(), BFBlocks.CHAMOMILE_CANDLE.get(), BFBlocks.CHAMOMILE_FLOWERS.get());
-        offerTeaRecipes(exporter, BFItems.HONEYSUCKLE_TEA_CUP.get(), BFBlocks.HONEYSUCKLE_CANDLE.get(), BFBlocks.HONEYSUCKLE.get());
-        offerTeaRecipes(exporter, BFItems.BELLFLOWER_TEA_CUP.get(), BFBlocks.BELLFLOWER_CANDLE.get(), BFBlocks.VIOLET_BELLFLOWER.get());
-        offerTeaRecipes(exporter, BFItems.TORCHFLOWER_TEA_CUP.get(), BFBlocks.TORCHFLOWER_CANDLE.get(), Items.TORCHFLOWER);
-        offerTeaRecipes(exporter, BFItems.MISTLETOE_TEA_CUP.get(), BFBlocks.MISTLETOE_CANDLE.get(), BFBlocks.MISTLETOE.get().asItem());
-        //offerTeaRecipes(exporter, BFItems.MISTLETOE_TEA_CUP.get(), BFBlocks.TORCHFLOWER_CANDLE.get(), BFBlocks.MISTLETOE.get());
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BFBlocks.WALNUT_CANDLE.get(), 1)
-                .define('S', Items.STRING)
-                .define('H', Items.HONEYCOMB)
-                .define('#', BFItemTags.C_WALNUTS)
-                .pattern("S")
-                .pattern("H")
-                .pattern("#")
-                .unlockedBy(getHasName(Items.HONEYCOMB), has(Items.HONEYCOMB))
-                .unlockedBy(getHasName(BFItems.WALNUT.get()), has(BFItemTags.C_WALNUTS))
-                .save(exporter);
-        threeByThreePacker(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.SPONGEKIN.get(), BFItems.SPONGEKIN_SLICE.get());
-        offerCompoteCupRecipe(exporter, BFItems.APPLE_COMPOTE_CUP.get(), Items.APPLE);
-        offerCompoteCupRecipe(exporter, BFItems.ORANGE_COMPOTE_CUP.get(), BFItemTags.C_ORANGES, BFItems.ORANGE.get());
-        offerCompoteCupRecipe(exporter, BFItems.LEMON_COMPOTE_CUP.get(), BFItemTags.C_LEMONS, BFItems.LEMON.get());
-        offerCompoteCupRecipe(exporter, BFItems.PLUM_COMPOTE_CUP.get(), BFItemTags.C_PLUMS, BFItems.PLUM.get());
-        offerCompoteCupRecipe(exporter, BFItems.HOARY_COMPOTE_CUP.get(), BFItems.HOARY_APPLE.get());
-        offerCandyRecipe(exporter, BFItems.CANDY.get(), Items.HONEY_BOTTLE);
-        offerCandyRecipe(exporter, BFItems.PIQUANT_CANDY.get(), Items.SWEET_BERRIES);
-        offerCandyRecipe(exporter, BFItems.SOUR_CANDY.get(), BFItems.CITRUS_ESSENCE.get());
-        offerCandyRecipe(exporter, BFItems.BITTER_CANDY.get(), BFItemTags.C_ELDERBERRIES, BFItems.ELDERBERRIES.get());
-        offerCandyRecipe(exporter, BFItems.STRANGE_CANDY.get(), BFItems.LAPISBERRIES.get());
-        offerTartAndPieRecipe(exporter, BFBlocks.PASSION_FRUIT_TART.get(), BFItemTags.C_PASSION_FRUIT, BFItems.PASSION_FRUIT.get());
-        offerTartAndPieRecipe(exporter, BFBlocks.ELDERBERRY_TART.get(), BFItemTags.C_ELDERBERRIES, BFItems.ELDERBERRIES.get());
-        offerTartAndPieRecipe(exporter, BFBlocks.GLOW_BERRY_TART.get(), Items.GLOW_BERRIES);
-        offerTartAndPieRecipe(exporter, BFBlocks.LAPISBERRY_TART.get(), BFItems.LAPISBERRIES.get());
-        offerTartAndPieRecipe(exporter, BFBlocks.SWEET_BERRY_TART.get(), Items.SWEET_BERRIES);
-        offerTartAndPieRecipe(exporter, BFBlocks.APPLE_PIE.get(), Items.APPLE);
-        offerTartAndPieRecipe(exporter, BFBlocks.ORANGE_PIE.get(), BFItemTags.C_ORANGES, BFItems.ORANGE.get());
-        offerTartAndPieRecipe(exporter, BFBlocks.LEMON_PIE.get(), BFItemTags.C_LEMONS, BFItems.LEMON.get());
-        offerTartAndPieRecipe(exporter, BFBlocks.PLUM_PIE.get(), BFItemTags.C_PLUMS, BFItems.PLUM.get());
-        offerTartAndPieRecipe(exporter, BFBlocks.HOARY_PIE.get(), BFItems.HOARY_APPLE.get());
-        offerTartAndPieRecipe(exporter, BFBlocks.MELON_PIE.get(), Items.MELON_SLICE);
+    private void smelting(RecipeOutput exporter) {
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BFBlocks.MINCE_PIE.get())
-                .requires(BFItemTags.COOKED_MEAT_INGREDIENTS)
-                .requires(BFItemTags.C_FLOUR)
-                .requires(Items.EGG)
-                .requires(BFItemTags.C_WALNUTS)
-                .unlockedBy(getHasName(BFItems.FLOUR.get()), has(BFItemTags.C_FLOUR))
-                .unlockedBy(getHasName(Items.EGG), has(Items.EGG))
-                .unlockedBy("has_meat", has(BFItemTags.COOKED_MEAT_INGREDIENTS))
-                .save(exporter);
+    }
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BFBlocks.FELDSPAR_BLOCK.get())
-                .pattern("##")
-                .pattern("##")
-                .define('#', BFItems.FELDSPAR.get())
-                .unlockedBy(getHasName(BFItems.FELDSPAR.get()), has(BFItems.FELDSPAR.get()))
-                .save(exporter);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BFItems.FELDSPAR.get(), 4)
-                .requires(BFBlocks.FELDSPAR_BLOCK.get())
-                .unlockedBy(getHasName(BFBlocks.FELDSPAR_BLOCK.get()), has(BFBlocks.FELDSPAR_BLOCK.get()))
-                .save(exporter);
-        nineBlockStorageRecipes(exporter, RecipeCategory.MISC, BFItems.CERAMIC_CLAY.get(), RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_CLAY_BLOCK.get(), "ceramic_clay_block", null, "ceramic_clay_from_block", "ceramic_clay");
-        nineBlockStorageRecipes(exporter, RecipeCategory.MISC, BFItems.FLOUR.get(), RecipeCategory.MISC, BFBlocks.FLOUR_BLOCK.get(), "flour_block", null, "flour_from_block", "flour");
-        twoByTwoPacker(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_TILES.get(), BFItems.CERAMIC_TILE.get());
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_TILE_PILLAR.get(), 2)
-                .pattern("#")
-                .pattern("#")
-                .define('#', BFBlocks.CERAMIC_TILES.get())
-                .unlockedBy(getHasName(BFBlocks.CERAMIC_TILES.get()), has(BFBlocks.CERAMIC_TILES.get()))
-                .save(exporter);
-        twoByTwoPacker(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_MOSAIC.get(), BFBlocks.CERAMIC_TILES.get());
+    private void foodCooking(RecipeOutput exporter) {
+        oreSmelting(exporter, ImmutableList.of(BFItems.MAIZE_SEEDS.get()), RecipeCategory.FOOD, BFItems.POPPED_MAIZE.get(), 0.1f, 100, "popped_maize");
+        oreCooking(exporter, RecipeSerializer.SMOKING_RECIPE, SmokingRecipe::new, ImmutableList.of(BFItems.MAIZE_SEEDS.get()), RecipeCategory.FOOD, BFItems.POPPED_MAIZE.get(), 0.1f, 50, "popped_maize", "_from_smoking");
+        oreCooking(exporter, RecipeSerializer.CAMPFIRE_COOKING_RECIPE, CampfireCookingRecipe::new, ImmutableList.of(BFItems.MAIZE_SEEDS.get()), RecipeCategory.FOOD, BFItems.POPPED_MAIZE.get(), 0.1f, 300, "popped_maize", "_from_campfire_cooking");
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BFItems.TIFFINS.get(null).get())
-                .pattern("S")
-                .pattern("B")
-                .pattern("S")
-                .define('S', Items.SHULKER_SHELL)
-                .define('B', Items.BOWL)
-                .unlockedBy(getHasName(Items.SHULKER_SHELL), has(Items.SHULKER_SHELL))
-                .save(exporter);
+        oreSmelting(exporter, ImmutableList.of(Items.EGG), RecipeCategory.FOOD, BFItems.COOKED_EGG.get(), 0.1f, 100, "cooked_egg");
+        oreCooking(exporter, RecipeSerializer.SMOKING_RECIPE, SmokingRecipe::new, ImmutableList.of(Items.EGG), RecipeCategory.FOOD, BFItems.COOKED_EGG.get(), 0.1f, 50, "cooked_egg", "_from_smoking");
+        oreCooking(exporter, RecipeSerializer.CAMPFIRE_COOKING_RECIPE, CampfireCookingRecipe::new, ImmutableList.of(Items.EGG), RecipeCategory.FOOD, BFItems.COOKED_EGG.get(), 0.1f, 300, "cooked_egg", "_from_campfire_cooking");
 
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.WHITE).get(), Items.WHITE_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.LIGHT_GRAY).get(), Items.LIGHT_GRAY_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.GRAY).get(), Items.GRAY_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.BLACK).get(), Items.BLACK_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.BROWN).get(), Items.BROWN_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.RED).get(), Items.RED_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.ORANGE).get(), Items.ORANGE_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.YELLOW).get(), Items.YELLOW_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.LIME).get(), Items.LIME_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.GREEN).get(), Items.GREEN_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.CYAN).get(), Items.CYAN_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.LIGHT_BLUE).get(), Items.LIGHT_BLUE_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.BLUE).get(), Items.BLUE_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.PURPLE).get(), Items.PURPLE_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.MAGENTA).get(), Items.MAGENTA_WOOL);
-        offerJackOStrawRecipes(exporter, BFBlocks.JACK_O_STRAWS.get(DyeColor.PINK).get(), Items.PINK_WOOL);
+        oreSmelting(exporter, ImmutableList.of(BFItems.TURNIP.get()), RecipeCategory.FOOD, BFItems.COOKED_TURNIP.get(), 0.1f, 100, "cooked_turnip");
+        oreCooking(exporter, RecipeSerializer.SMOKING_RECIPE, SmokingRecipe::new, ImmutableList.of(BFItems.TURNIP.get()), RecipeCategory.FOOD, BFItems.COOKED_TURNIP.get(), 0.1f, 50, "cooked_turnip", "_from_smoking");
+        oreCooking(exporter, RecipeSerializer.CAMPFIRE_COOKING_RECIPE, CampfireCookingRecipe::new, ImmutableList.of(BFItems.TURNIP.get()), RecipeCategory.FOOD, BFItems.COOKED_TURNIP.get(), 0.1f, 300, "cooked_turnip", "_from_campfire_cooking");
+    }
 
+    private void fermenting(RecipeOutput exporter) {
+        offerFermentingRecipe(exporter, Items.APPLE, BFItems.APPLE_CIDER_CUP.get(), 1, 16771237);
+        offerFermentingRecipe(exporter, BFItemTags.C_ORANGES, BFItems.CITRUS_ESSENCE.get(), 2, 15200149, "citrus_essence_from_orange_fermenting");
+        offerFermentingRecipe(exporter, BFItemTags.C_LEMONS, BFItems.CITRUS_ESSENCE.get(), 2, 15200149, "citrus_essence_from_lemon_fermenting");
+        offerFermentingRecipe(exporter, BFItems.ELDERBERRIES.get(), BFItems.ELDERBERRY_WINE_BOTTLE.get(), 1, 13803457);
+        offerFermentingRecipe(exporter, Items.SPIDER_EYE, Items.FERMENTED_SPIDER_EYE, 1, 10250865);
+        offerFermentingRecipe(exporter, BFItems.HOARY_APPLE.get(), BFItems.HOARY_CIDER_CUP.get(), 1, 15714738);
+        offerFermentingRecipe(exporter, BFItems.LAPISBERRIES.get(), BFItems.LAPISBERRY_WINE_BOTTLE.get(), 1, 6449890);
+        offerFermentingRecipe(exporter, Items.HONEY_BOTTLE, BFItems.MEAD_BOTTLE.get(), 1, 16774088);
+        offerFermentingRecipe(exporter, BFItems.SPONGEKIN_SLICE.get(), BFItems.PICKLED_SPONGEKIN.get(), 2, 3916203);
+        offerFermentingRecipe(exporter, BFItemTags.C_PLUMS, BFItems.PLUM_CIDER_CUP.get(), 1, 14532546, "plum_cider_cup_from_plums_fermenting");
+        offerFermentingRecipe(exporter, BFItemTags.C_COCONUT_HALVES, BFItems.COCONUT_MILK_BOTTLE.get(), 1, 13747902);
+        offerFermentingRecipe(exporter, Items.BEETROOT, BFItems.PICKLED_BEETROOT.get(), 2, 12135488);
+        offerFermentingRecipe(exporter, Items.ROTTEN_FLESH, BFItems.FOUL_FLESH.get(), 1, 4270367);
+    }
+
+    private void gristmill(RecipeOutput exporter) {
         // Milling recipes 1 item
         String plantMeal = "plant_meal";
         MillingRecipeBuilder.create(Items.CARROT, BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
@@ -910,10 +903,6 @@ public class BFRecipeProvider extends FabricRecipeProvider {
         MillingRecipeBuilder.create(Items.POTATO, BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
                 .group(plantMeal)
                 .unlockedBy(getHasName(Items.POTATO), has(Items.POTATO))
-                .save(exporter);
-        MillingRecipeBuilder.create(Items.BEETROOT, BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
-                .group(plantMeal)
-                .unlockedBy(getHasName(Items.BEETROOT), has(Items.BEETROOT))
                 .save(exporter);
         MillingRecipeBuilder.create(Items.APPLE, BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
                 .group(plantMeal)
@@ -942,10 +931,6 @@ public class BFRecipeProvider extends FabricRecipeProvider {
         MillingRecipeBuilder.create(BFItems.ELDERBERRIES.get(), BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
                 .group(plantMeal)
                 .unlockedBy(getHasName(BFItems.ELDERBERRIES.get()), has(BFItems.ELDERBERRIES.get()))
-                .save(exporter);
-        MillingRecipeBuilder.create(BFItems.LAPISBERRIES.get(), BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
-                .group(plantMeal)
-                .unlockedBy(getHasName(BFItems.LAPISBERRIES.get()), has(BFItems.LAPISBERRIES.get()))
                 .save(exporter);
         MillingRecipeBuilder.create(BFItems.COCONUT_HALF.get(), BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
                 .group(plantMeal)
@@ -1192,30 +1177,171 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(BFBlocks.PRISMARINE_BLOSSOM.get()), has(BFBlocks.PRISMARINE_BLOSSOM.get()))
                 .save(exporter);
 
-        offerFermentingRecipe(exporter, Items.APPLE, BFItems.APPLE_CIDER_CUP.get(), 1, 16771237);
-        offerFermentingRecipe(exporter, BFItemTags.C_ORANGES, BFItems.CITRUS_ESSENCE.get(), 2, 15200149, "citrus_essence_from_orange_fermenting");
-        offerFermentingRecipe(exporter, BFItemTags.C_LEMONS, BFItems.CITRUS_ESSENCE.get(), 2, 15200149, "citrus_essence_from_lemon_fermenting");
-        offerFermentingRecipe(exporter, BFItems.ELDERBERRIES.get(), BFItems.ELDERBERRY_WINE_BOTTLE.get(), 1, 13803457);
-        offerFermentingRecipe(exporter, Items.SPIDER_EYE, Items.FERMENTED_SPIDER_EYE, 1, 10250865);
-        offerFermentingRecipe(exporter, BFItems.HOARY_APPLE.get(), BFItems.HOARY_CIDER_CUP.get(), 1, 15714738);
-        offerFermentingRecipe(exporter, BFItems.LAPISBERRIES.get(), BFItems.LAPISBERRY_WINE_BOTTLE.get(), 1, 6449890);
-        offerFermentingRecipe(exporter, Items.HONEY_BOTTLE, BFItems.MEAD_BOTTLE.get(), 1, 16774088);
-        offerFermentingRecipe(exporter, BFItems.SPONGEKIN_SLICE.get(), BFItems.PICKLED_SPONGEKIN.get(), 2, 3916203);
-        offerFermentingRecipe(exporter, BFItemTags.C_PLUMS, BFItems.PLUM_CIDER_CUP.get(), 1, 14532546, "plum_cider_cup_from_plums_fermenting");
-        offerFermentingRecipe(exporter, BFItemTags.C_COCONUT_HALVES, BFItems.COCONUT_MILK_BOTTLE.get(), 1, 13747902);
-        offerFermentingRecipe(exporter, Items.BEETROOT, BFItems.PICKLED_BEETROOT.get(), 2, 12135488);
-        offerFermentingRecipe(exporter, Items.ROTTEN_FLESH, BFItems.FOUL_FLESH.get(), 1, 4270367);
+        // Milling recipes dyes items
+        // Yellow
+        MillingRecipeBuilder.create(Items.DANDELION, Items.YELLOW_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("yellow_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.DANDELION), has(Items.DANDELION))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.SUNFLOWER, Items.YELLOW_DYE, 2, GristmillBookCategory.MATERIALS)
+                .group("yellow_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.SUNFLOWER), has(Items.SUNFLOWER))
+                .save(exporter);
+        MillingRecipeBuilder.create(BFBlocks.HONEYSUCKLE.get().asItem(), Items.YELLOW_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("yellow_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(BFBlocks.HONEYSUCKLE.get()), has(BFBlocks.HONEYSUCKLE.get()))
+                .save(exporter);
+        // Red
+        MillingRecipeBuilder.create(BFItems.TEA_BERRIES.get().asItem(), Items.RED_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("red_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(BFItems.TEA_BERRIES.get()), has(BFItems.TEA_BERRIES.get()))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.BEETROOT, Items.RED_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("red_dye")
+                .secondaryResult(BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
+                .secondaryGroup(plantMeal)
+                .unlockedBy(getHasName(Items.BEETROOT), has(Items.BEETROOT))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.POPPY, Items.RED_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("red_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.POPPY), has(Items.POPPY))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.ROSE_BUSH, Items.RED_DYE, 2, GristmillBookCategory.MATERIALS)
+                .group("red_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.ROSE_BUSH), has(Items.ROSE_BUSH))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.RED_TULIP, Items.RED_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("red_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.RED_TULIP), has(Items.RED_TULIP))
+                .save(exporter);
+        // Cyan
+        MillingRecipeBuilder.create(Items.PITCHER_PLANT, Items.CYAN_DYE, 2, GristmillBookCategory.MATERIALS)
+                .group("cyan_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.PITCHER_PLANT), has(Items.PITCHER_PLANT))
+                .save(exporter);
+        // Magenta
+        MillingRecipeBuilder.create(Items.ALLIUM, Items.MAGENTA_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("magenta_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.ALLIUM), has(Items.ALLIUM))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.LILAC, Items.MAGENTA_DYE, 2, GristmillBookCategory.MATERIALS)
+                .group("magenta_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.LILAC), has(Items.LILAC))
+                .save(exporter);
+        // White
+        MillingRecipeBuilder.create(Items.LILY_OF_THE_VALLEY, Items.WHITE_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("white_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.LILY_OF_THE_VALLEY), has(Items.LILY_OF_THE_VALLEY))
+                .save(exporter);
+        // Orange
+        MillingRecipeBuilder.create(Items.TORCHFLOWER, Items.ORANGE_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("orange_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.TORCHFLOWER), has(Items.TORCHFLOWER))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.ORANGE_TULIP, Items.ORANGE_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("orange_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.ORANGE_TULIP), has(Items.ORANGE_TULIP))
+                .save(exporter);
+        // Light Gray
+        MillingRecipeBuilder.create(BFBlocks.CHAMOMILE_FLOWERS.get().asItem(), Items.LIGHT_GRAY_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("light_gray_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(BFBlocks.CHAMOMILE_FLOWERS.get()), has(BFBlocks.CHAMOMILE_FLOWERS.get()))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.OXEYE_DAISY, Items.LIGHT_GRAY_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("light_gray_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.OXEYE_DAISY), has(Items.OXEYE_DAISY))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.AZURE_BLUET, Items.LIGHT_GRAY_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("light_gray_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.AZURE_BLUET), has(Items.AZURE_BLUET))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.WHITE_TULIP, Items.LIGHT_GRAY_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("light_gray_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.WHITE_TULIP), has(Items.WHITE_TULIP))
+                .save(exporter);
+        // Blue
+        MillingRecipeBuilder.create(BFItems.LAPISBERRIES.get(), Items.BLUE_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("blue_dye")
+                .secondaryResult(BFItems.PLANT_MEAL.get(), 1, GristmillBookCategory.MATERIALS)
+                .secondaryGroup(plantMeal)
+                .unlockedBy(getHasName(BFItems.LAPISBERRIES.get()), has(BFItems.LAPISBERRIES.get()))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.CORNFLOWER, Items.BLUE_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("blue_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.CORNFLOWER), has(Items.CORNFLOWER))
+                .save(exporter);
+        // Pink
+        MillingRecipeBuilder.create(Items.PINK_PETALS, Items.PINK_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("pink_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.PINK_PETALS), has(Items.PINK_PETALS))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.PINK_TULIP, Items.PINK_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("pink_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.PINK_TULIP), has(Items.PINK_TULIP))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.PEONY, Items.PINK_DYE, 2, GristmillBookCategory.MATERIALS)
+                .group("pink_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.PEONY), has(Items.PEONY))
+                .save(exporter);
+        // Light Blue
+        MillingRecipeBuilder.create(Items.BLUE_ORCHID, Items.LIGHT_BLUE_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("light_blue_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.BLUE_ORCHID), has(Items.BLUE_ORCHID))
+                .save(exporter);
+        // Purple
+        MillingRecipeBuilder.create(BFBlocks.VIOLET_BELLFLOWER.get().asItem(), Items.PURPLE_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("purple_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(BFBlocks.VIOLET_BELLFLOWER.get()), has(BFBlocks.VIOLET_BELLFLOWER.get()))
+                .save(exporter);
+        // Brown
+        MillingRecipeBuilder.create(Items.COCOA_BEANS, Items.BROWN_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("brown_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.COCOA_BEANS), has(Items.COCOA_BEANS))
+                .save(exporter);
+        // Green
+        MillingRecipeBuilder.create(BFItems.TEA_LEAVES.get(), Items.GREEN_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("green_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(BFItems.TEA_LEAVES.get()), has(BFItems.TEA_LEAVES.get()))
+                .save(exporter);
+        // Black
+        MillingRecipeBuilder.create(BFItems.DRIED_TEA_LEAVES.get(), Items.BLACK_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("black_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(BFItems.DRIED_TEA_LEAVES.get()), has(BFItems.DRIED_TEA_LEAVES.get()))
+                .save(exporter);
+        MillingRecipeBuilder.create(Items.WITHER_ROSE, Items.BLACK_DYE, 1, GristmillBookCategory.MATERIALS)
+                .group("black_dye")
+                .copyPrimaryToSecondary()
+                .unlockedBy(getHasName(Items.WITHER_ROSE), has(Items.WITHER_ROSE))
+                .save(exporter);
+    }
 
-        polished(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CUT_FELDSPAR_BLOCK.get(), BFBlocks.FELDSPAR_BLOCK.get());
-        polished(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.FELDSPAR_BRICKS.get(), BFBlocks.CUT_FELDSPAR_BLOCK.get());
-        BlockFamily feldsparBricksFamily = familyBuilder(BFBlocks.FELDSPAR_BRICKS.get())
-                .stairs(BFBlocks.FELDSPAR_BRICK_STAIRS.get())
-                .slab(BFBlocks.FELDSPAR_BRICK_SLAB.get())
-                .wall(BFBlocks.FELDSPAR_BRICK_WALL.get())
-                .recipeUnlockedBy("has_feldspar_bricks")
-                .getFamily();
-        generateRecipes(exporter, feldsparBricksFamily, FeatureFlagSet.of(FeatureFlags.VANILLA));
-
+    private void stonecutting(RecipeOutput exporter) {
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CUT_FELDSPAR_BLOCK.get(), BFBlocks.FELDSPAR_BLOCK.get(), 1);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.FELDSPAR_BRICKS.get(), BFBlocks.FELDSPAR_BLOCK.get(), 1);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.FELDSPAR_BRICK_STAIRS.get(), BFBlocks.FELDSPAR_BLOCK.get(), 1);
@@ -1231,60 +1357,23 @@ public class BFRecipeProvider extends FabricRecipeProvider {
 
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_TILE_STAIRS.get(), BFBlocks.CERAMIC_TILES.get(), 1);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_TILE_SLAB.get(), BFBlocks.CERAMIC_TILES.get(), 2);
-        //offerStonecuttingRecipe(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_TILE_WALL, BFBlocks.CERAMIC_TILES, 1);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CHECKERED_CERAMIC_TILE_STAIRS.get(), BFBlocks.CHECKERED_CERAMIC_TILES.get(), 1);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CHECKERED_CERAMIC_TILE_SLAB.get(), BFBlocks.CHECKERED_CERAMIC_TILES.get(), 2);
-        //offerStonecuttingRecipe(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CHECKERED_CERAMIC_TILE_WALL, BFBlocks.CHECKERED_CERAMIC_TILES, 1);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_TILE_PILLAR.get(), BFBlocks.CERAMIC_TILES.get(), 1);
 
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_MOSAIC.get(), BFBlocks.CERAMIC_TILES.get(), 1);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_MOSAIC_STAIRS.get(), BFBlocks.CERAMIC_TILES.get(), 1);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_MOSAIC_SLAB.get(), BFBlocks.CERAMIC_TILES.get(), 2);
-        //offerStonecuttingRecipe(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_MOSAIC_WALL, BFBlocks.CERAMIC_TILES, 2);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_MOSAIC_STAIRS.get(), BFBlocks.CERAMIC_MOSAIC.get(), 1);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_MOSAIC_SLAB.get(), BFBlocks.CERAMIC_MOSAIC.get(), 2);
-        //offerStonecuttingRecipe(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CERAMIC_MOSAIC_WALL, BFBlocks.CERAMIC_MOSAIC, 2);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CHECKERED_CERAMIC_MOSAIC.get(), BFBlocks.CHECKERED_CERAMIC_TILES.get(), 1);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CHECKERED_CERAMIC_MOSAIC_STAIRS.get(), BFBlocks.CHECKERED_CERAMIC_TILES.get(), 1);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CHECKERED_CERAMIC_MOSAIC_SLAB.get(), BFBlocks.CHECKERED_CERAMIC_TILES.get(), 2);
-        //offerStonecuttingRecipe(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CHECKERED_CERAMIC_MOSAIC_WALL, BFBlocks.CHECKERED_CERAMIC_TILES, 1);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CHECKERED_CERAMIC_MOSAIC_STAIRS.get(), BFBlocks.CHECKERED_CERAMIC_MOSAIC.get(), 1);
         stonecutterResultFromBase(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CHECKERED_CERAMIC_MOSAIC_SLAB.get(), BFBlocks.CHECKERED_CERAMIC_MOSAIC.get(), 2);
-        //offerStonecuttingRecipe(exporter, RecipeCategory.BUILDING_BLOCKS, BFBlocks.CHECKERED_CERAMIC_MOSAIC_WALL, BFBlocks.CHECKERED_CERAMIC_MOSAIC, 1);
+    }
 
-        oreSmelting(exporter, ImmutableList.of(BFItems.CERAMIC_CLAY.get()), RecipeCategory.MISC, BFItems.CERAMIC_TILE.get(), 0.3f, 200, "ceramic_tile");
-        oreSmelting(exporter, ImmutableList.of(BFItems.TEA_LEAVES.get()), RecipeCategory.FOOD, BFItems.DRIED_TEA_LEAVES.get(), 0.3f, 200, "dried_tea_leaves");
-        oreCooking(exporter, RecipeSerializer.SMOKING_RECIPE, SmokingRecipe::new, ImmutableList.of(BFItems.TEA_LEAVES.get()), RecipeCategory.FOOD, BFItems.DRIED_TEA_LEAVES.get(), 0.2f, 100, "dried_tea_leaves", "_from_smoking");
-        oreCooking(exporter, RecipeSerializer.CAMPFIRE_COOKING_RECIPE, CampfireCookingRecipe::new, ImmutableList.of(BFItems.TEA_LEAVES.get()), RecipeCategory.FOOD, BFItems.DRIED_TEA_LEAVES.get(), 0.2f, 600, "dried_tea_leaves", "_from_campfire_cooking");
-        oreSmelting(exporter, ImmutableList.of(BFBlocks.CERAMIC_TILES.get()), RecipeCategory.FOOD, BFBlocks.CRACKED_CERAMIC_TILES.get(), 0.3f, 200, "cracked_ceramic_tiles");
-
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, BFItems.ARTISAN_BRUSH.get())
-                .pattern("FFF")
-                .pattern(" G ")
-                .pattern(" S ")
-                .define('F', Items.STRING)
-                .define('G', Items.GOLD_INGOT)
-                .define('S', Items.STICK)
-                .unlockedBy(getHasName(BFBlocks.CERAMIC_TILES.get()), has(BFItemTags.DYEABLE_CERAMIC_BLOCKS))
-                .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
-                .unlockedBy(getHasName(Items.STRING), has(Items.STRING))
-                .save(exporter);
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Items.DIORITE)
-                .pattern("CF")
-                .pattern("FC")
-                .define('C', Items.COBBLESTONE)
-                .define('F', BFItems.FELDSPAR.get())
-                .unlockedBy(getHasName(BFItems.FELDSPAR.get()), has(BFItems.FELDSPAR.get()))
-                .save(exporter);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.GRANITE)
-                .requires(Items.DIORITE)
-                .requires(BFItems.FELDSPAR.get())
-                .unlockedBy(getHasName(BFItems.FELDSPAR.get()), has(BFItems.FELDSPAR.get()))
-                .save(exporter);
-
+    private void ceramicCrafting(RecipeOutput exporter) {
         offerCeramicUndyingRecipe(exporter, BFBlocks.CERAMIC_TILES.get());
         offerCeramicUndyingRecipe(exporter, BFBlocks.CERAMIC_TILE_STAIRS.get());
         offerCeramicUndyingRecipe(exporter, BFBlocks.CERAMIC_TILE_SLAB.get());
@@ -1308,28 +1397,10 @@ public class BFRecipeProvider extends FabricRecipeProvider {
         offerCeramicUndyingRecipe(exporter, BFBlocks.CERAMIC_TRAPDOOR.get());
         offerCeramicUndyingRecipe(exporter, BFBlocks.CERAMIC_LEVER.get());
         offerCeramicUndyingRecipe(exporter, BFBlocks.CERAMIC_CHEST.get());
-        //offerCeramicUndyingRecipe(exporter, BFBlocks.CERAMIC_MOSAIC_WALL);
-        //offerCeramicUndyingRecipe(exporter, BFBlocks.CERAMIC_TILE_WALL);
-        //offerCeramicUndyingRecipe(exporter, BFBlocks.CHECKERED_CERAMIC_MOSAIC_WALL, BFBlocks.CERAMIC_MOSAIC_WALL);
-        //offerCeramicUndyingRecipe(exporter, BFBlocks.CHECKERED_CERAMIC_TILE_WALL, BFBlocks.CERAMIC_TILE_WALL);
         offerCeramicUndyingRecipe(exporter, BFItems.ARTISAN_BRUSH.get());
-
-        hangingSign(exporter, BFItems.HOARY_HANGING_SIGN.get(), BFBlocks.STRIPPED_HOARY_LOG.get());
-        hangingSign(exporter, BFItems.WALNUT_HANGING_SIGN.get(), BFBlocks.STRIPPED_WALNUT_LOG.get());
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, BFBlocks.GRASSY_DIRT.get())
-                .requires(BFItems.GRASS_SEEDS.get())
-                .requires(BFItemTags.GRASS_SEEDS_PLANTABLE_ON)
-                .unlockedBy(getHasName(BFItems.GRASS_SEEDS.get()), has(BFItems.GRASS_SEEDS.get()))
-                .save(exporter);
-
     }
 
-
-
-
-
-
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     public static void offerCandiedFruitRecipe(RecipeOutput exporter, ItemLike input, ItemLike output, int count) {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, output, count)
@@ -1382,8 +1453,6 @@ public class BFRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(Items.HONEYCOMB), has(Items.HONEYCOMB))
                 .unlockedBy("has_tea_blend", has(teaBlendItem))
                 .save(exporter);
-
-
     }
     public static void offerCompoteCupRecipe(RecipeOutput exporter, ItemLike output, ItemLike input) {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, output)

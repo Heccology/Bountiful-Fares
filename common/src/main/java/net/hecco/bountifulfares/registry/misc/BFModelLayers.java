@@ -16,4 +16,5 @@ public class BFModelLayers {
     public static final ModelLayerLocation CERAMIC_DOUBLE_CHEST_RIGHT = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "ceramic_double_chest_right"), "main");
     public static final ModelLayerLocation TRELLIS_DEFAULT = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "trellis_default"), "main");
     public static final ModelLayerLocation TRELLIS_INVERTED = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "trellis_inverted"), "main");
+    public static final ModelLayerLocation SHRIMP = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(BountifulFares.MOD_ID, "shrimp"), "main");
 }

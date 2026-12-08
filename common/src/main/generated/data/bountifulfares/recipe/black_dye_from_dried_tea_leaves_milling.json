@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "bountifulfares:dried_tea_leaves"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:black_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "black_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:black_dye"
+  },
+  "secondary_group": "black_dye"
+}

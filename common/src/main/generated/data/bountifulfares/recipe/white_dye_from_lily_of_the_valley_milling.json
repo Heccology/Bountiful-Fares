@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:lily_of_the_valley"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:white_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "white_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:white_dye"
+  },
+  "secondary_group": "white_dye"
+}

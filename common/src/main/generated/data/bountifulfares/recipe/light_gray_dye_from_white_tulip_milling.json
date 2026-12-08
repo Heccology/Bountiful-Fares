@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:white_tulip"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:light_gray_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "light_gray_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:light_gray_dye"
+  },
+  "secondary_group": "light_gray_dye"
+}

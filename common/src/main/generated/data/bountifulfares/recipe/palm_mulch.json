@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "group": "coconut_mulch",
+  "group": "palm_mulch",
   "ingredients": [
     {
       "item": "bountifulfares:palm_mulch_block"

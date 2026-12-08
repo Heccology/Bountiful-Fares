@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "bountifulfares:tea_leaves"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:green_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "green_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:green_dye"
+  },
+  "secondary_group": "green_dye"
+}

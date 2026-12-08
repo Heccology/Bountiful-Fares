@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_lapisberries": {
+    "has_lilac": {
       "conditions": {
         "items": [
           {
-            "items": "bountifulfares:lapisberries"
+            "items": "minecraft:lilac"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "bountifulfares:plant_meal_from_lapisberries_milling"
+        "recipe": "bountifulfares:magenta_dye_from_lilac_milling"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_lapisberries"
+      "has_lilac"
     ]
   ],
   "rewards": {
     "recipes": [
-      "bountifulfares:plant_meal_from_lapisberries_milling"
+      "bountifulfares:magenta_dye_from_lilac_milling"
     ]
   }
 }

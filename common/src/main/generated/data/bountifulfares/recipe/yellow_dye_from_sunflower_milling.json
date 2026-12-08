@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:sunflower"
+  },
+  "primary": {
+    "count": 2,
+    "id": "minecraft:yellow_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "yellow_dye",
+  "secondary": {
+    "count": 2,
+    "id": "minecraft:yellow_dye"
+  },
+  "secondary_group": "yellow_dye"
+}

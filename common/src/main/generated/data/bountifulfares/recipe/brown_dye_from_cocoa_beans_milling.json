@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:cocoa_beans"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:brown_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "brown_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:brown_dye"
+  },
+  "secondary_group": "brown_dye"
+}

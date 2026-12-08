@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:pink_tulip"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:pink_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "pink_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:pink_dye"
+  },
+  "secondary_group": "pink_dye"
+}

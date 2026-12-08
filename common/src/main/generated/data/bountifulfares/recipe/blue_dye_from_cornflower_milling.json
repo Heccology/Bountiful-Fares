@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:cornflower"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:blue_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "blue_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:blue_dye"
+  },
+  "secondary_group": "blue_dye"
+}

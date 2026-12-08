@@ -1,0 +1,17 @@
+{
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:dandelion"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:yellow_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "yellow_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:yellow_dye"
+  },
+  "secondary_group": "yellow_dye"
+}
