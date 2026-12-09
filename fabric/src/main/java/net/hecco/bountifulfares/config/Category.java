@@ -41,10 +41,10 @@ public enum Category {
                     newValue -> FabricBountifulFares.CONFIG.setIntValue("fermentationTime", newValue), 300, 1, 600),
 
             Entry.integerEntry("bountifulfares.configuration.infused_candle_radius", () -> FabricBountifulFares.CONFIG.getIntValue("infusedCandleRadius"),
-                    newValue -> FabricBountifulFares.CONFIG.setIntValue("infusedCandleRadius", newValue), 3, 0, 16),
+                    newValue -> FabricBountifulFares.CONFIG.setIntValue("infusedCandleRadius", newValue), 3, 1, 16),
 
             Entry.booleanEntry("bountifulfares.configuration.fruit_replace_when_picked", () -> FabricBountifulFares.CONFIG.getBoolValue("fruitReplaceWhenPicked"),
-                    newValue -> FabricBountifulFares.CONFIG.setBoolValue("infusedCandleRadius", newValue), true),
+                    newValue -> FabricBountifulFares.CONFIG.setBoolValue("fruitReplaceWhenPicked", newValue), true),
 
             Entry.booleanEntry("bountifulfares.configuration.flour_throwing", () -> FabricBountifulFares.CONFIG.getBoolValue("flourThrowing"),
                     newValue -> FabricBountifulFares.CONFIG.setBoolValue("flourThrowing", newValue), true),

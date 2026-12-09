@@ -25,7 +25,7 @@ public class FabricBFConfig {
 
     public final List<Pair<String, Boolean>> BOOL_CONFIGS = new ArrayList<>(List.of(
             new Pair<>("fruitReplaceWhenPicked", true),
-            new Pair<>("enableFlourThrowing", true),
+            new Pair<>("flourThrowing", true),
             new Pair<>("containerFoodsEatableOnDish", false),
             new Pair<>("enablePlaceablePumpkinPie", true),
             new Pair<>("cakeEatSounds", true),
@@ -110,12 +110,21 @@ public class FabricBFConfig {
         FabricBFConfig configuration = new FabricBFConfig();
         if (!CONFIG_FILE.exists()) {
             save(configuration);
+            return configuration;
         }
 
         Reader reader;
         try {
             reader = Files.newBufferedReader(CONFIG_FILE.toPath());
-            configuration = (new GsonBuilder().setPrettyPrinting().create()).fromJson(reader, FabricBFConfig.class);
+            FabricBFConfig loadedConfig = (new GsonBuilder().setPrettyPrinting().create()).fromJson(reader, FabricBFConfig.class);
+            if (loadedConfig == null) return configuration;
+            for (Pair<String, Boolean> saved : loadedConfig.BOOL_CONFIGS) {
+                configuration.setBoolValue(saved.getA(), saved.getB());
+            }
+            for (LimitedIntValue saved : loadedConfig.INT_CONFIGS) {
+                configuration.setIntValue(saved.id(), saved.value());
+            }
+            save(configuration);
             reader.close();
         } catch (IOException e) {
             BountifulFares.LOGGER.error("Error while trying to load configuration file. Default configuration used.", e);
