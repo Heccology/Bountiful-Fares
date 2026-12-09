@@ -242,6 +242,7 @@ public class BountifulFaresClient {
         NLServices.client().setBlockRenderType(BFBlocks.SPONGEKIN_STEM.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.SPONGEKIN_SPROUT.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.SPONGE_CAKE.get(), RenderType.cutout());
+        NLServices.client().setBlockRenderType(BFBlocks.COCONUT_CAKE.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.PRISMARINE_BLOSSOM.get(), RenderType.cutout());
         NLServices.client().setBlockRenderType(BFBlocks.SCORCHKIN_STEM.get(), RenderType.cutout());
         for (Supplier<Block> block : BFBlocks.PICKETS.values()) {
