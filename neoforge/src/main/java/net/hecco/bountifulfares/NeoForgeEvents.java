@@ -8,6 +8,7 @@ import net.hecco.bountifulfares.definition.data.trellis.TrellisPlantDefinition;
 import net.hecco.bountifulfares.definition.data.trellis.TrellisPlantResourceLoader;
 import net.hecco.bountifulfares.definition.networking.payload.TrellisSyncPayload;
 import net.hecco.bountifulfares.definition.platform.Services;
+import net.hecco.bountifulfares.registry.misc.BFAttributes;
 import net.hecco.bountifulfares.registry.util.BFTooltipEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,6 +18,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
@@ -31,6 +33,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -116,5 +119,11 @@ public class NeoForgeEvents {
 
         TrellisSyncPayload payload = new TrellisSyncPayload(crops, plants);
         PacketDistributor.sendToPlayer(player, payload);
+    }
+
+    @SubscribeEvent
+    public static void onModifyEntityAttributes(EntityAttributeModificationEvent event) {
+        event.add(EntityType.PLAYER, BFAttributes.EXHAUSTION_NEGATION);
+        event.add(EntityType.PLAYER, BFAttributes.EATING_SPEED);
     }
 }
