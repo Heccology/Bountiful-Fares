@@ -22,7 +22,6 @@
     "gameplay.ThrownPotionMixin",
     "gameplay.VillagerGoalPackagesMixin",
     "gameplay.VillagerMixin",
-    "misc.BlockEntityTypeMixin",
     "misc.BoatTypeMixin",
     "misc.ChestBlockEntityMixin",
     "misc.FlintSteelDispMixin",
