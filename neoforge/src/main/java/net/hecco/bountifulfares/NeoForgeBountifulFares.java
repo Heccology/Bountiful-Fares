@@ -2,6 +2,7 @@ package net.hecco.bountifulfares;
 
 
 import net.hecco.bountifulfares.config.NeoForgeBFConfig;
+import net.hecco.bountifulfares.definition.block.custom.TrellisBlock;
 import net.hecco.bountifulfares.definition.networking.BFC2SPackets;
 import net.hecco.bountifulfares.definition.networking.BFS2CPackets;
 import net.hecco.bountifulfares.definition.networking.payload.*;
@@ -10,6 +11,7 @@ import net.hecco.bountifulfares.definition.util.BFItemRemap;
 import net.hecco.bountifulfares.mixin.util.BlockEntityAccessor;
 import net.hecco.bountifulfares.registry.BFBiomeModifiers;
 import net.hecco.bountifulfares.registry.BFNeoForgeLootTableModifiers;
+import net.hecco.bountifulfares.registry.content.BFBlockEntities;
 import net.hecco.bountifulfares.registry.content.BFBlocks;
 import net.hecco.bountifulfares.registry.content.BFSounds;
 import net.hecco.bountifulfares.registry.misc.BFItemGroupAdditions;
@@ -113,6 +115,8 @@ public class NeoForgeBountifulFares {
         hangingSigns.add(BFBlocks.HOARY_HANGING_SIGN.get());
         hangingSigns.add(BFBlocks.HOARY_WALL_HANGING_SIGN.get());
         ((BlockEntityAccessor) BlockEntityType.HANGING_SIGN).setValidBlocks(hangingSigns);
+
+        TrellisBlock.redirectBlockEntitySet();
     }
 
     @SubscribeEvent

@@ -131,6 +131,7 @@ public class FabricBountifulFares implements ModInitializer {
         hangingSigns.add(BFBlocks.HOARY_WALL_HANGING_SIGN.get());
         ((BlockEntityAccessor) BlockEntityType.HANGING_SIGN).setValidBlocks(hangingSigns);
 
+        TrellisBlock.redirectBlockEntitySet();
 
         BFResourcePacks.registerBuiltinResourcePacks();
     }

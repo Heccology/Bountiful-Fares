@@ -1,11 +1,12 @@
 package net.hecco.bountifulfares.definition.block.custom;
 
 import com.mojang.serialization.MapCodec;
-import net.hecco.bountifulfares.BountifulFares;
 import net.hecco.bountifulfares.definition.block.entity.TrellisBlockEntity;
 import net.hecco.bountifulfares.definition.data.trellis.TrellisCropDefinition;
 import net.hecco.bountifulfares.definition.data.trellis.TrellisPlantDefinition;
 import net.hecco.bountifulfares.definition.trigger.PlantOnTrellisTrigger;
+import net.hecco.bountifulfares.mixin.util.BlockEntityAccessor;
+import net.hecco.bountifulfares.registry.content.BFBlockEntities;
 import net.hecco.bountifulfares.registry.content.BFSounds;
 import net.hecco.bountifulfares.registry.misc.BFCriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -41,10 +42,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class TrellisBlock extends HorizontalDirectionalBlock implements EntityBlock, SimpleWaterloggedBlock, BonemealableBlock {
+    private static final Set<Block> BLOCKSET = new HashSet<>();
+
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     protected static final VoxelShape NORTH_SHAPE = Block.box(0, 0, 15, 16, 16, 16);
     protected static final VoxelShape SOUTH_SHAPE = Block.box(0, 0, 0, 16, 16, 1);
@@ -57,6 +59,11 @@ public class TrellisBlock extends HorizontalDirectionalBlock implements EntityBl
     public TrellisBlock(Properties settings) {
         super(settings);
         this.registerDefaultState(this.stateDefinition.any().setValue(WATERLOGGED, false).setValue(FACING, Direction.NORTH));
+        BLOCKSET.add(this);
+    }
+
+    public static void redirectBlockEntitySet() {
+        ((BlockEntityAccessor)BFBlockEntities.TRELLIS_BLOCK_ENTITY.get()).setValidBlocks(BLOCKSET);
     }
 
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
