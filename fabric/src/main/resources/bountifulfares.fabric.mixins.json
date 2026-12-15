@@ -6,7 +6,8 @@
   "refmap": "${mod_id}.refmap.json",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "NoteBlockInstrumentMixin"
+    "NoteBlockInstrumentMixin",
+    "misc.FabricPlayerMixin"
   ],
   "client": [
     "compat.appleskin.TooltipOverlayHandlerMixin",
