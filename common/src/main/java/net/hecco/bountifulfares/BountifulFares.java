@@ -1,5 +1,6 @@
 package net.hecco.bountifulfares;
 
+import net.hecco.bountifulfares.definition.item.component.TiffinContents;
 import net.hecco.bountifulfares.definition.platform.Services;
 import net.hecco.bountifulfares.registry.content.*;
 import net.hecco.bountifulfares.registry.integration.BFCompat;
@@ -8,10 +9,19 @@ import net.hecco.bountifulfares.registry.util.BFDamageTypes;
 import net.hecco.bountifulfares.registry.util.BFRegistries;
 import net.hecco.nexuslib.lib.compat.CompatManager;
 import net.hecco.nexuslib.lib.compat.NLCompatAPI;
+import net.hecco.nexuslib.lib.selectedItemNametagRegistry.NLSelectedItemNametagRegistry;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.RecipeBookType;
+import net.minecraft.world.item.Item;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Supplier;
 
 
 public class BountifulFares {
@@ -68,6 +78,18 @@ public class BountifulFares {
 		BFItemGroups.registerItemGroups();
 		BFRegistries.registerMiscRegistries();
 		BFCriteriaTriggers.registerCriteriaTriggers();
+	}
+
+	public static void onCommonSetup() {
+		for (Supplier<Item> item : BFItems.TIFFINS.values()) {
+			NLSelectedItemNametagRegistry.register(item.get(), new NLSelectedItemNametagRegistry.CustomItemNametag((stack, name) -> {
+				List<Component> components = new ArrayList<>();
+				components.add(name);
+				TiffinContents contents = stack.get(BFComponents.TIFFIN_CONTENTS.get());
+				if (contents != null && !contents.getItemStack().isEmpty()) components.add(stack.getDisplayName().copy().withStyle(ChatFormatting.GRAY));
+				return components;
+			}, (stack, name) -> false));
+		}
 	}
 
 	//appledog - Yirmiri
