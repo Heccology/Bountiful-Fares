@@ -476,6 +476,9 @@ public class BFBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         getOrCreateTagBuilder(BFBlockTags.PRISMARINE_PROPAGATION_SUBSTRATE)
                 .add(Blocks.SEA_LANTERN);
 
+        getOrCreateTagBuilder(BFBlockTags.CERAMIC_FLOWER_POT_BLACKLIST)
+                .addOptional(ResourceLocation.fromNamespaceAndPath(BountifulFares.SUBTERROUS_MOD_ID, "citrine_rose"));
+
         getOrCreateTagBuilder(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("insanelib", "blacklisted_better_falling_blocks")))
                 .add(BFBlocks.COCONUT.get())
                 .add(BFBlocks.HANGING_WALNUTS.get());

@@ -44,6 +44,7 @@ public class BFBlockTags {
     public static final TagKey<Block> SPLITS_COCONUTS = createBlockTag( "splits_coconuts");
     public static final TagKey<Block> IGNORE_PARTICLE_TINT = createBlockTag( "ignore_particle_tint");
     public static final TagKey<Block> PRISMARINE_PROPAGATION_SUBSTRATE = createBlockTag( "prismarine_propagation_substrate");
+    public static final TagKey<Block> CERAMIC_FLOWER_POT_BLACKLIST = createBlockTag( "ceramic_flower_pot_blacklist");
 
     //Paintings are here too, I guess
     public static final TagKey<PaintingVariant> PAINTINGS = TagKey.create(Registries.PAINTING_VARIANT,

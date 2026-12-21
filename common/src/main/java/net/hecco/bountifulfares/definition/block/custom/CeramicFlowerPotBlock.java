@@ -6,6 +6,7 @@ import net.hecco.bountifulfares.definition.block.entity.CeramicDishBlockEntity;
 import net.hecco.bountifulfares.definition.block.entity.CeramicFlowerPotBlockEntity;
 import net.hecco.bountifulfares.registry.content.BFBlocks;
 import net.hecco.bountifulfares.registry.content.BFItems;
+import net.hecco.bountifulfares.registry.tags.BFBlockTags;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -69,7 +70,7 @@ public class CeramicFlowerPotBlock extends BaseEntityBlock {
     public static void getAllPottedPlants() {
         Map<Block, Block> map = new HashMap<>();
         for (Block block : BuiltInRegistries.BLOCK) {
-            if (block instanceof FlowerPotBlock pot && pot.getPotted() != Blocks.AIR) {
+            if (block instanceof FlowerPotBlock pot && pot.getPotted() != Blocks.AIR && !pot.getPotted().defaultBlockState().is(BFBlockTags.CERAMIC_FLOWER_POT_BLACKLIST)) {
                 map.put(pot.getPotted(), pot);
             }
         }
