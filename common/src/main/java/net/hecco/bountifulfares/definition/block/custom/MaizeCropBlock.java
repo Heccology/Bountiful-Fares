@@ -1,6 +1,5 @@
 package net.hecco.bountifulfares.definition.block.custom;
 
-import net.hecco.bountifulfares.registry.content.BFBlocks;
 import net.hecco.bountifulfares.registry.content.BFItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,6 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -28,6 +28,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 public class MaizeCropBlock extends CropBlock implements BonemealableBlock {
+    public static final int DOUBLE_PLANT_AGE = 4;
     public static final EnumProperty<DoubleBlockHalf> HALF;
     public static final IntegerProperty AGE;
     public static final VoxelShape[] LOWER_SHAPES = new VoxelShape[] {
@@ -67,16 +68,23 @@ public class MaizeCropBlock extends CropBlock implements BonemealableBlock {
     }
 
     private boolean isFullyGrown(BlockState state) {
-        return state.getValue(AGE) >= 7;
+        return state.getValue(AGE) >= this.getMaxAge();
     }
 
+    @Override
     public boolean isRandomlyTicking(BlockState state) {
         return state.getValue(HALF) == DoubleBlockHalf.LOWER && !this.isFullyGrown(state);
     }
 
     @Nullable
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return this.defaultBlockState();
+    }
+
+    @Override
+    protected boolean mayPlaceOn(BlockState state, BlockGetter world, BlockPos pos) {
+        return state.getBlock() instanceof FarmBlock;
     }
 
     @Override
@@ -84,14 +92,66 @@ public class MaizeCropBlock extends CropBlock implements BonemealableBlock {
         return !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState() : state;
     }
 
+    @Override
     public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
-        if (!isLowerHalf(state)) {
-            return world.getBlockState(pos.below()).is(this);
-        } else {
-            // original 1st arg: super.canPlantOnTop(world.getBlockState(pos.down()), world, pos.down()
-            // changed because it was incompatible with things like FD rich soil. - Artyrian
-            return (world.getBlockState(pos.below()).getBlock() instanceof FarmBlock) && canPlaceAt(world, pos) && (state.getValue(AGE) < 4 || isUpperHalf(world.getBlockState(pos.above())));
+        if (this.isUpperHalf(state)) {
+            BlockState below = world.getBlockState(pos.below());
+            return this.isLowerHalf(below) && below.getValue(AGE) >= DOUBLE_PLANT_AGE && state.getValue(AGE) >= DOUBLE_PLANT_AGE;
         }
+        return super.canSurvive(state, world, pos)
+                && (state.getValue(AGE) < DOUBLE_PLANT_AGE || this.isUpperHalf(world.getBlockState(pos.above())));
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (level.isClientSide) {
+            return;
+        }
+        int age = state.getValue(AGE);
+        if (this.isUpperHalf(oldState)) {
+            BlockPos lowerPos = pos.below();
+            BlockState lowerState = level.getBlockState(lowerPos);
+            if (this.isLowerHalf(lowerState)) {
+                if (age < DOUBLE_PLANT_AGE) {
+                    level.setBlock(lowerPos, this.defaultBlockState().setValue(AGE, age).setValue(HALF, DoubleBlockHalf.LOWER), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                    if (!level.getBlockState(pos).isAir()) {
+                        level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                    }
+                    level.blockUpdated(lowerPos, this);
+                    return;
+                }
+                if (!this.isUpperHalf(state)) {
+                    level.setBlock(pos, state.setValue(HALF, DoubleBlockHalf.UPPER), Block.UPDATE_ALL);
+                }
+                if (lowerState.getValue(AGE) != age) {
+                    level.setBlock(lowerPos, lowerState.setValue(AGE, age), Block.UPDATE_CLIENTS);
+                }
+                return;
+            }
+        }
+        if (this.isLowerHalf(state)) {
+            BlockPos upperPos = pos.above();
+            BlockState upperState = level.getBlockState(upperPos);
+            if (age < DOUBLE_PLANT_AGE) {
+                if (this.isUpperHalf(upperState)) {
+                    level.setBlock(upperPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                }
+            } else if (this.isUpperHalf(upperState)) {
+                if (upperState.getValue(AGE) != age) {
+                    level.setBlock(upperPos, upperState.setValue(AGE, age), Block.UPDATE_ALL);
+                }
+            } else if (upperState.isAir()) {
+                level.setBlock(upperPos, withWaterloggedState(level, upperPos, this.defaultBlockState().setValue(AGE, age).setValue(HALF, DoubleBlockHalf.UPPER)), Block.UPDATE_ALL);
+            } else if (this.isLowerHalf(oldState) && oldState.getValue(AGE) < DOUBLE_PLANT_AGE) {
+                level.setBlock(pos, oldState, Block.UPDATE_CLIENTS);
+            }
+        }
+    }
+
+    @Override
+    protected ItemLike getBaseSeedId() {
+        return BFItems.MAIZE_SEEDS.get();
     }
 
     @Override
@@ -99,19 +159,20 @@ public class MaizeCropBlock extends CropBlock implements BonemealableBlock {
         return new ItemStack(BFItems.MAIZE_SEEDS.get());
     }
 
+    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AGE, HALF);
     }
+
     @Override
     public BlockState playerWillDestroy(Level world, BlockPos pos, BlockState state, Player player) {
-        DoubleBlockHalf doubleBlockHalf = state.getValue(HALF);
-        if (!player.isCreative() && doubleBlockHalf == DoubleBlockHalf.LOWER && state.getValue(AGE) < 7) {
-            popResource(world, pos, BFItems.MAIZE_SEEDS.get().getDefaultInstance());
-        }
         if (!world.isClientSide) {
             if (player.isCreative()) {
                 onBreakInCreative(world, pos, state, player);
             } else {
+                if (state.getValue(AGE) < this.getMaxAge()) {
+                    popResource(world, pos, BFItems.MAIZE_SEEDS.get().getDefaultInstance());
+                }
                 dropResources(state, world, pos, null, player, player.getMainHandItem());
             }
         }
@@ -120,29 +181,26 @@ public class MaizeCropBlock extends CropBlock implements BonemealableBlock {
 
     protected static void onBreakInCreative(Level world, BlockPos pos, BlockState state, Player player) {
         DoubleBlockHalf doubleBlockHalf = state.getValue(HALF);
-        if (doubleBlockHalf == DoubleBlockHalf.UPPER) {
-            BlockPos blockPos = pos.below();
-            BlockState blockState = world.getBlockState(blockPos);
-            if (blockState.is(state.getBlock()) && blockState.getValue(HALF) == DoubleBlockHalf.LOWER) {
-                BlockState blockState2 = blockState.getFluidState().is(Fluids.WATER) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
-                world.setBlock(blockPos, blockState2, 35);
-                world.levelEvent(player, 2001, blockPos, Block.getId(blockState));
-            }
+        BlockPos otherPos = doubleBlockHalf == DoubleBlockHalf.UPPER ? pos.below() : pos.above();
+        BlockState otherState = world.getBlockState(otherPos);
+        if (otherState.is(state.getBlock()) && otherState.getValue(HALF) != doubleBlockHalf) {
+            BlockState replacement = otherState.getFluidState().is(Fluids.WATER) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
+            world.setBlock(otherPos, replacement, Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
+            world.levelEvent(player, 2001, otherPos, Block.getId(otherState));
         }
-
     }
 
     protected static float getGrowthSpeed(Block block, BlockGetter world, BlockPos pos) {
         float f = 1.0F;
         BlockPos blockPos = pos.below();
 
-        for(int i = -1; i <= 1; ++i) {
-            for(int j = -1; j <= 1; ++j) {
+        for (int i = -1; i <= 1; ++i) {
+            for (int j = -1; j <= 1; ++j) {
                 float g = 0.0F;
                 BlockState blockState = world.getBlockState(blockPos.offset(i, 0, j));
-                if (blockState.is(Blocks.FARMLAND)) {
+                if (blockState.getBlock() instanceof FarmBlock) {
                     g = 1.0F;
-                    if (blockState.getValue(FarmBlock.MOISTURE) > 0) {
+                    if (blockState.hasProperty(FarmBlock.MOISTURE) && blockState.getValue(FarmBlock.MOISTURE) > 0) {
                         g = 3.0F;
                     }
                 }
@@ -174,73 +232,99 @@ public class MaizeCropBlock extends CropBlock implements BonemealableBlock {
     }
 
     @Override
-    public void randomTick(BlockState state, ServerLevel world, BlockPos pos, net.minecraft.util.RandomSource random) {
+    public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
+        if (!this.isLowerHalf(state)) {
+            return;
+        }
         if (world.getRawBrightness(pos, 0) >= 9) {
             float f = getGrowthSpeed(this, world, pos);
             boolean bl = random.nextInt((int) (25.0F / f) + 1) == 0;
             if (bl) {
-                this.tryGrow(world, state, pos);
+                this.tryGrow(world, state, pos, 1);
             }
         }
     }
 
-    private void tryGrow(ServerLevel world, BlockState state, BlockPos pos) {
-        int i = Math.min(state.getValue(AGE) + 1, 7);
-        if (this.canGrow(world, pos, state, i)) {
-            world.setBlock(pos, state.setValue(AGE, i), 2);
-            if (i >= 4) {
-                BlockPos blockPos = pos.above();
-                world.setBlock(blockPos, withWaterloggedState(world, pos, (this.defaultBlockState().setValue(AGE, i)).setValue(HALF, DoubleBlockHalf.UPPER)), 3);
-            }
-
+    @Override
+    public void growCrops(Level level, BlockPos pos, BlockState state) {
+        LowerHalfContext lowerHalfContext = this.getLowerHalfContext(level, pos, state);
+        if (lowerHalfContext != null) {
+            this.tryGrow(level, lowerHalfContext.state(), lowerHalfContext.pos(), this.getBonemealAgeIncrease(level));
         }
     }
 
-    private static boolean canGrowAt(LevelReader world, BlockPos pos) {
+    private void tryGrow(Level world, BlockState state, BlockPos pos, int ageIncrement) {
+        if (!this.isLowerHalf(state) || this.isFullyGrown(state)) {
+            return;
+        }
+        int currentAge = state.getValue(AGE);
+        int targetAge = Math.min(currentAge + ageIncrement, this.getMaxAge());
+        if (targetAge >= DOUBLE_PLANT_AGE && !this.canGrowAt(world, pos.above())) {
+            targetAge = Math.min(targetAge, DOUBLE_PLANT_AGE - 1);
+        }
+        if (targetAge <= currentAge) {
+            return;
+        }
+        if (this.canGrow(world, pos, state, targetAge)) {
+            world.setBlock(pos, state.setValue(AGE, targetAge), Block.UPDATE_CLIENTS);
+            if (targetAge >= DOUBLE_PLANT_AGE) {
+                BlockPos upperPos = pos.above();
+                BlockState upperState = world.getBlockState(upperPos);
+                if (!this.isUpperHalf(upperState) || upperState.getValue(AGE) != targetAge) {
+                    world.setBlock(upperPos, withWaterloggedState(world, upperPos, this.defaultBlockState().setValue(AGE, targetAge).setValue(HALF, DoubleBlockHalf.UPPER)), Block.UPDATE_ALL);
+                }
+            }
+        }
+    }
+
+    private boolean canGrowAt(LevelReader world, BlockPos pos) {
         BlockState blockState = world.getBlockState(pos);
-        return blockState.isAir() || blockState.is(BFBlocks.MAIZE_CROP.get());
+        return blockState.isAir() || this.isUpperHalf(blockState);
     }
 
     private static boolean canPlaceAt(LevelReader world, BlockPos pos) {
-        return world.getRawBrightness(pos, 0) >= 8 || world.canSeeSky(pos);
+        return hasSufficientLight(world, pos) || world.canSeeSky(pos);
     }
 
-    private static boolean isLowerHalf(BlockState state) {
-        return state.is(BFBlocks.MAIZE_CROP.get()) && state.getValue(HALF) == DoubleBlockHalf.LOWER;
+    private boolean isLowerHalf(BlockState state) {
+        return state.is(this) && state.getValue(HALF) == DoubleBlockHalf.LOWER;
     }
 
-    private static boolean isUpperHalf(BlockState state) {
-        return state.is(BFBlocks.MAIZE_CROP.get()) && state.getValue(HALF) == DoubleBlockHalf.UPPER;
+    private boolean isUpperHalf(BlockState state) {
+        return state.is(this) && state.getValue(HALF) == DoubleBlockHalf.UPPER;
     }
 
     private boolean canGrow(LevelReader world, BlockPos pos, BlockState state, int age) {
-        return !this.isFullyGrown(state) && canPlaceAt(world, pos) && (age < 3 || canGrowAt(world, pos.above()));
+        return !this.isFullyGrown(state) && canPlaceAt(world, pos) && (age < DOUBLE_PLANT_AGE || this.canGrowAt(world, pos.above()));
     }
 
     @Nullable
     private MaizeCropBlock.LowerHalfContext getLowerHalfContext(LevelReader world, BlockPos pos, BlockState state) {
-        if (isLowerHalf(state)) {
+        if (this.isLowerHalf(state)) {
             return new MaizeCropBlock.LowerHalfContext(pos, state);
         } else {
             BlockPos blockPos = pos.below();
             BlockState blockState = world.getBlockState(blockPos);
-            return isLowerHalf(blockState) ? new MaizeCropBlock.LowerHalfContext(blockPos, blockState) : null;
+            return this.isLowerHalf(blockState) ? new MaizeCropBlock.LowerHalfContext(blockPos, blockState) : null;
         }
     }
 
-    public boolean isFertilizable(LevelReader world, BlockPos pos, BlockState state, boolean isClient) {
+    @Override
+    public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state) {
         MaizeCropBlock.LowerHalfContext lowerHalfContext = this.getLowerHalfContext(world, pos, state);
-        return lowerHalfContext != null && this.canGrow(world, lowerHalfContext.pos, lowerHalfContext.state, lowerHalfContext.state.getValue(AGE) + 1);
+        return lowerHalfContext != null && this.canGrow(world, lowerHalfContext.pos(), lowerHalfContext.state(), lowerHalfContext.state().getValue(AGE) + 1);
     }
 
-    public boolean isBonemealSuccess(Level world, net.minecraft.util.RandomSource random, BlockPos pos, BlockState state) {
+    @Override
+    public boolean isBonemealSuccess(Level world, RandomSource random, BlockPos pos, BlockState state) {
         return true;
     }
 
+    @Override
     public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState state) {
         MaizeCropBlock.LowerHalfContext lowerHalfContext = this.getLowerHalfContext(world, pos, state);
         if (lowerHalfContext != null) {
-            this.tryGrow(world, lowerHalfContext.state, lowerHalfContext.pos);
+            this.tryGrow(world, lowerHalfContext.state(), lowerHalfContext.pos(), 1);
         }
     }
 
